@@ -1,0 +1,45 @@
+# GraphEval-TH configuration
+# ค่าทั้งหมดปรับได้ หรือ override ผ่าน command line (เช่น --backend anthropic)
+
+[paths]
+docs_dir = "data/raw_docs"
+manual_testset = "data/manual_testset.jsonl"
+output_dir = "outputs"
+
+[llm]
+# offline       = ไม่เรียก LLM ใช้ตัวสกัดแบบกฎ + เทมเพลตภาษาไทย (รันได้ทันที ไม่มีค่าใช้จ่าย)
+# claude_code   = เรียก Claude Code แบบ headless (`claude -p`) ใช้บัญชีที่ล็อกอิน Claude Code ไว้ ไม่ต้องมี API key
+# anthropic     = Claude API (ต้องตั้ง ANTHROPIC_API_KEY)
+# openai_compat = API แบบ OpenAI-compatible เช่น Typhoon, Ollama, vLLM (ต้องตั้ง LLM_API_KEY และ base_url)
+backend = "offline"
+model = ""                # เว้นว่าง = ค่าเริ่มต้นของ backend (claude_code: sonnet, anthropic: claude-sonnet-5-5)
+base_url = ""             # ใช้กับ openai_compat เช่น http://localhost:11434/v1 (Ollama)
+stages = ["extract", "rephrase", "answer", "judge"]   # ขั้นที่ใช้ LLM เมื่อ backend ไม่ใช่ offline
+concurrency = 4           # จำนวนคำขอ LLM พร้อมกัน
+timeout = 300             # วินาทีต่อคำขอ
+temperature = 0.3
+max_tokens = 1200
+cache = true              # cache คำตอบ LLM ลงดิสก์ รันซ้ำไม่เสียโควตา
+max_calls = 3000          # เพดานจำนวนครั้งที่เรียก LLM ต่อการรัน (กันโควตาหมด)
+
+[generation]
+target_total = 300        # จำนวนคำถามสังเคราะห์เป้าหมาย
+multi_hop_ratio = 0.5     # สัดส่วนคำถาม multi-hop
+category_share = { leave = 1.0, welfare = 1.0, salary = 1.0 }   # โควตาต่อหมวด (สมดุล = เท่ากัน)
+dedupe_threshold = 0.90   # Jaccard ของ token ที่ถือว่าคำถามซ้ำ (หรือชนิดเดียวกันบนหลักฐานชุดเดียวกัน)
+paraphrase = true         # เติมคำขึ้นต้น/ลงท้ายและคำพ้องแบบภาษาพูด (โหมด offline)
+seed = 42
+
+[rag]
+top_k = 3                 # จำนวน section ที่ retriever ดึงมา
+answer_clauses = 2        # จำนวนข้อความที่ตัวตอบแบบ extractive เลือก
+
+[evaluation]
+coverage_exclude_headings = ["วัตถุประสงค์"]
+annotation_sample_ratio = 0.2       # สุ่มให้ผู้เชี่ยวชาญตรวจ 20%
+manual_effort_hours = 32.0          # เวลาเขียนชุดคำถามเอง ~4 วันทำงาน (จากข้อเสนอโครงงาน)
+review_minutes_per_question = 2.0   # เวลาผู้เชี่ยวชาญตรวจคำถาม 1 ข้อ (สมมติฐาน ปรับได้)
+coverage_curve_draws = 30
+
+[pdpa]
+block_on = ["high"]       # หยุด pipeline ถ้าพบข้อมูลส่วนบุคคลระดับ high

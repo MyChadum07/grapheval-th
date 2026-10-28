@@ -1,0 +1,594 @@
+{
+  "chatbot_mode": "extractive",
+  "judge": "key facts",
+  "synthetic": {
+    "overall": {
+      "n": 300,
+      "accuracy": 0.78,
+      "fact_score": 0.8731,
+      "retrieval_all_hit": 0.93,
+      "retrieval_recall": 0.9594,
+      "clause_recall": 0.8706
+    },
+    "by_hop": {
+      "multi": {
+        "n": 129,
+        "accuracy": 0.5426,
+        "fact_score": 0.759,
+        "retrieval_all_hit": 0.8527,
+        "retrieval_recall": 0.9212,
+        "clause_recall": 0.7532
+      },
+      "single": {
+        "n": 171,
+        "accuracy": 0.9591,
+        "fact_score": 0.9591,
+        "retrieval_all_hit": 0.9883,
+        "retrieval_recall": 0.9883,
+        "clause_recall": 0.9591
+      }
+    },
+    "by_qtype": {
+      "aggregation": {
+        "n": 12,
+        "accuracy": 0.4167,
+        "fact_score": 0.625,
+        "retrieval_all_hit": 0.6667,
+        "retrieval_recall": 0.8194,
+        "clause_recall": 0.6667
+      },
+      "authority": {
+        "n": 26,
+        "accuracy": 0.9231,
+        "fact_score": 0.9231,
+        "retrieval_all_hit": 0.9231,
+        "retrieval_recall": 0.9231,
+        "clause_recall": 0.9231
+      },
+      "bridge": {
+        "n": 58,
+        "accuracy": 0.6207,
+        "fact_score": 0.8103,
+        "retrieval_all_hit": 0.9138,
+        "retrieval_recall": 0.9569,
+        "clause_recall": 0.8103
+      },
+      "channel": {
+        "n": 4,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "comparison": {
+        "n": 48,
+        "accuracy": 0.4167,
+        "fact_score": 0.6875,
+        "retrieval_all_hit": 0.7917,
+        "retrieval_recall": 0.8854,
+        "clause_recall": 0.6667
+      },
+      "condition": {
+        "n": 25,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "date": {
+        "n": 13,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "deadline": {
+        "n": 14,
+        "accuracy": 0.9286,
+        "fact_score": 0.9286,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.9286
+      },
+      "document": {
+        "n": 19,
+        "accuracy": 0.8947,
+        "fact_score": 0.8947,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.8947
+      },
+      "period": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "procedure": {
+        "n": 11,
+        "accuracy": 0.8182,
+        "fact_score": 0.947,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.9242
+      },
+      "value": {
+        "n": 38,
+        "accuracy": 0.9737,
+        "fact_score": 0.9737,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.9737
+      },
+      "yesno": {
+        "n": 31,
+        "accuracy": 0.9677,
+        "fact_score": 0.9677,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.9677
+      }
+    },
+    "by_category": {
+      "leave": {
+        "n": 105,
+        "accuracy": 0.7714,
+        "fact_score": 0.8556,
+        "retrieval_all_hit": 0.8667,
+        "retrieval_recall": 0.927,
+        "clause_recall": 0.8444
+      },
+      "salary": {
+        "n": 98,
+        "accuracy": 0.8265,
+        "fact_score": 0.9014,
+        "retrieval_all_hit": 0.9592,
+        "retrieval_recall": 0.9694,
+        "clause_recall": 0.9048
+      },
+      "welfare": {
+        "n": 97,
+        "accuracy": 0.7423,
+        "fact_score": 0.8634,
+        "retrieval_all_hit": 0.9691,
+        "retrieval_recall": 0.9845,
+        "clause_recall": 0.8643
+      }
+    },
+    "composition": {
+      "by_hop": {
+        "single": 171,
+        "multi": 129
+      },
+      "by_qtype": {
+        "yesno": 31,
+        "condition": 25,
+        "date": 13,
+        "channel": 4,
+        "deadline": 14,
+        "authority": 26,
+        "document": 19,
+        "value": 38,
+        "comparison": 48,
+        "aggregation": 12,
+        "procedure": 11,
+        "bridge": 58,
+        "period": 1
+      },
+      "by_category": {
+        "leave": 105,
+        "welfare": 97,
+        "salary": 98
+      }
+    }
+  },
+  "manual": {
+    "overall": {
+      "n": 60,
+      "accuracy": 0.4667,
+      "fact_score": 0.4833,
+      "retrieval_all_hit": 0.7833,
+      "retrieval_recall": 0.7833,
+      "clause_recall": 0.4833
+    },
+    "by_hop": {
+      "multi": {
+        "n": 3,
+        "accuracy": 0.0,
+        "fact_score": 0.3333,
+        "retrieval_all_hit": 0.6667,
+        "retrieval_recall": 0.6667,
+        "clause_recall": 0.3333
+      },
+      "single": {
+        "n": 57,
+        "accuracy": 0.4912,
+        "fact_score": 0.4912,
+        "retrieval_all_hit": 0.7895,
+        "retrieval_recall": 0.7895,
+        "clause_recall": 0.4912
+      }
+    },
+    "by_category": {
+      "leave": {
+        "n": 25,
+        "accuracy": 0.36,
+        "fact_score": 0.38,
+        "retrieval_all_hit": 0.76,
+        "retrieval_recall": 0.76,
+        "clause_recall": 0.38
+      },
+      "salary": {
+        "n": 15,
+        "accuracy": 0.6667,
+        "fact_score": 0.7,
+        "retrieval_all_hit": 0.8667,
+        "retrieval_recall": 0.8667,
+        "clause_recall": 0.7
+      },
+      "welfare": {
+        "n": 20,
+        "accuracy": 0.45,
+        "fact_score": 0.45,
+        "retrieval_all_hit": 0.75,
+        "retrieval_recall": 0.75,
+        "clause_recall": 0.45
+      }
+    },
+    "composition": {
+      "by_hop": {
+        "single": 57,
+        "multi": 3
+      },
+      "by_qtype": {
+        "value": 38,
+        "yesno": 4,
+        "deadline": 3,
+        "authority": 3,
+        "condition": 2,
+        "document": 2,
+        "procedure": 1,
+        "date": 4,
+        "bridge": 2,
+        "channel": 1
+      },
+      "by_category": {
+        "leave": 25,
+        "welfare": 20,
+        "salary": 15
+      }
+    }
+  },
+  "coverage": {
+    "universe": {
+      "sections": 72,
+      "clauses": 205
+    },
+    "draws": 30,
+    "synthetic": {
+      "n_questions": 300,
+      "sections_covered": 71,
+      "sections_total": 72,
+      "section_coverage": 0.9861,
+      "clauses_covered": 178,
+      "clauses_total": 205,
+      "clause_coverage": 0.8683,
+      "uncovered_sections": [
+        "HR-WF-02#2"
+      ]
+    },
+    "manual": {
+      "n_questions": 60,
+      "sections_covered": 40,
+      "sections_total": 72,
+      "section_coverage": 0.5556,
+      "clauses_covered": 53,
+      "clauses_total": 205,
+      "clause_coverage": 0.2585,
+      "uncovered_sections": [
+        "HR-LV-01#6",
+        "HR-LV-02#5",
+        "HR-LV-02#6",
+        "HR-LV-04#3",
+        "HR-LV-04#5",
+        "HR-LV-04#6",
+        "HR-LV-05#3",
+        "HR-PY-01#3",
+        "HR-PY-01#6",
+        "HR-PY-02#5",
+        "HR-PY-02#6",
+        "HR-PY-03#2",
+        "HR-PY-03#3",
+        "HR-PY-03#5",
+        "HR-PY-03#6",
+        "HR-PY-04#2",
+        "HR-PY-04#4",
+        "HR-PY-05#3",
+        "HR-PY-05#4",
+        "HR-PY-05#5",
+        "HR-PY-05#6",
+        "HR-WF-01#7",
+        "HR-WF-02#2",
+        "HR-WF-02#4",
+        "HR-WF-02#5",
+        "HR-WF-02#6",
+        "HR-WF-03#2",
+        "HR-WF-03#6",
+        "HR-WF-03#7",
+        "HR-WF-04#5",
+        "HR-WF-05#4",
+        "HR-WF-05#5"
+      ]
+    },
+    "synthetic_at_manual_size": {
+      "n": 60,
+      "section_mean": 0.6282,
+      "section_min": 0.5278,
+      "section_max": 0.7222,
+      "clause_mean": 0.3452
+    },
+    "curve_synthetic": [
+      {
+        "n": 10,
+        "section_mean": 0.1718,
+        "section_min": 0.1111,
+        "section_max": 0.2083,
+        "clause_mean": 0.0683
+      },
+      {
+        "n": 20,
+        "section_mean": 0.3023,
+        "section_min": 0.25,
+        "section_max": 0.3611,
+        "clause_mean": 0.1288
+      },
+      {
+        "n": 30,
+        "section_mean": 0.4134,
+        "section_min": 0.3611,
+        "section_max": 0.4722,
+        "clause_mean": 0.1878
+      },
+      {
+        "n": 40,
+        "section_mean": 0.4917,
+        "section_min": 0.4306,
+        "section_max": 0.5556,
+        "clause_mean": 0.2445
+      },
+      {
+        "n": 50,
+        "section_mean": 0.5759,
+        "section_min": 0.5,
+        "section_max": 0.6667,
+        "clause_mean": 0.2941
+      },
+      {
+        "n": 60,
+        "section_mean": 0.6282,
+        "section_min": 0.5278,
+        "section_max": 0.7222,
+        "clause_mean": 0.3452
+      },
+      {
+        "n": 80,
+        "section_mean": 0.7194,
+        "section_min": 0.6667,
+        "section_max": 0.8056,
+        "clause_mean": 0.4236
+      },
+      {
+        "n": 100,
+        "section_mean": 0.7824,
+        "section_min": 0.7361,
+        "section_max": 0.8194,
+        "clause_mean": 0.5011
+      },
+      {
+        "n": 150,
+        "section_mean": 0.8829,
+        "section_min": 0.8194,
+        "section_max": 0.9444,
+        "clause_mean": 0.633
+      },
+      {
+        "n": 200,
+        "section_mean": 0.9333,
+        "section_min": 0.8889,
+        "section_max": 0.9722,
+        "clause_mean": 0.7376
+      },
+      {
+        "n": 250,
+        "section_mean": 0.9639,
+        "section_min": 0.9306,
+        "section_max": 0.9861,
+        "clause_mean": 0.814
+      },
+      {
+        "n": 300,
+        "section_mean": 0.9861,
+        "section_min": 0.9861,
+        "section_max": 0.9861,
+        "clause_mean": 0.8683
+      }
+    ],
+    "curve_manual": [
+      {
+        "n": 10,
+        "section_mean": 0.138,
+        "section_min": 0.1111,
+        "section_max": 0.1528,
+        "clause_mean": 0.0509
+      },
+      {
+        "n": 20,
+        "section_mean": 0.2477,
+        "section_min": 0.2083,
+        "section_max": 0.2778,
+        "clause_mean": 0.0964
+      },
+      {
+        "n": 30,
+        "section_mean": 0.3444,
+        "section_min": 0.2778,
+        "section_max": 0.375,
+        "clause_mean": 0.1423
+      },
+      {
+        "n": 40,
+        "section_mean": 0.4296,
+        "section_min": 0.3889,
+        "section_max": 0.4722,
+        "clause_mean": 0.1833
+      },
+      {
+        "n": 50,
+        "section_mean": 0.4907,
+        "section_min": 0.4583,
+        "section_max": 0.5417,
+        "clause_mean": 0.2216
+      },
+      {
+        "n": 60,
+        "section_mean": 0.5556,
+        "section_min": 0.5556,
+        "section_max": 0.5556,
+        "clause_mean": 0.2585
+      }
+    ],
+    "by_category_synthetic": {
+      "leave": {
+        "covered": 22,
+        "total": 22,
+        "coverage": 1.0
+      },
+      "welfare": {
+        "covered": 25,
+        "total": 26,
+        "coverage": 0.9615
+      },
+      "salary": {
+        "covered": 24,
+        "total": 24,
+        "coverage": 1.0
+      }
+    },
+    "by_category_manual": {
+      "leave": {
+        "covered": 15,
+        "total": 22,
+        "coverage": 0.6818
+      },
+      "welfare": {
+        "covered": 15,
+        "total": 26,
+        "coverage": 0.5769
+      },
+      "salary": {
+        "covered": 10,
+        "total": 24,
+        "coverage": 0.4167
+      }
+    }
+  },
+  "time": {
+    "generation_seconds": 1.18,
+    "llm": {
+      "backend": "offline",
+      "model": "",
+      "stages": [],
+      "api_calls": 0,
+      "cache_hits": 0,
+      "api_seconds": 0.0
+    },
+    "expert_review_hours": 2.0,
+    "review_sample_size": 60,
+    "total_hours": 2.0,
+    "manual_baseline_hours": 32.0,
+    "reduction": 0.9375,
+    "assumptions": {
+      "review_minutes_per_question": 2.0,
+      "manual_effort_hours": 32.0
+    }
+  },
+  "kg": {
+    "nodes": 604,
+    "edges": 1348,
+    "node_types": {
+      "POLICY": 15,
+      "SECTION": 87,
+      "CLAUSE": 220,
+      "BENEFIT": 62,
+      "GROUP": 16,
+      "CONDITION": 31,
+      "QUANTITY": 144,
+      "CHANNEL": 2,
+      "AUTHORITY": 9,
+      "CONCEPT": 5,
+      "DOCUMENT": 13
+    },
+    "edge_types": {
+      "HAS_SECTION": 87,
+      "REFERS_TO": 29,
+      "HAS_CLAUSE": 220,
+      "MENTIONS": 614,
+      "ELIGIBLE_GROUP": 30,
+      "REQUIRES_CONDITION": 47,
+      "HAS_THRESHOLD": 27,
+      "HAS_VALUE": 86,
+      "HAS_DATE": 16,
+      "VIA_CHANNEL": 4,
+      "HAS_DEADLINE": 14,
+      "APPROVED_BY": 19,
+      "USES_CONCEPT": 27,
+      "GOVERNED_BY": 15,
+      "APPLIES_TO": 34,
+      "REQUIRES_DOCUMENT": 22,
+      "SUBMIT_TO": 5,
+      "RELATED_TO": 48,
+      "PROVIDED_BY": 1,
+      "RESPONSIBLE": 1,
+      "HAS_PERIOD": 1,
+      "DEFINED_BY": 1
+    },
+    "entities": 138,
+    "cross_document_entities": 47,
+    "cross_document_references": 14,
+    "semantic_triples": 398
+  },
+  "pdpa": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "stages_seconds": {
+    "load_corpus": 0.004,
+    "pdpa_scan": 0.004,
+    "build_kg": 0.146,
+    "generate_testset": 1.027,
+    "chatbot_eval": 0.113,
+    "annotation_sheet": 0.029
+  },
+  "corpus": {
+    "documents": 15,
+    "sections": 87,
+    "clauses": 220,
+    "by_category": {
+      "การลา": 5,
+      "สวัสดิการ": 5,
+      "เงินเดือนและค่าตอบแทน": 5
+    }
+  },
+  "candidates": {
+    "total": 375,
+    "single": 224,
+    "multi": 151
+  },
+  "kappa": null
+}

@@ -1,0 +1,428 @@
+﻿head,head_type,relation,tail,tail_type,source_clause
+ระเบียบการลาพักผ่อนประจำปี,POLICY,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+ระเบียบการลาป่วย,POLICY,REFERS_TO,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,
+ระเบียบการลาป่วย,POLICY,REFERS_TO,ระเบียบสวัสดิการค่ารักษาพยาบาล,POLICY,
+ระเบียบการลาป่วย,POLICY,REFERS_TO,ระเบียบโบนัสประจำปี,POLICY,
+ระเบียบการลากิจธุระ ลาอุปสมบท และลาเนื่องในโอกาสพิเศษ,POLICY,REFERS_TO,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,
+ระเบียบการลาคลอดบุตรและการลาเพื่อดูแลบุตร,POLICY,REFERS_TO,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,
+ระเบียบการลาเพื่อฝึกอบรม การลาเพื่อรับราชการทหาร และการลาโดยไม่รับค่าจ้าง,POLICY,REFERS_TO,ระเบียบโบนัสประจำปี,POLICY,
+ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,REFERS_TO,ระเบียบกองทุนสำรองเลี้ยงชีพ,POLICY,
+ระเบียบค่าล่วงเวลาและค่าทำงานในวันหยุด,POLICY,REFERS_TO,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,
+ระเบียบค่าล่วงเวลาและค่าทำงานในวันหยุด,POLICY,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+ระเบียบการประเมินผลและการปรับเงินเดือนประจำปี,POLICY,REFERS_TO,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,
+ระเบียบโบนัสประจำปี,POLICY,REFERS_TO,ระเบียบการประเมินผลและการปรับเงินเดือนประจำปี,POLICY,
+ระเบียบสวัสดิการค่ารักษาพยาบาล,POLICY,REFERS_TO,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,
+ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+ลาพักผ่อนประจำปี,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-LV-01#2.1
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-LV-01#2.1
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-LV-01#3.4
+ลาพักผ่อนประจำปี,BENEFIT,ELIGIBLE_GROUP,พนักงานทดลองงาน,GROUP,HR-LV-01#2.2
+ลาพักผ่อนประจำปี,BENEFIT,ELIGIBLE_GROUP,พนักงานสัญญาจ้าง,GROUP,HR-LV-01#2.3
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,อายุสัญญาตั้งแต่ 1 ปีขึ้นไป,CONDITION,HR-LV-01#2.3
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,1 ปี,QUANTITY,HR-LV-01#2.3
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,อายุงานไม่ถึง 3 ปี,CONDITION,HR-LV-01#3.1
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-LV-01#3.1
+ลาพักผ่อนประจำปี,BENEFIT,HAS_VALUE,6 วันทำการ (ต่อปี),QUANTITY,HR-LV-01#3.1
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 3 ปีแต่ไม่ถึง 5 ปี,CONDITION,HR-LV-01#3.2
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-LV-01#3.2
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-LV-01#3.2
+ลาพักผ่อนประจำปี,BENEFIT,HAS_VALUE,10 วันทำการ (ต่อปี),QUANTITY,HR-LV-01#3.2
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 5 ปีขึ้นไป,CONDITION,HR-LV-01#3.3
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-LV-01#3.3
+ลาพักผ่อนประจำปี,BENEFIT,HAS_VALUE,15 วันทำการ (ต่อปี),QUANTITY,HR-LV-01#3.3
+ลาพักผ่อนประจำปี,BENEFIT,HAS_VALUE,5 วันทำการ,QUANTITY,HR-LV-01#4.1
+ลาพักผ่อนประจำปี,BENEFIT,HAS_DATE,วันที่ 31 มีนาคม,QUANTITY,HR-LV-01#4.2
+ลาพักผ่อนประจำปี,BENEFIT,VIA_CHANNEL,ระบบ HR Self-Service,CHANNEL,HR-LV-01#5.1
+ลาพักผ่อนประจำปี,BENEFIT,HAS_DEADLINE,3 วันทำการ,QUANTITY,HR-LV-01#5.1
+ลาพักผ่อนประจำปี,BENEFIT,APPROVED_BY,ผู้บังคับบัญชาชั้นต้น,AUTHORITY,HR-LV-01#5.2
+ลาพักผ่อนประจำปี,BENEFIT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-LV-01#5.3
+ลาพักผ่อนประจำปี,BENEFIT,REQUIRES_CONDITION,เกิน 5 วันทำการ,CONDITION,HR-LV-01#5.3
+ลาพักผ่อนประจำปี,BENEFIT,HAS_THRESHOLD,5 วันทำการ,QUANTITY,HR-LV-01#5.3
+ค่าจ้างแทนวันลาพักผ่อนประจำปี,BENEFIT,USES_CONCEPT,อัตราค่าจ้างรายวัน,CONCEPT,HR-LV-01#6.2
+ค่าจ้างแทนวันลาพักผ่อนประจำปี,BENEFIT,GOVERNED_BY,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,HR-LV-01#6.2
+6.2,CLAUSE,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+อัตราค่าจ้างรายวัน,CONCEPT,APPLIES_TO,พนักงานประจำ,GROUP,HR-PY-01#3.1
+อัตราค่าจ้างรายวัน,CONCEPT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-PY-01#3.1
+อัตราค่าจ้างรายวัน,CONCEPT,HAS_VALUE,หารด้วย 30,QUANTITY,HR-PY-01#3.1
+ลาป่วย,BENEFIT,ELIGIBLE_GROUP,พนักงานทุกคน,GROUP,HR-LV-02#2.1
+ลาป่วย,BENEFIT,HAS_VALUE,30 วันทำการ (ต่อปี),QUANTITY,HR-LV-02#2.2
+ลาป่วย,BENEFIT,REQUIRES_CONDITION,เกิน 30 วันทำการ,CONDITION,HR-LV-02#2.3
+ลาป่วย,BENEFIT,HAS_THRESHOLD,30 วันทำการ,QUANTITY,HR-LV-02#2.3
+ลาป่วย,BENEFIT,REQUIRES_DOCUMENT,ใบรับรองแพทย์,DOCUMENT,HR-LV-02#3.1
+ลาป่วย,BENEFIT,REQUIRES_DOCUMENT,ใบรับรองแพทย์,DOCUMENT,HR-LV-02#3.2
+ลาป่วย,BENEFIT,REQUIRES_CONDITION,ตั้งแต่ 3 วันทำการติดต่อกันขึ้นไป,CONDITION,HR-LV-02#3.1
+ลาป่วย,BENEFIT,HAS_THRESHOLD,3 วันทำการ,QUANTITY,HR-LV-02#3.1
+ลาป่วย,BENEFIT,REQUIRES_DOCUMENT,หนังสือรับรองการนอนโรงพยาบาล,DOCUMENT,HR-LV-02#3.2
+ลาป่วย,BENEFIT,SUBMIT_TO,ผู้บังคับบัญชาชั้นต้น,AUTHORITY,HR-LV-02#4.1
+ลาป่วย,BENEFIT,VIA_CHANNEL,ระบบ HR Self-Service,CHANNEL,HR-LV-02#4.2
+ลาป่วย,BENEFIT,HAS_DEADLINE,3 วันทำการ,QUANTITY,HR-LV-02#4.2
+ลาป่วย,BENEFIT,REQUIRES_DOCUMENT,รายงานอุบัติเหตุจากการทำงาน,DOCUMENT,HR-LV-02#5.3
+ลาป่วย,BENEFIT,SUBMIT_TO,ฝ่ายความปลอดภัย,AUTHORITY,HR-LV-02#5.3
+ลาป่วย,BENEFIT,HAS_DEADLINE,24 ชั่วโมง,QUANTITY,HR-LV-02#5.3
+ลาป่วย,BENEFIT,RELATED_TO,ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,HR-LV-02#6.1
+ลาป่วย,BENEFIT,GOVERNED_BY,ระเบียบสวัสดิการค่ารักษาพยาบาล,POLICY,HR-LV-02#6.1
+ลาป่วย,BENEFIT,RELATED_TO,โบนัสประจำปี,BENEFIT,HR-LV-02#6.2
+ลาป่วย,BENEFIT,GOVERNED_BY,ระเบียบโบนัสประจำปี,POLICY,HR-LV-02#6.2
+5.2,CLAUSE,REFERS_TO,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,GOVERNED_BY,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,HR-LV-02#5.2
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,GOVERNED_BY,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,HR-WF-01#7.2
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,RELATED_TO,ประกันชีวิตกลุ่ม,BENEFIT,HR-WF-02#1.1
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,RELATED_TO,ประกันอุบัติเหตุกลุ่ม,BENEFIT,HR-WF-02#1.1
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,HAS_VALUE,"200,000 บาท (ต่อครั้ง)",QUANTITY,HR-WF-02#5.1
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,USES_CONCEPT,กองทุนเงินทดแทน,CONCEPT,HR-WF-02#5.2
+ค่ารักษาพยาบาลกรณีประสบอันตรายจากการทำงาน,BENEFIT,REQUIRES_DOCUMENT,รายงานอุบัติเหตุจากการทำงาน,DOCUMENT,HR-WF-02#5.3
+6.1,CLAUSE,REFERS_TO,ระเบียบสวัสดิการค่ารักษาพยาบาล,POLICY,
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,ELIGIBLE_GROUP,ครอบครัวของพนักงาน,GROUP,HR-WF-01#2.3
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,APPLIES_TO,ครอบครัวของพนักงาน,GROUP,HR-WF-01#3.2
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-01#2.3
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 3 ปีขึ้นไป,CONDITION,HR-WF-01#2.3
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-WF-01#2.3
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,HAS_VALUE,"20,000 บาท (ต่อปี)",QUANTITY,HR-WF-01#3.1
+ค่ารักษาพยาบาลผู้ป่วยนอก,BENEFIT,HAS_VALUE,"10,000 บาท (ต่อปี)",QUANTITY,HR-WF-01#3.2
+6.2,CLAUSE,REFERS_TO,ระเบียบโบนัสประจำปี,POLICY,
+โบนัสประจำปี,BENEFIT,RELATED_TO,ลาโดยไม่รับค่าจ้าง,BENEFIT,HR-LV-05#4.4
+โบนัสประจำปี,BENEFIT,RELATED_TO,ลาโดยไม่รับค่าจ้าง,BENEFIT,HR-PY-04#4.2
+โบนัสประจำปี,BENEFIT,GOVERNED_BY,ระเบียบโบนัสประจำปี,POLICY,HR-LV-05#4.4
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-PY-04#2.1
+โบนัสประจำปี,BENEFIT,HAS_DATE,วันที่ 31 ธันวาคม,QUANTITY,HR-PY-04#2.1
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ลาออกก่อนวันจ่ายโบนัส,CONDITION,HR-PY-04#2.2
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-PY-04#3.1
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-04#3.1
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-04#3.2
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-04#3.3
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-04#3.4
+โบนัสประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-04#3.5
+โบนัสประจำปี,BENEFIT,GOVERNED_BY,ระเบียบการประเมินผลและการปรับเงินเดือนประจำปี,POLICY,HR-PY-04#3.1
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด A,CONDITION,HR-PY-04#3.2
+โบนัสประจำปี,BENEFIT,HAS_VALUE,3 เดือน,QUANTITY,HR-PY-04#3.2
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด B,CONDITION,HR-PY-04#3.3
+โบนัสประจำปี,BENEFIT,HAS_VALUE,2 เดือน,QUANTITY,HR-PY-04#3.3
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด C,CONDITION,HR-PY-04#3.4
+โบนัสประจำปี,BENEFIT,HAS_VALUE,1 เดือน,QUANTITY,HR-PY-04#3.4
+โบนัสประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด D,CONDITION,HR-PY-04#3.5
+โบนัสประจำปี,BENEFIT,HAS_VALUE,0.5 เดือน,QUANTITY,HR-PY-04#3.5
+โบนัสประจำปี,BENEFIT,HAS_DATE,เดือนกุมภาพันธ์,QUANTITY,HR-PY-04#5.1
+โบนัสประจำปี,BENEFIT,APPROVED_BY,คณะกรรมการบริษัท,AUTHORITY,HR-PY-04#5.2
+ลากิจธุระ,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-LV-03#2.1
+ลากิจธุระ,BENEFIT,HAS_VALUE,3 วันทำการ (ต่อปี),QUANTITY,HR-LV-03#2.1
+ลากิจธุระ,BENEFIT,APPROVED_BY,ผู้บังคับบัญชาชั้นต้น,AUTHORITY,HR-LV-03#2.2
+ลากิจธุระ,BENEFIT,HAS_DEADLINE,1 วันทำการ,QUANTITY,HR-LV-03#2.2
+ลาอุปสมบท,BENEFIT,ELIGIBLE_GROUP,พนักงานชาย,GROUP,HR-LV-03#3.1
+ลาอุปสมบท,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 2 ปีขึ้นไป,CONDITION,HR-LV-03#3.1
+ลาอุปสมบท,BENEFIT,HAS_THRESHOLD,2 ปี,QUANTITY,HR-LV-03#3.1
+ลาอุปสมบท,BENEFIT,HAS_VALUE,15 วัน,QUANTITY,HR-LV-03#3.1
+ลาอุปสมบท,BENEFIT,HAS_VALUE,1 ครั้ง (ตลอดอายุงาน),QUANTITY,HR-LV-03#3.2
+ลาอุปสมบท,BENEFIT,REQUIRES_DOCUMENT,หนังสือรับรองจากวัด,DOCUMENT,HR-LV-03#3.3
+ลาอุปสมบท,BENEFIT,HAS_DEADLINE,30 วัน,QUANTITY,HR-LV-03#3.3
+ลาอุปสมบท,BENEFIT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-LV-03#3.4
+ลาเพื่อสมรส,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-LV-03#4.1
+ลาเพื่อสมรส,BENEFIT,HAS_VALUE,3 วันทำการ,QUANTITY,HR-LV-03#4.1
+ลาเพื่อสมรส,BENEFIT,REQUIRES_DOCUMENT,สำเนาทะเบียนสมรส,DOCUMENT,HR-LV-03#4.2
+ลาเพื่อสมรส,BENEFIT,HAS_DEADLINE,30 วัน,QUANTITY,HR-LV-03#4.2
+ลาเพื่อสมรส,BENEFIT,RELATED_TO,เงินช่วยเหลือกรณีสมรส,BENEFIT,HR-LV-03#4.3
+ลาเพื่อสมรส,BENEFIT,GOVERNED_BY,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,HR-LV-03#4.3
+ลาเพื่อจัดการงานศพ,BENEFIT,RELATED_TO,ลากิจธุระ,BENEFIT,HR-LV-03#1.1
+ลาเพื่อจัดการงานศพ,BENEFIT,RELATED_TO,ลาอุปสมบท,BENEFIT,HR-LV-03#1.1
+ลาเพื่อจัดการงานศพ,BENEFIT,RELATED_TO,ลาเพื่อสมรส,BENEFIT,HR-LV-03#1.1
+ลาเพื่อจัดการงานศพ,BENEFIT,HAS_VALUE,3 วันทำการ,QUANTITY,HR-LV-03#5.1
+ลาเพื่อจัดการงานศพ,BENEFIT,REQUIRES_DOCUMENT,สำเนาใบมรณบัตร,DOCUMENT,HR-LV-03#5.2
+ลาเพื่อจัดการงานศพ,BENEFIT,RELATED_TO,เงินช่วยเหลือกรณีครอบครัวเสียชีวิต,BENEFIT,HR-LV-03#5.3
+ลาเพื่อจัดการงานศพ,BENEFIT,GOVERNED_BY,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,HR-LV-03#5.3
+4.3,CLAUSE,REFERS_TO,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,
+เงินช่วยเหลือกรณีสมรส,BENEFIT,HAS_VALUE,"3,000 บาท",QUANTITY,HR-WF-03#3.1
+เงินช่วยเหลือกรณีสมรส,BENEFIT,HAS_VALUE,1 ครั้ง (ตลอดอายุงาน),QUANTITY,HR-WF-03#3.2
+เงินช่วยเหลือกรณีสมรส,BENEFIT,REQUIRES_DOCUMENT,สำเนาทะเบียนสมรส,DOCUMENT,HR-WF-03#3.3
+เงินช่วยเหลือกรณีสมรส,BENEFIT,HAS_DEADLINE,90 วัน,QUANTITY,HR-WF-03#3.4
+5.3,CLAUSE,REFERS_TO,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,
+เงินช่วยเหลือกรณีครอบครัวเสียชีวิต,BENEFIT,HAS_VALUE,"10,000 บาท (ต่อคน)",QUANTITY,HR-WF-03#5.1
+ลาคลอดบุตร,BENEFIT,ELIGIBLE_GROUP,พนักงานหญิง,GROUP,HR-LV-04#2.1
+ลาคลอดบุตร,BENEFIT,ELIGIBLE_GROUP,พนักงานหญิง,GROUP,HR-LV-04#6.2
+ลาคลอดบุตร,BENEFIT,HAS_VALUE,98 วัน (ต่อครรภ์),QUANTITY,HR-LV-04#2.1
+ลาคลอดบุตร,BENEFIT,REQUIRES_DOCUMENT,ใบรับรองแพทย์,DOCUMENT,HR-LV-04#2.4
+ลาคลอดบุตร,BENEFIT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-LV-04#2.5
+ลาคลอดบุตร,BENEFIT,RELATED_TO,ห้องให้นมบุตร,BENEFIT,HR-LV-04#6.2
+ลาคลอดบุตร,BENEFIT,RELATED_TO,ลาป่วย,BENEFIT,HR-PY-04#4.3
+ลาคลอดบุตร,BENEFIT,RELATED_TO,โบนัสประจำปี,BENEFIT,HR-PY-04#4.3
+ค่าจ้างระหว่างลาคลอดบุตร,BENEFIT,HAS_VALUE,45 วัน,QUANTITY,HR-LV-04#2.2
+เงินสงเคราะห์กรณีคลอดบุตร,BENEFIT,RELATED_TO,ลาคลอดบุตร,BENEFIT,HR-LV-04#2.3
+เงินสงเคราะห์กรณีคลอดบุตร,BENEFIT,PROVIDED_BY,สำนักงานประกันสังคม,AUTHORITY,HR-LV-04#2.3
+ลาเพื่อตรวจครรภ์,BENEFIT,ELIGIBLE_GROUP,พนักงานหญิง,GROUP,HR-LV-04#3.1
+ลาเพื่อตรวจครรภ์,BENEFIT,HAS_VALUE,4 ครั้ง (ต่อครรภ์),QUANTITY,HR-LV-04#3.1
+ลาเพื่อช่วยเหลือภรรยาที่คลอดบุตร,BENEFIT,ELIGIBLE_GROUP,พนักงานชาย,GROUP,HR-LV-04#4.1
+ลาเพื่อช่วยเหลือภรรยาที่คลอดบุตร,BENEFIT,HAS_VALUE,5 วันทำการ,QUANTITY,HR-LV-04#4.1
+ลาเพื่อช่วยเหลือภรรยาที่คลอดบุตร,BENEFIT,HAS_DEADLINE,30 วัน,QUANTITY,HR-LV-04#4.2
+ลาเพื่อช่วยเหลือภรรยาที่คลอดบุตร,BENEFIT,REQUIRES_DOCUMENT,สำเนาสูติบัตร,DOCUMENT,HR-LV-04#4.3
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-LV-04#5.1
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,REQUIRES_CONDITION,บุตรอายุไม่เกิน 1 ปี,CONDITION,HR-LV-04#5.1
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,HAS_THRESHOLD,1 ปี,QUANTITY,HR-LV-04#5.1
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,HAS_VALUE,90 วัน,QUANTITY,HR-LV-04#5.1
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,APPROVED_BY,ผู้อำนวยการฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-LV-04#5.2
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,RELATED_TO,ลาพักผ่อนประจำปี,BENEFIT,HR-LV-04#5.3
+ลาเพื่อเลี้ยงดูบุตร,BENEFIT,RELATED_TO,เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-LV-04#5.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-04#3.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-04#3.4
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#3.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#3.4
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,สมาชิกกองทุน,GROUP,HR-WF-04#4.1
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,สมาชิกกองทุน,GROUP,HR-WF-04#4.1
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#4.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#4.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,อายุงานไม่ถึง 5 ปี,CONDITION,HR-WF-04#3.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 3,QUANTITY,HR-WF-04#3.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-WF-04#3.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 5 ปีขึ้นไป,CONDITION,HR-WF-04#3.4
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 5,QUANTITY,HR-WF-04#3.4
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-WF-04#3.4
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,อายุสมาชิกไม่ถึง 3 ปี,CONDITION,HR-WF-04#4.1
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-WF-04#4.1
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,อายุสมาชิกตั้งแต่ 3 ปีแต่ไม่ถึง 5 ปี,CONDITION,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 50,QUANTITY,HR-WF-04#4.2
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,อายุสมาชิกตั้งแต่ 5 ปีขึ้นไป,CONDITION,HR-WF-04#4.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_THRESHOLD,5 ปี,QUANTITY,HR-WF-04#4.3
+เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 100,QUANTITY,HR-WF-04#4.3
+6.1,CLAUSE,REFERS_TO,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,
+เงินช่วยเหลือกรณีคลอดบุตร,BENEFIT,GOVERNED_BY,ระเบียบเงินช่วยเหลือกรณีต่าง ๆ,POLICY,HR-LV-04#6.1
+เงินช่วยเหลือกรณีคลอดบุตร,BENEFIT,HAS_VALUE,"2,000 บาท (ต่อคน)",QUANTITY,HR-WF-03#4.1
+เงินช่วยเหลือกรณีคลอดบุตร,BENEFIT,HAS_VALUE,2 คน,QUANTITY,HR-WF-03#4.2
+เงินช่วยเหลือกรณีคลอดบุตร,BENEFIT,REQUIRES_DOCUMENT,สำเนาสูติบัตร,DOCUMENT,HR-WF-03#4.4
+ลาเพื่อฝึกอบรม,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-LV-05#2.1
+ลาเพื่อฝึกอบรม,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 1 ปีขึ้นไป,CONDITION,HR-LV-05#2.1
+ลาเพื่อฝึกอบรม,BENEFIT,HAS_THRESHOLD,1 ปี,QUANTITY,HR-LV-05#2.1
+ลาเพื่อฝึกอบรม,BENEFIT,HAS_VALUE,30 วัน (ต่อปี),QUANTITY,HR-LV-05#2.1
+ลาเพื่อฝึกอบรม,BENEFIT,REQUIRES_DOCUMENT,หลักสูตรหรือกำหนดการอบรม,DOCUMENT,HR-LV-05#2.2
+ลาเพื่อฝึกอบรม,BENEFIT,HAS_DEADLINE,15 วัน,QUANTITY,HR-LV-05#2.2
+ลาเพื่อฝึกอบรม,BENEFIT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-LV-05#2.3
+ลาเพื่อรับราชการทหาร,BENEFIT,REQUIRES_DOCUMENT,สำเนาหมายเรียก,DOCUMENT,HR-LV-05#3.3
+ลาโดยไม่รับค่าจ้าง,BENEFIT,RELATED_TO,ลาเพื่อฝึกอบรม,BENEFIT,HR-LV-05#1.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,RELATED_TO,ลาเพื่อรับราชการทหาร,BENEFIT,HR-LV-05#1.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-LV-05#4.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 3 ปีขึ้นไป,CONDITION,HR-LV-05#4.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-LV-05#4.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,HAS_VALUE,90 วัน (ต่อครั้ง),QUANTITY,HR-LV-05#4.1
+ลาโดยไม่รับค่าจ้าง,BENEFIT,APPROVED_BY,ผู้อำนวยการฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-LV-05#4.2
+ลาโดยไม่รับค่าจ้าง,BENEFIT,RELATED_TO,เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-LV-05#4.3
+ทุนฝึกอบรม,BENEFIT,REQUIRES_CONDITION,"ตั้งแต่ 50,000 บาทขึ้นไป",CONDITION,HR-LV-05#2.4
+ทุนฝึกอบรม,BENEFIT,HAS_THRESHOLD,"50,000 บาท",QUANTITY,HR-LV-05#2.4
+ทุนฝึกอบรม,BENEFIT,HAS_VALUE,1 ปี,QUANTITY,HR-LV-05#2.4
+ค่าจ้างระหว่างลาเพื่อรับราชการทหาร,BENEFIT,HAS_VALUE,60 วัน (ต่อปี),QUANTITY,HR-LV-05#3.2
+4.4,CLAUSE,REFERS_TO,ระเบียบโบนัสประจำปี,POLICY,
+การจ่ายเงินเดือน,BENEFIT,APPLIES_TO,พนักงานประจำ,GROUP,HR-PY-01#2.1
+การจ่ายเงินเดือน,BENEFIT,HAS_VALUE,1 ครั้ง (ต่อเดือน),QUANTITY,HR-PY-01#2.1
+การจ่ายเงินเดือน,BENEFIT,HAS_DATE,วันที่ 25,QUANTITY,HR-PY-01#2.1
+การจ่ายเงินเดือน,BENEFIT,APPLIES_TO,พนักงานรายวัน,GROUP,HR-PY-01#2.3
+การจ่ายเงินเดือน,BENEFIT,HAS_VALUE,2 งวด (ต่อเดือน),QUANTITY,HR-PY-01#2.3
+การจ่ายเงินเดือน,BENEFIT,HAS_DATE,วันที่ 10,QUANTITY,HR-PY-01#2.3
+การจ่ายเงินเดือน,BENEFIT,HAS_DATE,วันที่ 25,QUANTITY,HR-PY-01#2.3
+การจ่ายเงินเดือน,BENEFIT,SUBMIT_TO,ฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-PY-01#5.2
+การจ่ายเงินเดือน,BENEFIT,HAS_DEADLINE,7 วัน,QUANTITY,HR-PY-01#5.2
+อัตราค่าจ้างรายชั่วโมง,CONCEPT,USES_CONCEPT,อัตราค่าจ้างรายวัน,CONCEPT,HR-PY-01#3.2
+อัตราค่าจ้างรายชั่วโมง,CONCEPT,HAS_VALUE,หารด้วย 8,QUANTITY,HR-PY-01#3.2
+อัตราค่าจ้างรายชั่วโมง,CONCEPT,GOVERNED_BY,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,HR-PY-02#3.4
+เงินสมทบประกันสังคม,BENEFIT,HAS_VALUE,ร้อยละ 5,QUANTITY,HR-PY-01#4.1
+เงินสมทบประกันสังคม,BENEFIT,HAS_VALUE,750 บาท (ต่อเดือน),QUANTITY,HR-PY-01#4.1
+4.3,CLAUSE,REFERS_TO,ระเบียบกองทุนสำรองเลี้ยงชีพ,POLICY,
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-PY-01#4.3
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#3.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#3.2
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#4.4
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,สมาชิกกองทุน,GROUP,HR-WF-04#5.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,GOVERNED_BY,ระเบียบกองทุนสำรองเลี้ยงชีพ,POLICY,HR-PY-01#4.3
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,กองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#3.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,กองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#3.2
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-04#3.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-04#3.2
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 2,QUANTITY,HR-WF-04#3.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,ร้อยละ 15,QUANTITY,HR-WF-04#3.2
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,1 ครั้ง (ต่อปี),QUANTITY,HR-WF-04#5.1
+เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_DATE,เดือนมกราคม,QUANTITY,HR-WF-04#5.1
+สลิปเงินเดือน,BENEFIT,VIA_CHANNEL,ระบบ HR Self-Service,CHANNEL,HR-PY-01#5.1
+สลิปเงินเดือน,BENEFIT,HAS_DATE,วันที่ 23,QUANTITY,HR-PY-01#5.1
+บัญชีรับเงินเดือน,BENEFIT,SUBMIT_TO,ฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-PY-01#6.2
+บัญชีรับเงินเดือน,BENEFIT,HAS_DATE,วันที่ 10,QUANTITY,HR-PY-01#6.2
+ค่าล่วงเวลา,BENEFIT,ELIGIBLE_GROUP,พนักงานระดับปฏิบัติการ,GROUP,HR-PY-02#2.1
+ค่าล่วงเวลา,BENEFIT,ELIGIBLE_GROUP,พนักงานรายวัน,GROUP,HR-PY-02#2.1
+ค่าล่วงเวลา,BENEFIT,RELATED_TO,ค่าทำงานในวันหยุด,BENEFIT,HR-PY-02#2.1
+ค่าล่วงเวลา,BENEFIT,ELIGIBLE_GROUP,ผู้บริหารระดับผู้จัดการขึ้นไป,GROUP,HR-PY-02#2.2
+ค่าล่วงเวลา,BENEFIT,RELATED_TO,ค่าตำแหน่ง,BENEFIT,HR-PY-02#2.2
+ค่าล่วงเวลา,BENEFIT,GOVERNED_BY,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,HR-PY-02#2.2
+ค่าล่วงเวลา,BENEFIT,USES_CONCEPT,อัตราค่าจ้างรายชั่วโมง,CONCEPT,HR-PY-02#3.1
+ค่าล่วงเวลา,BENEFIT,HAS_VALUE,1.5 เท่า,QUANTITY,HR-PY-02#3.1
+ค่าล่วงเวลา,BENEFIT,APPROVED_BY,ผู้บังคับบัญชาชั้นต้น,AUTHORITY,HR-PY-02#4.1
+ค่าล่วงเวลา,BENEFIT,VIA_CHANNEL,เครื่องบันทึกเวลา,CHANNEL,HR-PY-02#4.3
+ค่าล่วงเวลา,BENEFIT,RELATED_TO,ค่าอาหารระหว่างทำงานล่วงเวลา,BENEFIT,HR-PY-02#6.1
+ค่าล่วงเวลา,BENEFIT,REQUIRES_CONDITION,ตั้งแต่ 3 ชั่วโมงขึ้นไป,CONDITION,HR-PY-02#6.1
+ค่าล่วงเวลา,BENEFIT,HAS_THRESHOLD,3 ชั่วโมง,QUANTITY,HR-PY-02#6.1
+ค่าทำงานในวันหยุด,BENEFIT,RELATED_TO,ค่าล่วงเวลา,BENEFIT,HR-PY-02#1.1
+ค่าทำงานในวันหยุด,BENEFIT,RELATED_TO,ค่าล่วงเวลา,BENEFIT,HR-PY-02#4.2
+ค่าทำงานในวันหยุด,BENEFIT,RELATED_TO,ค่าล่วงเวลา,BENEFIT,HR-PY-02#5.1
+ค่าทำงานในวันหยุด,BENEFIT,USES_CONCEPT,อัตราค่าจ้างรายชั่วโมง,CONCEPT,HR-PY-02#3.2
+ค่าทำงานในวันหยุด,BENEFIT,HAS_VALUE,2 เท่า,QUANTITY,HR-PY-02#3.2
+ค่าทำงานในวันหยุด,BENEFIT,HAS_VALUE,36 ชั่วโมง (ต่อสัปดาห์),QUANTITY,HR-PY-02#4.2
+2.2,CLAUSE,REFERS_TO,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,
+ค่าตำแหน่ง,BENEFIT,RELATED_TO,การปรับเงินเดือนกรณีเลื่อนตำแหน่ง,BENEFIT,HR-PY-03#6.2
+ค่าตำแหน่ง,BENEFIT,APPLIES_TO,ผู้บริหารระดับผู้จัดการขึ้นไป,GROUP,HR-PY-03#6.2
+ค่าตำแหน่ง,BENEFIT,GOVERNED_BY,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,HR-PY-03#6.2
+ค่าตำแหน่ง,BENEFIT,APPLIES_TO,ผู้บริหารระดับผู้จัดการแผนก,GROUP,HR-PY-05#5.1
+ค่าตำแหน่ง,BENEFIT,HAS_VALUE,"5,000 บาท (ต่อเดือน)",QUANTITY,HR-PY-05#5.1
+ค่าตำแหน่ง,BENEFIT,APPLIES_TO,ผู้บริหารระดับผู้จัดการฝ่าย,GROUP,HR-PY-05#5.2
+ค่าตำแหน่ง,BENEFIT,HAS_VALUE,"10,000 บาท (ต่อเดือน)",QUANTITY,HR-PY-05#5.2
+ค่าตำแหน่ง,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-PY-05#5.3
+ค่าตำแหน่ง,BENEFIT,RELATED_TO,โบนัสประจำปี,BENEFIT,HR-PY-05#5.3
+ค่าตำแหน่ง,BENEFIT,RELATED_TO,ค่าล่วงเวลา,BENEFIT,HR-PY-05#5.3
+ค่าล่วงเวลาในวันหยุด,BENEFIT,USES_CONCEPT,อัตราค่าจ้างรายชั่วโมง,CONCEPT,HR-PY-02#3.3
+ค่าล่วงเวลาในวันหยุด,BENEFIT,HAS_VALUE,3 เท่า,QUANTITY,HR-PY-02#3.3
+3.4,CLAUSE,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+ค่าอาหารระหว่างทำงานล่วงเวลา,BENEFIT,HAS_VALUE,80 บาท (ต่อครั้ง),QUANTITY,HR-PY-02#6.1
+ผลการประเมินการปฏิบัติงาน,CONCEPT,HAS_VALUE,2 ครั้ง (ต่อปี),QUANTITY,HR-PY-03#2.1
+ผลการประเมินการปฏิบัติงาน,CONCEPT,HAS_DATE,เดือนมิถุนายน,QUANTITY,HR-PY-03#2.1
+ผลการประเมินการปฏิบัติงาน,CONCEPT,HAS_DATE,เดือนธันวาคม,QUANTITY,HR-PY-03#2.1
+ผลการประเมินการปฏิบัติงาน,CONCEPT,HAS_VALUE,5 เกรด,QUANTITY,HR-PY-03#2.2
+ผลการประเมินการปฏิบัติงาน,CONCEPT,RESPONSIBLE,ผู้บังคับบัญชาชั้นต้น,AUTHORITY,HR-PY-03#2.3
+ผลการประเมินการปฏิบัติงาน,CONCEPT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-PY-03#2.3
+ผลการประเมินการปฏิบัติงาน,CONCEPT,RELATED_TO,การปรับเงินเดือนประจำปี,BENEFIT,HR-PY-03#4.4
+ผลการประเมินการปฏิบัติงาน,CONCEPT,REQUIRES_CONDITION,ผลการประเมินเกรด D หรือ E,CONDITION,HR-PY-03#4.4
+ผลการประเมินการปฏิบัติงาน,CONCEPT,RELATED_TO,โบนัสประจำปี,BENEFIT,HR-PY-04#2.3
+ผลการประเมินการปฏิบัติงาน,CONCEPT,REQUIRES_CONDITION,ผลการประเมินเกรด E,CONDITION,HR-PY-04#2.3
+การปรับเงินเดือนประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-03#1.1
+การปรับเงินเดือนประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-03#4.1
+การปรับเงินเดือนประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-03#4.2
+การปรับเงินเดือนประจำปี,BENEFIT,USES_CONCEPT,ผลการประเมินการปฏิบัติงาน,CONCEPT,HR-PY-03#4.3
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-PY-03#3.1
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 6 เดือนขึ้นไป,CONDITION,HR-PY-03#3.1
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_THRESHOLD,6 เดือน,QUANTITY,HR-PY-03#3.1
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_DATE,วันที่ 31 ธันวาคม,QUANTITY,HR-PY-03#3.1
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,ได้รับหนังสือเตือนเป็นลายลักษณ์อักษร,CONDITION,HR-PY-03#3.2
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด A,CONDITION,HR-PY-03#4.1
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_VALUE,ร้อยละ 7,QUANTITY,HR-PY-03#4.1
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด B,CONDITION,HR-PY-03#4.2
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_VALUE,ร้อยละ 5,QUANTITY,HR-PY-03#4.2
+การปรับเงินเดือนประจำปี,BENEFIT,REQUIRES_CONDITION,ผลการประเมินเกรด C,CONDITION,HR-PY-03#4.3
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_VALUE,ร้อยละ 3,QUANTITY,HR-PY-03#4.3
+การปรับเงินเดือนประจำปี,BENEFIT,HAS_DATE,วันที่ 1 มกราคม,QUANTITY,HR-PY-03#5.1
+การปรับเงินเดือนประจำปี,BENEFIT,APPROVED_BY,กรรมการผู้จัดการ,AUTHORITY,HR-PY-03#5.2
+การปรับเงินเดือนกรณีเลื่อนตำแหน่ง,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-PY-03#6.1
+การปรับเงินเดือนกรณีเลื่อนตำแหน่ง,BENEFIT,HAS_VALUE,ร้อยละ 10,QUANTITY,HR-PY-03#6.1
+6.2,CLAUSE,REFERS_TO,ระเบียบเบี้ยเลี้ยง ค่าเดินทาง และค่าตำแหน่ง,POLICY,
+3.1,CLAUSE,REFERS_TO,ระเบียบการประเมินผลและการปรับเงินเดือนประจำปี,POLICY,
+เบี้ยเลี้ยงเดินทาง,BENEFIT,RELATED_TO,ค่าเดินทาง,BENEFIT,HR-PY-05#4.3
+เบี้ยเลี้ยงเดินทาง,BENEFIT,RELATED_TO,ค่าเดินทาง,BENEFIT,HR-PY-05#4.4
+เบี้ยเลี้ยงเดินทาง,BENEFIT,HAS_DEADLINE,30 วัน,QUANTITY,HR-PY-05#4.3
+เบี้ยเลี้ยงเดินทาง,BENEFIT,APPROVED_BY,ผู้จัดการฝ่าย,AUTHORITY,HR-PY-05#4.4
+ค่าเดินทาง,BENEFIT,REQUIRES_DOCUMENT,รายงานการเดินทาง,DOCUMENT,HR-PY-05#4.2
+ค่าเดินทาง,BENEFIT,REQUIRES_DOCUMENT,ใบเสร็จรับเงิน,DOCUMENT,HR-PY-05#4.2
+ค่ากะ,BENEFIT,RELATED_TO,เบี้ยเลี้ยงเดินทาง,BENEFIT,HR-PY-05#1.1
+ค่ากะ,BENEFIT,RELATED_TO,ค่าเดินทาง,BENEFIT,HR-PY-05#1.1
+ค่ากะ,BENEFIT,RELATED_TO,ค่าตำแหน่ง,BENEFIT,HR-PY-05#1.1
+ค่ากะ,BENEFIT,HAS_VALUE,100 บาท (ต่อวัน),QUANTITY,HR-PY-05#6.1
+ค่ากะ,BENEFIT,REQUIRES_CONDITION,ตั้งแต่ 20 วันขึ้นไป,CONDITION,HR-PY-05#6.2
+ค่ากะ,BENEFIT,HAS_THRESHOLD,20 วัน,QUANTITY,HR-PY-05#6.2
+ค่ากะ,BENEFIT,HAS_VALUE,500 บาท (ต่อเดือน),QUANTITY,HR-PY-05#6.2
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,APPLIES_TO,พนักงานระดับปฏิบัติการ,GROUP,HR-PY-05#2.1
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,HAS_VALUE,400 บาท (ต่อวัน),QUANTITY,HR-PY-05#2.1
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,APPLIES_TO,ผู้บริหารระดับผู้จัดการขึ้นไป,GROUP,HR-PY-05#2.2
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,HAS_VALUE,600 บาท (ต่อวัน),QUANTITY,HR-PY-05#2.2
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,REQUIRES_CONDITION,ไม่ถึง 6 ชั่วโมง,CONDITION,HR-PY-05#2.3
+เบี้ยเลี้ยงเดินทางในประเทศ,BENEFIT,HAS_THRESHOLD,6 ชั่วโมง,QUANTITY,HR-PY-05#2.3
+เบี้ยเลี้ยงเดินทางต่างประเทศ,BENEFIT,HAS_VALUE,50 ดอลลาร์สหรัฐ (ต่อวัน),QUANTITY,HR-PY-05#3.1
+เบี้ยเลี้ยงเดินทางต่างประเทศ,BENEFIT,APPROVED_BY,กรรมการผู้จัดการ,AUTHORITY,HR-PY-05#3.2
+ค่าชดเชยน้ำมัน,BENEFIT,HAS_VALUE,6 บาท (ต่อกิโลเมตร),QUANTITY,HR-PY-05#4.1
+ค่ารักษาพยาบาล,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-01#2.1
+ค่ารักษาพยาบาล,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-WF-01#2.1
+ค่ารักษาพยาบาล,BENEFIT,ELIGIBLE_GROUP,พนักงานทดลองงาน,GROUP,HR-WF-01#2.2
+ค่ารักษาพยาบาล,BENEFIT,REQUIRES_CONDITION,เฉพาะกรณีอุบัติเหตุ,CONDITION,HR-WF-01#2.2
+ค่ารักษาพยาบาล,BENEFIT,HAS_DEADLINE,60 วัน,QUANTITY,HR-WF-01#6.1
+ค่ารักษาพยาบาล,BENEFIT,REQUIRES_DOCUMENT,ใบเสร็จรับเงิน,DOCUMENT,HR-WF-01#6.2
+ค่ารักษาพยาบาล,BENEFIT,REQUIRES_DOCUMENT,ใบรับรองแพทย์,DOCUMENT,HR-WF-01#6.2
+ค่ารักษาพยาบาล,BENEFIT,APPROVED_BY,ฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-WF-01#6.3
+ค่ารักษาพยาบาลผู้ป่วยใน,BENEFIT,HAS_VALUE,"100,000 บาท (ต่อครั้ง)",QUANTITY,HR-WF-01#4.1
+ค่าห้องผู้ป่วยใน,BENEFIT,HAS_VALUE,"3,000 บาท (ต่อวัน)",QUANTITY,HR-WF-01#4.2
+ค่าทันตกรรม,BENEFIT,APPLIES_TO,พนักงานประจำ,GROUP,HR-WF-01#5.1
+ค่าทันตกรรม,BENEFIT,HAS_VALUE,"3,000 บาท (ต่อปี)",QUANTITY,HR-WF-01#5.1
+ค่าแว่นสายตา,BENEFIT,APPLIES_TO,พนักงานประจำ,GROUP,HR-WF-01#5.2
+ค่าแว่นสายตา,BENEFIT,HAS_VALUE,"2,500 บาท (ทุก 2 ปี)",QUANTITY,HR-WF-01#5.2
+ค่าแว่นสายตา,BENEFIT,HAS_PERIOD,2 ปี,QUANTITY,HR-WF-01#5.2
+7.2,CLAUSE,REFERS_TO,ระเบียบสวัสดิการประกันชีวิตและประกันอุบัติเหตุกลุ่ม,POLICY,
+ประกันชีวิตกลุ่ม,BENEFIT,APPLIES_TO,พนักงานประจำ,GROUP,HR-WF-02#2.1
+ประกันชีวิตกลุ่ม,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-WF-02#2.1
+ประกันชีวิตกลุ่ม,BENEFIT,APPLIES_TO,พนักงานระดับปฏิบัติการ,GROUP,HR-WF-02#3.1
+ประกันชีวิตกลุ่ม,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-02#3.1
+ประกันชีวิตกลุ่ม,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-02#3.2
+ประกันชีวิตกลุ่ม,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-02#3.3
+ประกันชีวิตกลุ่ม,BENEFIT,HAS_VALUE,24 เท่า,QUANTITY,HR-WF-02#3.1
+ประกันชีวิตกลุ่ม,BENEFIT,HAS_VALUE,"1,000,000 บาท",QUANTITY,HR-WF-02#3.1
+ประกันชีวิตกลุ่ม,BENEFIT,APPLIES_TO,ผู้บริหารระดับผู้จัดการขึ้นไป,GROUP,HR-WF-02#3.2
+ประกันชีวิตกลุ่ม,BENEFIT,HAS_VALUE,36 เท่า,QUANTITY,HR-WF-02#3.2
+ประกันชีวิตกลุ่ม,BENEFIT,HAS_VALUE,"3,000,000 บาท",QUANTITY,HR-WF-02#3.2
+ประกันชีวิตกลุ่ม,BENEFIT,GOVERNED_BY,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,HR-WF-02#3.3
+ประกันอุบัติเหตุกลุ่ม,BENEFIT,APPLIES_TO,พนักงานสัญญาจ้าง,GROUP,HR-WF-02#2.2
+ประกันอุบัติเหตุกลุ่ม,BENEFIT,HAS_VALUE,24 ชั่วโมง,QUANTITY,HR-WF-02#4.1
+ประกันอุบัติเหตุกลุ่ม,BENEFIT,HAS_VALUE,"500,000 บาท",QUANTITY,HR-WF-02#4.2
+3.3,CLAUSE,REFERS_TO,ระเบียบการจ่ายเงินเดือนและค่าจ้าง,POLICY,
+สินไหมทดแทน,BENEFIT,APPLIES_TO,ผู้รับประโยชน์,GROUP,HR-WF-02#6.1
+สินไหมทดแทน,BENEFIT,SUBMIT_TO,ฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-WF-02#6.1
+สินไหมทดแทน,BENEFIT,HAS_DEADLINE,90 วัน,QUANTITY,HR-WF-02#6.1
+สินไหมทดแทน,BENEFIT,REQUIRES_DOCUMENT,สำเนาใบมรณบัตร,DOCUMENT,HR-WF-02#6.2
+เงินช่วยเหลือกรณีต่าง ๆ,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-03#2.1
+เงินช่วยเหลือกรณีต่าง ๆ,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-WF-03#2.1
+เงินช่วยเหลือกรณีต่าง ๆ,BENEFIT,ELIGIBLE_GROUP,พนักงานสัญญาจ้าง,GROUP,HR-WF-03#2.2
+เงินช่วยเหลือกรณีต่าง ๆ,BENEFIT,RELATED_TO,เงินช่วยเหลือกรณีประสบภัยพิบัติ,BENEFIT,HR-WF-03#2.2
+เงินช่วยเหลือกรณีต่าง ๆ,BENEFIT,APPROVED_BY,ผู้อำนวยการฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-WF-03#7.1
+เงินช่วยเหลือกรณีประสบภัยพิบัติ,BENEFIT,HAS_VALUE,"20,000 บาท",QUANTITY,HR-WF-03#6.1
+เงินช่วยเหลือกรณีประสบภัยพิบัติ,BENEFIT,REQUIRES_DOCUMENT,หนังสือรับรองความเสียหายจากหน่วยงานราชการ,DOCUMENT,HR-WF-03#6.2
+เงินช่วยเหลือกรณีประสบภัยพิบัติ,BENEFIT,APPROVED_BY,กรรมการผู้จัดการ,AUTHORITY,HR-WF-03#6.3
+เงินช่วยเหลือกรณีพนักงานเสียชีวิต,BENEFIT,APPLIES_TO,ทายาท,GROUP,HR-WF-03#5.2
+เงินช่วยเหลือกรณีพนักงานเสียชีวิต,BENEFIT,HAS_VALUE,"30,000 บาท",QUANTITY,HR-WF-03#5.2
+เงินช่วยเหลือกรณีพนักงานเสียชีวิต,BENEFIT,RELATED_TO,เงินช่วยเหลือกรณีครอบครัวเสียชีวิต,BENEFIT,HR-WF-03#5.3
+เงินช่วยเหลือกรณีพนักงานเสียชีวิต,BENEFIT,REQUIRES_DOCUMENT,สำเนาใบมรณบัตร,DOCUMENT,HR-WF-03#5.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#1.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#2.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#2.2
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#2.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPLIES_TO,สมาชิกกองทุน,GROUP,HR-WF-04#5.2
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#1.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,เงินสะสมกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#5.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#1.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,RELATED_TO,เงินสมทบกองทุนสำรองเลี้ยงชีพ,BENEFIT,HR-WF-04#1.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-04#2.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,REQUIRES_CONDITION,ผ่านการทดลองงาน,CONDITION,HR-WF-04#2.1
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,พนักงานสัญญาจ้าง,GROUP,HR-WF-04#2.2
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,ELIGIBLE_GROUP,พนักงานรายวัน,GROUP,HR-WF-04#2.2
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,2 ครั้ง (ต่อปี),QUANTITY,HR-WF-04#2.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_DATE,เดือนมกราคม,QUANTITY,HR-WF-04#2.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_DATE,เดือนกรกฎาคม,QUANTITY,HR-WF-04#2.3
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,HAS_VALUE,1 ปี,QUANTITY,HR-WF-04#5.2
+กองทุนสำรองเลี้ยงชีพ,BENEFIT,APPROVED_BY,คณะกรรมการกองทุน,AUTHORITY,HR-WF-04#5.3
+ทุนการศึกษาบุตร,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-05#2.1
+ทุนการศึกษาบุตร,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 2 ปีขึ้นไป,CONDITION,HR-WF-05#2.1
+ทุนการศึกษาบุตร,BENEFIT,HAS_THRESHOLD,2 ปี,QUANTITY,HR-WF-05#2.1
+ทุนการศึกษาบุตร,BENEFIT,HAS_VALUE,2 คน,QUANTITY,HR-WF-05#2.1
+ทุนการศึกษาบุตร,BENEFIT,HAS_VALUE,"3,000 บาท (ต่อปี)",QUANTITY,HR-WF-05#2.2
+ทุนการศึกษาบุตร,BENEFIT,HAS_VALUE,"5,000 บาท (ต่อปี)",QUANTITY,HR-WF-05#2.3
+ทุนการศึกษาบุตร,BENEFIT,HAS_VALUE,"10,000 บาท (ต่อปี)",QUANTITY,HR-WF-05#2.4
+ทุนการศึกษาบุตร,BENEFIT,REQUIRES_DOCUMENT,หนังสือรับรองการเป็นนักเรียนหรือนักศึกษา,DOCUMENT,HR-WF-05#2.5
+ทุนการศึกษาบุตร,BENEFIT,HAS_DATE,วันที่ 30 มิถุนายน,QUANTITY,HR-WF-05#2.6
+ตรวจสุขภาพประจำปี,BENEFIT,ELIGIBLE_GROUP,พนักงานทุกคน,GROUP,HR-WF-05#3.1
+ตรวจสุขภาพประจำปี,BENEFIT,HAS_VALUE,1 ครั้ง (ต่อปี),QUANTITY,HR-WF-05#3.1
+ตรวจสุขภาพประจำปี,BENEFIT,DEFINED_BY,ฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-WF-05#3.2
+ตรวจสุขภาพประจำปี,BENEFIT,REQUIRES_CONDITION,อายุตั้งแต่ 40 ปีขึ้นไป,CONDITION,HR-WF-05#3.2
+ตรวจสุขภาพประจำปี,BENEFIT,HAS_THRESHOLD,40 ปี,QUANTITY,HR-WF-05#3.2
+รถรับส่งพนักงาน,BENEFIT,RELATED_TO,ค่าเดินทาง,BENEFIT,HR-WF-05#5.2
+เงินกู้สวัสดิการ,BENEFIT,RELATED_TO,ทุนการศึกษาบุตร,BENEFIT,HR-WF-05#1.1
+เงินกู้สวัสดิการ,BENEFIT,RELATED_TO,ตรวจสุขภาพประจำปี,BENEFIT,HR-WF-05#1.1
+เงินกู้สวัสดิการ,BENEFIT,RELATED_TO,รถรับส่งพนักงาน,BENEFIT,HR-WF-05#1.1
+เงินกู้สวัสดิการ,BENEFIT,ELIGIBLE_GROUP,พนักงานประจำ,GROUP,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,USES_CONCEPT,เงินเดือนฐาน,CONCEPT,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,REQUIRES_CONDITION,อายุงานตั้งแต่ 3 ปีขึ้นไป,CONDITION,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,HAS_THRESHOLD,3 ปี,QUANTITY,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,HAS_VALUE,5 เท่า,QUANTITY,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,HAS_VALUE,"200,000 บาท",QUANTITY,HR-WF-05#6.1
+เงินกู้สวัสดิการ,BENEFIT,HAS_DEADLINE,36 เดือน,QUANTITY,HR-WF-05#6.2
+เงินกู้สวัสดิการ,BENEFIT,APPROVED_BY,ผู้อำนวยการฝ่ายทรัพยากรบุคคล,AUTHORITY,HR-WF-05#6.3
+เครื่องแบบพนักงาน,BENEFIT,APPLIES_TO,พนักงานใหม่,GROUP,HR-WF-05#4.1
+เครื่องแบบพนักงาน,BENEFIT,HAS_VALUE,3 ชุด,QUANTITY,HR-WF-05#4.1
+เครื่องแบบพนักงาน,BENEFIT,APPLIES_TO,พนักงานประจำ,GROUP,HR-WF-05#4.2
+เครื่องแบบพนักงาน,BENEFIT,HAS_VALUE,2 ชุด (ต่อปี),QUANTITY,HR-WF-05#4.2
