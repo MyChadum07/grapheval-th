@@ -1,0 +1,8 @@
+{"ts": "2026-11-24T20:54:30+07:00", "event": "run_started", "actor": "system:achir", "backend": "offline (rule + template)", "stages": [], "version": "1.0.0", "tokenizer": "pythainlp-newmm"}
+{"ts": "2026-11-24T20:54:30+07:00", "event": "pdpa_scan", "actor": "system:achir", "n_docs": 17, "by_severity": {"high": 0, "medium": 0, "low": 0}, "blocked": 0}
+{"ts": "2026-11-24T20:54:30+07:00", "event": "kg_built", "actor": "system:achir", "extractor": "offline (rule + template)", "nodes": 715, "edges": 1638}
+{"ts": "2026-11-24T20:54:30+07:00", "event": "testset_generated", "actor": "system:achir", "n": 201, "candidates": 443, "generator": "offline (rule + template)", "sha256": "e2f5f840227507aadb734722faa1c55db208a08409d9fa55d63dabc1e369babd", "status": "draft"}
+{"ts": "2026-11-24T20:54:30+07:00", "event": "persona_testset_generated", "actor": "system:achir", "n": 329, "sha256": "d30344ad1617bcbe441d387e734b76d0d78b9defcc8ca0155e57c8dd64a6f604", "company_dir": "C:\\AIproj\\grapheval-th\\data\\company"}
+{"ts": "2026-11-24T20:54:31+07:00", "event": "chatbot_evaluated", "actor": "system:achir", "chatbot": "http:http://127.0.0.1:8000/api/chat (hrbot-1.0.0 (rules+RAG))", "n_synthetic": 201, "n_manual": 42, "accuracy_synthetic": 0.8657}
+{"ts": "2026-11-24T20:54:31+07:00", "event": "annotation_sheet_exported", "actor": "system:achir", "n": 40, "file": "expert_review_sheet.xlsx", "kept_rated_sheet": false}
+{"ts": "2026-11-24T20:54:31+07:00", "event": "run_finished", "actor": "system:achir", "seconds": 1.4, "report": "index.html"}

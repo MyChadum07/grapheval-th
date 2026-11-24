@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "n_questions": 201,
+  "n_candidates": 443,
+  "generator": "offline (rule + template)",
+  "seed": 42,
+  "sha256": "e2f5f840227507aadb734722faa1c55db208a08409d9fa55d63dabc1e369babd",
+  "approvals": []
+}

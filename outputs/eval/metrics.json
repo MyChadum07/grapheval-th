@@ -185,6 +185,20 @@
         "welfare": 97,
         "salary": 98
       }
+    },
+    "lexical_overlap": {
+      "all": {
+        "n": 300,
+        "mean": 0.8563
+      },
+      "multi": {
+        "n": 129,
+        "mean": 0.7889
+      },
+      "single": {
+        "n": 171,
+        "mean": 0.9072
+      }
     }
   },
   "manual": {
@@ -262,6 +276,20 @@
         "welfare": 20,
         "salary": 15
       }
+    },
+    "lexical_overlap": {
+      "all": {
+        "n": 60,
+        "mean": 0.6183
+      },
+      "multi": {
+        "n": 3,
+        "mean": 0.6722
+      },
+      "single": {
+        "n": 57,
+        "mean": 0.6155
+      }
     }
   },
   "coverage": {
@@ -331,6 +359,18 @@
       "section_min": 0.5278,
       "section_max": 0.7222,
       "clause_mean": 0.3452
+    },
+    "synthetic_selected_at_manual_size": {
+      "n_questions": 60,
+      "sections_covered": 71,
+      "sections_total": 72,
+      "section_coverage": 0.9861,
+      "clauses_covered": 93,
+      "clauses_total": 205,
+      "clause_coverage": 0.4537,
+      "uncovered_sections": [
+        "HR-WF-02#2"
+      ]
     },
     "curve_synthetic": [
       {
@@ -497,8 +537,9 @@
       }
     }
   },
+  "kappa": null,
   "time": {
-    "generation_seconds": 1.18,
+    "generation_seconds": 1.49,
     "llm": {
       "backend": "offline",
       "model": "",
@@ -514,6 +555,7 @@
     "reduction": 0.9375,
     "assumptions": {
       "review_minutes_per_question": 2.0,
+      "review_minutes_source": "assumed",
       "manual_effort_hours": 32.0
     }
   },
@@ -568,12 +610,12 @@
     "low": 2
   },
   "stages_seconds": {
-    "load_corpus": 0.004,
+    "load_corpus": 0.075,
     "pdpa_scan": 0.004,
-    "build_kg": 0.146,
-    "generate_testset": 1.027,
-    "chatbot_eval": 0.113,
-    "annotation_sheet": 0.029
+    "build_kg": 0.573,
+    "generate_testset": 0.836,
+    "chatbot_eval": 0.085,
+    "annotation_sheet": 0.066
   },
   "corpus": {
     "documents": 15,
@@ -589,6 +631,5 @@
     "total": 375,
     "single": 224,
     "multi": 151
-  },
-  "kappa": null
+  }
 }

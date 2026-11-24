@@ -1,0 +1,853 @@
+{
+  "chatbot_mode": "http:http://127.0.0.1:8000/api/chat (hrbot-1.0.0 (rules+RAG))",
+  "judge": "key facts",
+  "synthetic": {
+    "overall": {
+      "n": 201,
+      "accuracy": 0.8657,
+      "fact_score": 0.9266,
+      "retrieval_all_hit": 0.8856,
+      "retrieval_recall": 0.9357,
+      "clause_recall": 0.9046
+    },
+    "by_hop": {
+      "multi": {
+        "n": 99,
+        "accuracy": 0.7273,
+        "fact_score": 0.851,
+        "retrieval_all_hit": 0.7778,
+        "retrieval_recall": 0.8796,
+        "clause_recall": 0.8266
+      },
+      "single": {
+        "n": 102,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.9902,
+        "retrieval_recall": 0.9902,
+        "clause_recall": 0.9804
+      }
+    },
+    "by_qtype": {
+      "aggregation": {
+        "n": 8,
+        "accuracy": 0.375,
+        "fact_score": 0.5,
+        "retrieval_all_hit": 0.5,
+        "retrieval_recall": 0.6354,
+        "clause_recall": 0.5
+      },
+      "authority": {
+        "n": 11,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "bridge": {
+        "n": 43,
+        "accuracy": 0.814,
+        "fact_score": 0.907,
+        "retrieval_all_hit": 0.8372,
+        "retrieval_recall": 0.9186,
+        "clause_recall": 0.907
+      },
+      "channel": {
+        "n": 8,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "comparison": {
+        "n": 39,
+        "accuracy": 0.7179,
+        "fact_score": 0.859,
+        "retrieval_all_hit": 0.7692,
+        "retrieval_recall": 0.8846,
+        "clause_recall": 0.8077
+      },
+      "condition": {
+        "n": 11,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "date": {
+        "n": 16,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "deadline": {
+        "n": 10,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "document": {
+        "n": 11,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.9091,
+        "retrieval_recall": 0.9091,
+        "clause_recall": 0.8182
+      },
+      "period": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "procedure": {
+        "n": 9,
+        "accuracy": 0.6667,
+        "fact_score": 0.8611,
+        "retrieval_all_hit": 0.7778,
+        "retrieval_recall": 0.8889,
+        "clause_recall": 0.8148
+      },
+      "value": {
+        "n": 17,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "yesno": {
+        "n": 17,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      }
+    },
+    "by_category": {
+      "leave": {
+        "n": 107,
+        "accuracy": 0.8598,
+        "fact_score": 0.919,
+        "retrieval_all_hit": 0.8598,
+        "retrieval_recall": 0.9213,
+        "clause_recall": 0.891
+      },
+      "salary": {
+        "n": 47,
+        "accuracy": 0.8723,
+        "fact_score": 0.9291,
+        "retrieval_all_hit": 0.8723,
+        "retrieval_recall": 0.9255,
+        "clause_recall": 0.9007
+      },
+      "welfare": {
+        "n": 47,
+        "accuracy": 0.8723,
+        "fact_score": 0.9415,
+        "retrieval_all_hit": 0.9574,
+        "retrieval_recall": 0.9787,
+        "clause_recall": 0.9397
+      }
+    },
+    "composition": {
+      "by_hop": {
+        "single": 102,
+        "multi": 99
+      },
+      "by_qtype": {
+        "channel": 8,
+        "authority": 11,
+        "value": 17,
+        "date": 16,
+        "yesno": 17,
+        "condition": 11,
+        "deadline": 10,
+        "document": 11,
+        "comparison": 39,
+        "aggregation": 8,
+        "bridge": 43,
+        "procedure": 9,
+        "period": 1
+      },
+      "by_category": {
+        "leave": 107,
+        "welfare": 47,
+        "salary": 47
+      }
+    },
+    "lexical_overlap": {
+      "all": {
+        "n": 201,
+        "mean": 0.8565
+      },
+      "multi": {
+        "n": 99,
+        "mean": 0.8016
+      },
+      "single": {
+        "n": 102,
+        "mean": 0.9098
+      }
+    }
+  },
+  "manual": {
+    "overall": {
+      "n": 42,
+      "accuracy": 0.9524,
+      "fact_score": 0.9524,
+      "retrieval_all_hit": 0.9762,
+      "retrieval_recall": 0.9762,
+      "clause_recall": 0.9167
+    },
+    "by_hop": {
+      "multi": {
+        "n": 3,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.8333
+      },
+      "single": {
+        "n": 39,
+        "accuracy": 0.9487,
+        "fact_score": 0.9487,
+        "retrieval_all_hit": 0.9744,
+        "retrieval_recall": 0.9744,
+        "clause_recall": 0.9231
+      }
+    },
+    "by_category": {
+      "leave": {
+        "n": 34,
+        "accuracy": 0.9706,
+        "fact_score": 0.9706,
+        "retrieval_all_hit": 0.9706,
+        "retrieval_recall": 0.9706,
+        "clause_recall": 0.9265
+      },
+      "salary": {
+        "n": 6,
+        "accuracy": 0.8333,
+        "fact_score": 0.8333,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.8333
+      },
+      "welfare": {
+        "n": 2,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      }
+    },
+    "composition": {
+      "by_hop": {
+        "single": 39,
+        "multi": 3
+      },
+      "by_qtype": {
+        "value": 22,
+        "yesno": 2,
+        "date": 4,
+        "deadline": 4,
+        "authority": 1,
+        "condition": 5,
+        "document": 1,
+        "bridge": 3
+      },
+      "by_category": {
+        "leave": 34,
+        "salary": 6,
+        "welfare": 2
+      }
+    },
+    "lexical_overlap": {
+      "all": {
+        "n": 42,
+        "mean": 0.505
+      },
+      "multi": {
+        "n": 3,
+        "mean": 0.5
+      },
+      "single": {
+        "n": 39,
+        "mean": 0.5054
+      }
+    }
+  },
+  "coverage": {
+    "universe": {
+      "sections": 70,
+      "clauses": 246
+    },
+    "draws": 30,
+    "synthetic": {
+      "n_questions": 201,
+      "sections_covered": 69,
+      "sections_total": 70,
+      "section_coverage": 0.9857,
+      "clauses_covered": 189,
+      "clauses_total": 246,
+      "clause_coverage": 0.7683,
+      "uncovered_sections": [
+        "HR-WF-02#2"
+      ]
+    },
+    "manual": {
+      "n_questions": 42,
+      "sections_covered": 27,
+      "sections_total": 70,
+      "section_coverage": 0.3857,
+      "clauses_covered": 44,
+      "clauses_total": 246,
+      "clause_coverage": 0.1789,
+      "uncovered_sections": [
+        "HR-LV-01#2",
+        "HR-LV-02#4",
+        "HR-LV-02#5",
+        "HR-LV-03#6",
+        "HR-LV-04#5",
+        "HR-LV-04#6",
+        "HR-LV-05#5",
+        "HR-LV-06#5",
+        "HR-LV-07#2",
+        "HR-LV-07#3",
+        "HR-LV-07#4",
+        "HR-LV-08#4",
+        "HR-PY-01#3",
+        "HR-PY-01#5",
+        "HR-PY-02#2",
+        "HR-PY-02#4",
+        "HR-PY-02#5",
+        "HR-PY-03#2",
+        "HR-PY-03#4",
+        "HR-PY-03#5",
+        "HR-PY-04#2",
+        "HR-PY-04#3",
+        "HR-PY-04#4",
+        "HR-WF-01#2",
+        "HR-WF-01#4",
+        "HR-WF-01#5",
+        "HR-WF-02#2",
+        "HR-WF-02#3",
+        "HR-WF-02#4",
+        "HR-WF-02#5",
+        "HR-WF-03#2",
+        "HR-WF-03#3",
+        "HR-WF-03#4",
+        "HR-WF-03#5",
+        "HR-WF-03#6",
+        "HR-WF-03#7",
+        "HR-WF-04#2",
+        "HR-WF-04#3",
+        "HR-WF-04#4",
+        "HR-WF-05#2",
+        "HR-WF-05#3",
+        "HR-WF-05#4",
+        "HR-WF-05#5"
+      ]
+    },
+    "synthetic_at_manual_size": {
+      "n": 42,
+      "section_mean": 0.5238,
+      "section_min": 0.4286,
+      "section_max": 0.5857,
+      "clause_mean": 0.2263
+    },
+    "synthetic_selected_at_manual_size": {
+      "n_questions": 42,
+      "sections_covered": 56,
+      "sections_total": 70,
+      "section_coverage": 0.8,
+      "clauses_covered": 67,
+      "clauses_total": 246,
+      "clause_coverage": 0.2724,
+      "uncovered_sections": [
+        "HR-PY-01#2",
+        "HR-PY-01#4",
+        "HR-PY-02#4",
+        "HR-PY-02#5",
+        "HR-PY-03#2",
+        "HR-WF-01#2",
+        "HR-WF-01#5",
+        "HR-WF-02#2",
+        "HR-WF-02#3",
+        "HR-WF-03#2",
+        "HR-WF-05#2",
+        "HR-WF-05#3",
+        "HR-WF-05#4",
+        "HR-WF-05#5"
+      ]
+    },
+    "curve_synthetic": [
+      {
+        "n": 10,
+        "section_mean": 0.1733,
+        "section_min": 0.1286,
+        "section_max": 0.2429,
+        "clause_mean": 0.0602
+      },
+      {
+        "n": 20,
+        "section_mean": 0.3038,
+        "section_min": 0.2429,
+        "section_max": 0.3714,
+        "clause_mean": 0.1152
+      },
+      {
+        "n": 30,
+        "section_mean": 0.4176,
+        "section_min": 0.3571,
+        "section_max": 0.5,
+        "clause_mean": 0.1661
+      },
+      {
+        "n": 40,
+        "section_mean": 0.5019,
+        "section_min": 0.4143,
+        "section_max": 0.5857,
+        "clause_mean": 0.2203
+      },
+      {
+        "n": 50,
+        "section_mean": 0.5924,
+        "section_min": 0.5143,
+        "section_max": 0.6714,
+        "clause_mean": 0.2703
+      },
+      {
+        "n": 60,
+        "section_mean": 0.64,
+        "section_min": 0.5857,
+        "section_max": 0.6857,
+        "clause_mean": 0.3146
+      },
+      {
+        "n": 80,
+        "section_mean": 0.7419,
+        "section_min": 0.6571,
+        "section_max": 0.8143,
+        "clause_mean": 0.398
+      },
+      {
+        "n": 100,
+        "section_mean": 0.8195,
+        "section_min": 0.7286,
+        "section_max": 0.9,
+        "clause_mean": 0.4743
+      },
+      {
+        "n": 150,
+        "section_mean": 0.9157,
+        "section_min": 0.8714,
+        "section_max": 0.9714,
+        "clause_mean": 0.635
+      },
+      {
+        "n": 200,
+        "section_mean": 0.9843,
+        "section_min": 0.9714,
+        "section_max": 0.9857,
+        "clause_mean": 0.7656
+      }
+    ],
+    "curve_manual": [
+      {
+        "n": 10,
+        "section_mean": 0.1367,
+        "section_min": 0.1,
+        "section_max": 0.1714,
+        "clause_mean": 0.0453
+      },
+      {
+        "n": 20,
+        "section_mean": 0.2376,
+        "section_min": 0.2,
+        "section_max": 0.2857,
+        "clause_mean": 0.0875
+      },
+      {
+        "n": 30,
+        "section_mean": 0.3148,
+        "section_min": 0.2857,
+        "section_max": 0.3571,
+        "clause_mean": 0.1294
+      },
+      {
+        "n": 40,
+        "section_mean": 0.3738,
+        "section_min": 0.3571,
+        "section_max": 0.3857,
+        "clause_mean": 0.1708
+      }
+    ],
+    "by_category_synthetic": {
+      "leave": {
+        "covered": 34,
+        "total": 34,
+        "coverage": 1.0
+      },
+      "welfare": {
+        "covered": 20,
+        "total": 21,
+        "coverage": 0.9524
+      },
+      "salary": {
+        "covered": 15,
+        "total": 15,
+        "coverage": 1.0
+      }
+    },
+    "by_category_manual": {
+      "leave": {
+        "covered": 22,
+        "total": 34,
+        "coverage": 0.6471
+      },
+      "welfare": {
+        "covered": 1,
+        "total": 21,
+        "coverage": 0.0476
+      },
+      "salary": {
+        "covered": 4,
+        "total": 15,
+        "coverage": 0.2667
+      }
+    }
+  },
+  "persona": {
+    "overall": {
+      "n": 329,
+      "accuracy": 0.8571,
+      "fact_score": 0.8602,
+      "retrieval_all_hit": 0.617,
+      "retrieval_recall": 0.7477,
+      "clause_recall": 0.684
+    },
+    "by_template": {
+      "annual_entitlement": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.8846,
+        "retrieval_recall": 0.9423,
+        "clause_recall": 0.5
+      },
+      "annual_remaining": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.1154,
+        "retrieval_recall": 0.5513,
+        "clause_recall": 0.3494
+      },
+      "annual_used": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.0,
+        "retrieval_recall": 0.0577,
+        "clause_recall": 0.0
+      },
+      "approver": {
+        "n": 25,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "attendance_bonus": {
+        "n": 11,
+        "accuracy": 0.0,
+        "fact_score": 0.0909,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.5
+      },
+      "birthday": {
+        "n": 5,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "business_remaining": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "carry_status": {
+        "n": 7,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 0.8095
+      },
+      "holiday_named": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "maternity_end": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "maternity_paid": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "next_holiday": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "opd_remaining": {
+        "n": 22,
+        "accuracy": 0.0,
+        "fact_score": 0.0,
+        "retrieval_all_hit": 0.0,
+        "retrieval_recall": 0.5,
+        "clause_recall": 0.5
+      },
+      "privacy": {
+        "n": 6,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 0.0,
+        "clause_recall": null
+      },
+      "probation": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "pvd_rate": {
+        "n": 14,
+        "accuracy": 0.0,
+        "fact_score": 0.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "religious": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "sick_used": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.0,
+        "retrieval_recall": 0.5,
+        "clause_recall": 0.5
+      },
+      "spouse": {
+        "n": 1,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "weekly_off": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 1.0,
+        "clause_recall": 1.0
+      },
+      "workdays_range": {
+        "n": 26,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.0,
+        "retrieval_recall": 0.4103,
+        "clause_recall": 0.4103
+      }
+    },
+    "by_qtype": {
+      "personal": {
+        "n": 323,
+        "accuracy": 0.8545,
+        "fact_score": 0.8576,
+        "retrieval_all_hit": 0.6099,
+        "retrieval_recall": 0.7616,
+        "clause_recall": 0.684
+      },
+      "privacy": {
+        "n": 6,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 0.0,
+        "clause_recall": null
+      }
+    },
+    "by_category": {
+      "leave": {
+        "n": 280,
+        "accuracy": 1.0,
+        "fact_score": 1.0,
+        "retrieval_all_hit": 0.6286,
+        "retrieval_recall": 0.75,
+        "clause_recall": 0.6899
+      },
+      "salary": {
+        "n": 13,
+        "accuracy": 0.1538,
+        "fact_score": 0.2308,
+        "retrieval_all_hit": 1.0,
+        "retrieval_recall": 0.8462,
+        "clause_recall": 0.5
+      },
+      "welfare": {
+        "n": 36,
+        "accuracy": 0.0,
+        "fact_score": 0.0,
+        "retrieval_all_hit": 0.3889,
+        "retrieval_recall": 0.6944,
+        "clause_recall": 0.6944
+      }
+    }
+  },
+  "kappa": null,
+  "time": {
+    "generation_seconds": 0.72,
+    "llm": {
+      "backend": "offline",
+      "model": "",
+      "stages": [],
+      "api_calls": 0,
+      "cache_hits": 0,
+      "api_seconds": 0.0
+    },
+    "expert_review_hours": 1.33,
+    "review_sample_size": 40,
+    "total_hours": 1.33,
+    "manual_baseline_hours": 32.0,
+    "reduction": 0.9583,
+    "assumptions": {
+      "review_minutes_per_question": 2.0,
+      "review_minutes_source": "assumed",
+      "manual_effort_hours": 32.0
+    }
+  },
+  "kg": {
+    "nodes": 715,
+    "edges": 1638,
+    "node_types": {
+      "POLICY": 17,
+      "SECTION": 87,
+      "CLAUSE": 263,
+      "BENEFIT": 89,
+      "GROUP": 20,
+      "QUANTITY": 182,
+      "CONCEPT": 10,
+      "CHANNEL": 4,
+      "AUTHORITY": 7,
+      "CONDITION": 24,
+      "DOCUMENT": 12
+    },
+    "edge_types": {
+      "HAS_SECTION": 87,
+      "REFERS_TO": 37,
+      "HAS_CLAUSE": 263,
+      "MENTIONS": 753,
+      "APPLIES_TO": 54,
+      "USES_CONCEPT": 38,
+      "HAS_VALUE": 94,
+      "VIA_CHANNEL": 12,
+      "RELATED_TO": 67,
+      "GOVERNED_BY": 19,
+      "HAS_DATE": 41,
+      "SUBMIT_TO": 12,
+      "APPROVED_BY": 15,
+      "HAS_DEADLINE": 19,
+      "ELIGIBLE_GROUP": 30,
+      "REQUIRES_CONDITION": 41,
+      "HAS_THRESHOLD": 27,
+      "REQUIRES_DOCUMENT": 26,
+      "PROVIDED_BY": 1,
+      "RESPONSIBLE": 1,
+      "HAS_PERIOD": 1
+    },
+    "entities": 166,
+    "cross_document_entities": 59,
+    "cross_document_references": 18,
+    "semantic_triples": 498
+  },
+  "pdpa": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "stages_seconds": {
+    "load_corpus": 0.005,
+    "pdpa_scan": 0.004,
+    "build_kg": 0.275,
+    "generate_testset": 0.419,
+    "persona_testset": 0.017,
+    "chatbot_eval": 0.626,
+    "annotation_sheet": 0.026
+  },
+  "corpus": {
+    "documents": 17,
+    "sections": 87,
+    "clauses": 263,
+    "by_category": {
+      "การลา": 8,
+      "สวัสดิการ": 5,
+      "เงินเดือนและค่าตอบแทน": 4
+    }
+  },
+  "candidates": {
+    "total": 443,
+    "single": 278,
+    "multi": 165
+  }
+}
