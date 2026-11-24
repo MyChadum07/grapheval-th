@@ -43,4 +43,5 @@ class TargetBot:
             raise TargetUnavailable(f"เรียกแชทบอทที่ {self.url} ไม่ได้: {e}") from e
         self._remote_mode = out.get("mode", self._remote_mode)
         return {"answer": out.get("answer", ""), "retrieved": out.get("retrieved", []),
-                "selected_clauses": out.get("selected_clauses", []), "intent": out.get("intent", "")}
+                "selected_clauses": out.get("selected_clauses", []), "intent": out.get("intent", ""),
+                "mode": out.get("mode", ""), "llm": out.get("llm")}

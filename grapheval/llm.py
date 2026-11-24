@@ -317,7 +317,7 @@ class LLMClient:
                 self.cache_hits += 1
             return json.loads((self.cache_dir / f"{key}.json").read_text("utf-8"))["text"]
         with self._lock:
-            if self.calls >= self.max_calls:
+            if self.calls >= self.max_calls and self.backend != "ollama":   # the cap guards paid quota only
                 raise LLMUnavailable(f"ถึงเพดาน max_calls={self.max_calls} แล้ว (กันโควตาหมด)")
             self.calls += 1
         t0 = time.time()

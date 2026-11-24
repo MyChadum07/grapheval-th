@@ -234,6 +234,7 @@ def test_http_end_to_end(tmp_path):
                 break
             threading.Event().wait(0.05)
         assert v["status"] == "done" and v["summary"]["by_group"]["persona"]["n"] == 40
+        assert v["summary"]["llm"]["asked"] == 0 and v["summary"]["llm"]["rules_only"] == 40   # rules mode
     finally:
         httpd.shutdown()
         O.use_extra(None)

@@ -20,7 +20,7 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 - Demo company (`config.company.toml`, `data/company`, `outputs/company/`): hrbot (rules + RAG), two UI modes, live
   GraphEval verdicts, 329 persona questions, simulated bugs. Results table in README.
 - LLM answer mode: API keys in `.env` or a local Ollama (auto), UI toggle, number guard, `python -m hrbot setup`.
-- 61 tests pass. No real API key and no real Ollama has been tried yet (tests use fake servers).
+- 63 tests pass. No real API key and no real Ollama has been tried yet (tests use fake servers).
 - `reports/project_status.xlsx` is a 2026-10-28 snapshot (before the chatbot work). This list is the current one.
 
 **Ask the user first** (one question round; write the answers here)
@@ -38,16 +38,16 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 Approved: T1 local commits (no push), T3 model download.
 
 **A. Housekeeping**
-- [ ] T1 [ถามก่อน] `git status`, then commit the work in logical commits. Never commit `.env`, `hrbot.toml.bak`,
+- [x] T1 (2026-11-25: 4 local commits, not pushed) [ถามก่อน] `git status`, then commit the work in logical commits. Never commit `.env`, `hrbot.toml.bak`,
   `data/company/runtime/`, `outputs/cache/`, `.claude/settings.local.json` (all in `.gitignore`). Push only if asked.
-- [ ] T2 `python -m pytest -q` (61 pass) and `python -m grapheval run`; the manifest sha256 must still be `68a970bf…`.
+- [x] T2 (2026-11-25: 61 pass, sha256 unchanged) `python -m pytest -q` (61 pass) and `python -m grapheval run`; the manifest sha256 must still be `68a970bf…`.
 
 **B. Local model on the RTX 5070 Ti (16 GB VRAM)**
 - [ ] T3 [ถามก่อน: ~10 GB download] `ollama --version` (if missing, the user installs https://ollama.com/download),
   then `ollama pull scb10x/typhoon2.1-gemma3-12b` (7.8 GB) and `ollama pull scb10x/typhoon2.5-qwen3-4b` (2.5 GB).
 - [ ] T4 `python -m hrbot check-llm` (prints token/s and load time) and `ollama ps` (PROCESSOR must be `100% GPU`).
   Write what you measured to `reports/local_llm.md` (date, model, token/s, load s). Only numbers you saw.
-- [ ] T5 Two small fixes before the experiments in D, each with a test:
+- [x] T5 (2026-11-25: 63 tests; also tests/conftest.py blocks real keys/Ollama in every test) Two small fixes before the experiments in D, each with a test:
   - `grapheval/target.py` `TargetBot.answer` drops the bot's `mode` and `llm` fields. Return them, store them per
     result in `grapheval/service.py` `_run` (`bot_mode`, `llm_used`, `llm_guard`), and count them in `summarize()`,
     so every `outputs/company/eval/live_runs/<id>.json` shows which model answered and how often it fell back.
@@ -101,7 +101,7 @@ seen the system.
 ## Commands
 ```bash
 pip install -r requirements.txt            # Python 3.10+ (3.10 reads config.toml via tomli)
-python -m pytest -q                        # must pass after every code change (61 tests, ~8 s; no real API or Ollama calls)
+python -m pytest -q                        # must pass after every code change (63 tests, ~15 s; no real API or Ollama calls)
 python -m grapheval run                    # full pipeline, offline mode, ~2 s, deterministic (seed 42)
 python -m grapheval run --n 100 --seed 7   # other size / seed
 python -m grapheval check-llm --backend claude_code --model haiku   # 1 call: is the LLM backend usable?

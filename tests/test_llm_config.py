@@ -178,6 +178,41 @@ def test_llm_mode_end_to_end(clean_env, fake_server):
     assert list_models({"provider": "openai_compat", "base_url": fake_server, "api_key_env": "LLM_API_KEY"}) == ["fake-a", "fake-b"]
 
 
+def test_paid_backend_keeps_max_calls(clean_env, fake_server):
+    clean_env.setenv("LLM_API_KEY", "dummy")
+    c = LLMClient({"provider": "openai_compat", "base_url": fake_server, "model": "fake-a",
+                   "api_key_env": "LLM_API_KEY", "max_calls": 1, "cache": False})
+    c.complete("<ข้อมูลจากระบบHR>\nก")
+    with pytest.raises(LLMUnavailable, match="max_calls"):
+        c.complete("<ข้อมูลจากระบบHR>\nข")
+
+
+def test_live_run_records_llm_use(clean_env, fake_server):
+    from grapheval.service import GraphEvalService
+    from grapheval.target import TargetBot
+    from hrbot.server import make_handler
+    clean_env.setenv("LLM_API_KEY", "dummy")
+    app = _app(fake_server)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        out = TargetBot(f"http://127.0.0.1:{httpd.server_address[1]}/api/chat", "E09").answer("ฉันเหลือวันลาพักร้อนกี่วัน")
+        assert out["llm"]["used"] and "LLM:openai_compat/fake-a" in out["mode"]
+    finally:
+        httpd.shutdown()
+    rows = [{"group": "persona", "template": "t", "correct": True, "llm_used": True, "llm_skipped": False,
+             "llm_guard": False, "llm_seconds": 1.0, "llm_model": "fake-a", "bot_mode": "llm"},
+            {"group": "persona", "template": "t", "correct": True, "llm_used": False, "llm_skipped": False,
+             "llm_guard": True, "llm_seconds": 3.0, "llm_model": "fake-a", "bot_mode": "rules"},
+            {"group": "persona", "template": "t", "correct": True, "llm_used": False, "llm_skipped": True,
+             "llm_guard": False, "llm_seconds": None, "llm_model": None, "bot_mode": "rules"},
+            {"group": "single", "template": None, "correct": False, "llm_used": None, "llm_skipped": False,
+             "llm_guard": False, "llm_seconds": None, "llm_model": None, "bot_mode": "rules"}]
+    s = GraphEvalService.summarize(rows)["llm"]
+    assert (s["asked"], s["used"], s["fallback"], s["guard"], s["skipped"], s["rules_only"]) == (2, 1, 1, 1, 1, 1)
+    assert s["avg_llm_seconds"] == 2.0 and s["models"] == {"fake-a": 2}
+
+
 def test_llm_unavailable_falls_back(clean_env):
     app = _app("http://127.0.0.1:9/v1")          # no key in env -> writer unavailable
     assert not app.config()["llm"]["available"] and app.bot.answer_mode == "rules"
@@ -280,6 +315,9 @@ def test_ollama_backend(fake_ollama):
     assert q2.complete("x") == "5 พร้อมใช้งาน"                                 # <think> block removed
     st = LLMClient({"provider": "ollama", "model": "strict", "think": False})  # rejects the field -> asked again
     assert st.complete("x") == "5 พร้อมใช้งาน" and "think" not in FakeOllama.seen[-1]["body"]
+
+    free = LLMClient({"provider": "ollama", "max_calls": 1, "cache": False})   # no quota cap on a local model
+    assert free.complete("ก") and free.complete("ข") and free.calls == 2
 
     with pytest.raises(LLMUnavailable, match="ollama pull llama9"):
         LLMClient({"provider": "ollama", "model": "llama9"})

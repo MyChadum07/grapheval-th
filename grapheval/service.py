@@ -19,6 +19,7 @@ import re
 import threading
 import time
 import uuid
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -195,12 +196,17 @@ class GraphEvalService:
 
         with ThreadPoolExecutor(max_workers=8) as ex:
             for it, o, sc in ex.map(one, items):
+                llm = o.get("llm") or {}
                 run["results"].append({
                     "qid": it["qid"], "group": it["hop"], "template": it.get("template"), "qtype": it.get("qtype"),
                     "category": it["category"], "question": it["question"], "emp_id": (it.get("context") or {}).get("emp_id"),
                     "expected": it["answer"], "answer": o.get("answer", ""), "correct": sc["correct"],
                     "fact_score": sc["fact_score"], "explain": it.get("explain", ""), "path": it.get("path", []),
-                    "evidence": it["evidence"], "error": o.get("error")})
+                    "evidence": it["evidence"], "error": o.get("error"),
+                    # which writer answered: no "llm" field = rules mode; skipped = transactional/privacy by design
+                    "bot_mode": o.get("mode", ""), "llm_used": bool(llm.get("used")) if o.get("llm") else None,
+                    "llm_skipped": bool(llm.get("skipped")), "llm_guard": bool(llm.get("guard")),
+                    "llm_seconds": llm.get("seconds"), "llm_model": llm.get("model")})
         run["status"] = "done"
         run["finished"] = time.time()
         run["summary"] = self.summarize(run["results"])
@@ -221,7 +227,17 @@ class GraphEvalService:
         for r in results:
             if r["group"] == "persona":
                 tpl.setdefault(r["template"], []).append(r)
-        return {"overall": agg(results), "by_group": by_group, "by_template": {k: agg(v) for k, v in tpl.items()}}
+        asked = [r for r in results if r.get("llm_used") is not None and not r.get("llm_skipped")]
+        secs = [r["llm_seconds"] for r in asked if r.get("llm_seconds") is not None]
+        llm = {"asked": len(asked), "used": sum(r["llm_used"] for r in asked),
+               "fallback": sum(not r["llm_used"] for r in asked), "guard": sum(r["llm_guard"] for r in asked),
+               "skipped": sum(bool(r.get("llm_skipped")) for r in results),
+               "rules_only": sum(r.get("llm_used") is None for r in results),
+               "avg_llm_seconds": round(sum(secs) / len(secs), 2) if secs else None,
+               "models": dict(Counter(r["llm_model"] for r in asked if r.get("llm_model"))),
+               "bot_modes": dict(Counter(r.get("bot_mode", "") for r in results))}
+        return {"overall": agg(results), "by_group": by_group, "by_template": {k: agg(v) for k, v in tpl.items()},
+                "llm": llm}
 
     def run_view(self, rid: str, full: bool = True) -> dict | None:
         run = self.runs.get(rid)
