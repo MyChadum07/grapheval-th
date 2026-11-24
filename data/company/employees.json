@@ -1,0 +1,1164 @@
+[
+ {
+  "emp_id": "E01",
+  "first_name": "วิชัย",
+  "last_name": "ศรีวัฒนกุล",
+  "nickname": "ชัย",
+  "gender": "M",
+  "department": "MGT",
+  "position": "กรรมการผู้จัดการ",
+  "level": "executive",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2012-03-01",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": null,
+  "birth_date": "1970-02-14",
+  "email": "wichai@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager",
+   "executive"
+  ],
+  "carry_over_days": 0,
+  "salary": 160000,
+  "pvd": {
+   "member": true,
+   "rate": 10,
+   "joined": "2012-07-01"
+  },
+  "medical": {
+   "opd_used": 600,
+   "dental_used": 0
+  },
+  "performance_2568": null,
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  }
+ },
+ {
+  "emp_id": "E02",
+  "first_name": "ปวีณา",
+  "last_name": "รัตนพันธ์",
+  "nickname": "วีณา",
+  "gender": "F",
+  "department": "HR",
+  "position": "ผู้จัดการฝ่ายทรัพยากรบุคคลและธุรการ",
+  "level": "manager",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2016-08-15",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E01",
+  "birth_date": "1982-06-09",
+  "email": "paweena@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager",
+   "hr"
+  ],
+  "carry_over_days": 4,
+  "salary": 65000,
+  "pvd": {
+   "member": true,
+   "rate": 8,
+   "joined": "2017-01-01"
+  },
+  "medical": {
+   "opd_used": 1500,
+   "dental_used": 0
+  },
+  "performance_2568": "A",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  }
+ },
+ {
+  "emp_id": "E03",
+  "first_name": "กมลชนก",
+  "last_name": "มีสุข",
+  "nickname": "แพรว",
+  "gender": "F",
+  "department": "HR",
+  "position": "เจ้าหน้าที่ทรัพยากรบุคคล",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2021-02-01",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E02",
+  "birth_date": "1995-11-03",
+  "email": "kamonchanok@kruatuayang.example",
+  "roles": [
+   "employee",
+   "hr"
+  ],
+  "carry_over_days": 0,
+  "salary": 26000,
+  "pvd": {
+   "member": true,
+   "rate": 5,
+   "joined": "2021-07-01"
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E04",
+  "first_name": "สุนิสา",
+  "last_name": "ทองดี",
+  "nickname": "นิสา",
+  "gender": "F",
+  "department": "HR",
+  "position": "เจ้าหน้าที่ธุรการ",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2023-06-05",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E02",
+  "birth_date": "1998-04-22",
+  "email": "sunisa@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 18500,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 3100,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E05",
+  "first_name": "ธนพล",
+  "last_name": "วงศ์ไพบูลย์",
+  "nickname": "พล",
+  "gender": "M",
+  "department": "ACC",
+  "position": "ผู้จัดการฝ่ายบัญชีและการเงิน",
+  "level": "manager",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2014-01-06",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E01",
+  "birth_date": "1978-09-30",
+  "email": "thanapon@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 5,
+  "salary": 70000,
+  "pvd": {
+   "member": true,
+   "rate": 10,
+   "joined": "2014-07-01"
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 0
+  },
+  "performance_2568": "A",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  }
+ },
+ {
+  "emp_id": "E06",
+  "first_name": "พิมพ์ชนก",
+  "last_name": "แสงทอง",
+  "nickname": "พิมพ์",
+  "gender": "F",
+  "department": "ACC",
+  "position": "นักบัญชี",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2019-04-01",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E05",
+  "birth_date": "1991-01-17",
+  "email": "pimchanok@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 3,
+  "salary": 32000,
+  "pvd": {
+   "member": true,
+   "rate": 5,
+   "joined": "2019-07-01"
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": "A",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 12,
+   "2026-11": 6
+  },
+  "pregnancy_due": "2026-10-10"
+ },
+ {
+  "emp_id": "E07",
+  "first_name": "อนุชา",
+  "last_name": "บุญมา",
+  "nickname": "นุ",
+  "gender": "M",
+  "department": "ACC",
+  "position": "เจ้าหน้าที่การเงิน",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2025-07-01",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E05",
+  "birth_date": "2000-08-08",
+  "email": "anucha@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 22000,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 1500
+  },
+  "performance_2568": "C",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 12,
+   "2026-11": 4
+  }
+ },
+ {
+  "emp_id": "E08",
+  "first_name": "ศิริพร",
+  "last_name": "จันทร์เพ็ญ",
+  "nickname": "พร",
+  "gender": "F",
+  "department": "SALES",
+  "position": "ผู้จัดการฝ่ายขายและการตลาด",
+  "level": "manager",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2017-10-02",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E01",
+  "birth_date": "1984-03-12",
+  "email": "siriporn@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 2,
+  "salary": 68000,
+  "pvd": {
+   "member": true,
+   "rate": 7,
+   "joined": "2018-01-01"
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  }
+ },
+ {
+  "emp_id": "E09",
+  "first_name": "ณัฐวุฒิ",
+  "last_name": "ใจดี",
+  "nickname": "ณัฐ",
+  "gender": "M",
+  "department": "SALES",
+  "position": "พนักงานขาย",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2022-11-14",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E08",
+  "birth_date": "1994-07-25",
+  "email": "nattawut@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 24000,
+  "pvd": {
+   "member": true,
+   "rate": 3,
+   "joined": "2023-07-01"
+  },
+  "medical": {
+   "opd_used": 3100,
+   "dental_used": 700
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 6,
+   "2026-11": 2
+  }
+ },
+ {
+  "emp_id": "E10",
+  "first_name": "จิราพร",
+  "last_name": "สายทอง",
+  "nickname": "จิ๊บ",
+  "gender": "F",
+  "department": "SALES",
+  "position": "พนักงานขาย",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2023-01-09",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E08",
+  "birth_date": "1997-12-02",
+  "email": "jiraporn@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 21000,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 700
+  },
+  "performance_2568": "C",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E11",
+  "first_name": "ภูริ",
+  "last_name": "เกียรติสกุล",
+  "nickname": "ภู",
+  "gender": "M",
+  "department": "SALES",
+  "position": "เจ้าหน้าที่การตลาดออนไลน์",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2026-08-03",
+  "schedule": "OFFICE",
+  "weekly_off": [
+   5,
+   6
+  ],
+  "supervisor_id": "E08",
+  "birth_date": "2002-05-19",
+  "email": "phuri@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 23000,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": null,
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 8,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E12",
+  "first_name": "สมศักดิ์",
+  "last_name": "พลอยงาม",
+  "nickname": "ศักดิ์",
+  "gender": "M",
+  "department": "PROD",
+  "position": "ผู้จัดการฝ่ายผลิตและคลังสินค้า",
+  "level": "manager",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2013-05-20",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E01",
+  "birth_date": "1975-10-10",
+  "email": "somsak@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 0,
+  "salary": 72000,
+  "pvd": {
+   "member": true,
+   "rate": 10,
+   "joined": "2013-10-01"
+  },
+  "medical": {
+   "opd_used": 2300,
+   "dental_used": 700
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  }
+ },
+ {
+  "emp_id": "E13",
+  "first_name": "วรรณา",
+  "last_name": "ศรีสุข",
+  "nickname": "วรรณ",
+  "gender": "F",
+  "department": "PROD",
+  "position": "หัวหน้ากะ A",
+  "level": "supervisor",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2015-09-01",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   0
+  ],
+  "supervisor_id": "E12",
+  "birth_date": "1983-02-28",
+  "email": "wanna@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 1,
+  "salary": 28000,
+  "shift_parity": 0,
+  "pvd": {
+   "member": true,
+   "rate": 5,
+   "joined": "2016-01-01"
+  },
+  "medical": {
+   "opd_used": 1500,
+   "dental_used": 0
+  },
+  "performance_2568": "A",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 8,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E14",
+  "first_name": "บุญมี",
+  "last_name": "แก้วกล้า",
+  "nickname": "มี",
+  "gender": "M",
+  "department": "PROD",
+  "position": "หัวหน้ากะ B",
+  "level": "supervisor",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2018-02-12",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   1
+  ],
+  "supervisor_id": "E12",
+  "birth_date": "1986-07-07",
+  "email": "boonmee@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 3,
+  "salary": 27000,
+  "shift_parity": 1,
+  "pvd": {
+   "member": true,
+   "rate": 3,
+   "joined": "2018-07-01"
+  },
+  "medical": {
+   "opd_used": 3100,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 12,
+   "2026-11": 4
+  }
+ },
+ {
+  "emp_id": "E15",
+  "first_name": "สายสุนีย์",
+  "last_name": "คำดี",
+  "nickname": "สาย",
+  "gender": "F",
+  "department": "PROD",
+  "position": "พนักงานผลิต",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2020-06-01",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   2
+  ],
+  "supervisor_id": "E13",
+  "birth_date": "1990-09-15",
+  "email": "saisunee@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 16500,
+  "shift_parity": 0,
+  "pvd": {
+   "member": true,
+   "rate": 2,
+   "joined": "2021-01-01"
+  },
+  "medical": {
+   "opd_used": 2300,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 1
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 0
+  }
+ },
+ {
+  "emp_id": "E16",
+  "first_name": "เอกชัย",
+  "last_name": "ประเสริฐ",
+  "nickname": "เอก",
+  "gender": "M",
+  "department": "PROD",
+  "position": "พนักงานผลิต",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2021-09-13",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   3
+  ],
+  "supervisor_id": "E13",
+  "birth_date": "1992-12-20",
+  "email": "ekkachai@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 15800,
+  "shift_parity": 0,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 700
+  },
+  "performance_2568": "C",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 2
+  },
+  "child_birth_date": "2026-05-20"
+ },
+ {
+  "emp_id": "E17",
+  "first_name": "มาลี",
+  "last_name": "ดวงดี",
+  "nickname": "ลี",
+  "gender": "F",
+  "department": "PROD",
+  "position": "พนักงานผลิต",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2024-03-04",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E13",
+  "birth_date": "1999-01-30",
+  "email": "malee@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 14500,
+  "shift_parity": 0,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 600,
+   "dental_used": 1500
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 6,
+   "2026-11": 6
+  }
+ },
+ {
+  "emp_id": "E18",
+  "first_name": "ธีรวัฒน์",
+  "last_name": "ชัยมงคล",
+  "nickname": "ธีร์",
+  "gender": "M",
+  "department": "PROD",
+  "position": "พนักงานผลิต",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2019-01-07",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   4
+  ],
+  "supervisor_id": "E14",
+  "birth_date": "1996-06-01",
+  "email": "teerawat@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 17000,
+  "shift_parity": 1,
+  "pvd": {
+   "member": true,
+   "rate": 2,
+   "joined": "2024-01-01"
+  },
+  "medical": {
+   "opd_used": 2300,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 6,
+   "2026-11": 4
+  }
+ },
+ {
+  "emp_id": "E19",
+  "first_name": "นงลักษณ์",
+  "last_name": "พรหมมา",
+  "nickname": "นง",
+  "gender": "F",
+  "department": "PROD",
+  "position": "พนักงานผลิต",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2022-04-18",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   5
+  ],
+  "supervisor_id": "E14",
+  "birth_date": "1993-03-08",
+  "email": "nongluck@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 15200,
+  "shift_parity": 1,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 700
+  },
+  "performance_2568": "C",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 3
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 2
+  }
+ },
+ {
+  "emp_id": "E20",
+  "first_name": "สมหมาย",
+  "last_name": "ทองคำ",
+  "nickname": "หมาย",
+  "gender": "M",
+  "department": "PROD",
+  "position": "พนักงานผลิต (รายวัน)",
+  "level": "staff",
+  "employment_type": "daily",
+  "pay_type": "daily",
+  "hire_date": "2025-10-06",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E13",
+  "birth_date": "1988-11-11",
+  "email": "sommai@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "daily_wage": 430,
+  "shift_parity": 0,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": null,
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 12,
+   "2026-11": 2
+  }
+ },
+ {
+  "emp_id": "E21",
+  "first_name": "บุญเรือน",
+  "last_name": "สีดา",
+  "nickname": "เรือน",
+  "gender": "F",
+  "department": "PROD",
+  "position": "พนักงานผลิต (รายวัน)",
+  "level": "staff",
+  "employment_type": "daily",
+  "pay_type": "daily",
+  "hire_date": "2026-01-12",
+  "schedule": "SHIFT",
+  "weekly_off": [
+   1
+  ],
+  "supervisor_id": "E14",
+  "birth_date": "1985-04-04",
+  "email": "boonruean@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "daily_wage": 430,
+  "shift_parity": 1,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": null,
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 4,
+   "2026-11": 6
+  }
+ },
+ {
+  "emp_id": "E22",
+  "first_name": "ศุภชัย",
+  "last_name": "วิริยะ",
+  "nickname": "ศุภ",
+  "gender": "M",
+  "department": "PROD",
+  "position": "เจ้าหน้าที่ควบคุมคุณภาพ (สัญญาจ้าง)",
+  "level": "staff",
+  "employment_type": "contract",
+  "pay_type": "monthly",
+  "hire_date": "2025-06-02",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E12",
+  "birth_date": "1997-10-21",
+  "email": "supachai@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 25000,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 0
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 8,
+   "2026-11": 4
+  },
+  "contract_end": "2026-12-31"
+ },
+ {
+  "emp_id": "E23",
+  "first_name": "อำนาจ",
+  "last_name": "ศักดิ์ดี",
+  "nickname": "นาจ",
+  "gender": "M",
+  "department": "WH",
+  "position": "หัวหน้างานคลังสินค้า",
+  "level": "supervisor",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2016-03-14",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E12",
+  "birth_date": "1980-05-05",
+  "email": "amnat@kruatuayang.example",
+  "roles": [
+   "employee",
+   "manager"
+  ],
+  "carry_over_days": 0,
+  "salary": 30000,
+  "pvd": {
+   "member": true,
+   "rate": 5,
+   "joined": "2016-07-01"
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 700
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 0,
+   "2026-11": 2
+  }
+ },
+ {
+  "emp_id": "E24",
+  "first_name": "ชาตรี",
+  "last_name": "มั่นคง",
+  "nickname": "ตรี",
+  "gender": "M",
+  "department": "WH",
+  "position": "พนักงานขับรถส่งสินค้า",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2020-11-02",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E23",
+  "birth_date": "1987-08-18",
+  "email": "chatree@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 2,
+  "salary": 17500,
+  "pvd": {
+   "member": true,
+   "rate": 3,
+   "joined": "2021-07-01"
+  },
+  "medical": {
+   "opd_used": 0,
+   "dental_used": 700
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 2
+   }
+  },
+  "ot_hours": {
+   "2026-10": 8,
+   "2026-11": 4
+  }
+ },
+ {
+  "emp_id": "E25",
+  "first_name": "วีระ",
+  "last_name": "กล้าหาญ",
+  "nickname": "วี",
+  "gender": "M",
+  "department": "WH",
+  "position": "พนักงานขับรถส่งสินค้า",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2023-07-17",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E23",
+  "birth_date": "1995-02-02",
+  "email": "weera@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 16000,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 600,
+   "dental_used": 0
+  },
+  "performance_2568": "C",
+  "attendance": {
+   "absent": [
+    "2026-11-09"
+   ],
+   "late_count": {
+    "2026-11": 1
+   }
+  },
+  "ot_hours": {
+   "2026-10": 12,
+   "2026-11": 4
+  }
+ },
+ {
+  "emp_id": "E26",
+  "first_name": "รัตนา",
+  "last_name": "ใจงาม",
+  "nickname": "นา",
+  "gender": "F",
+  "department": "WH",
+  "position": "พนักงานคลังสินค้า",
+  "level": "staff",
+  "employment_type": "permanent",
+  "pay_type": "monthly",
+  "hire_date": "2024-09-02",
+  "schedule": "SIX_DAY",
+  "weekly_off": [
+   6
+  ],
+  "supervisor_id": "E23",
+  "birth_date": "2001-09-09",
+  "email": "rattana@kruatuayang.example",
+  "roles": [
+   "employee"
+  ],
+  "carry_over_days": 0,
+  "salary": 14800,
+  "pvd": {
+   "member": false
+  },
+  "medical": {
+   "opd_used": 1200,
+   "dental_used": 1500
+  },
+  "performance_2568": "B",
+  "attendance": {
+   "absent": [],
+   "late_count": {
+    "2026-11": 0
+   }
+  },
+  "ot_hours": {
+   "2026-10": 8,
+   "2026-11": 6
+  }
+ }
+]

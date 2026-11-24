@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผู้ช่วย HR · บริษัท ครัวตัวอย่าง (องค์กรสมมติ)</title>
+<link rel="preload" href="/static/fonts/anuphan-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-mode="normal">
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">ครัว</span>
+    <div class="brand-text">
+      <b>ผู้ช่วย HR</b>
+      <span>บริษัท ครัวตัวอย่าง จำกัด <em>องค์กรสมมติ ข้อมูลจำลองทั้งหมด</em></span>
+    </div>
+  </div>
+  <div class="today" id="today" title="วันที่ของข้อมูลจำลอง"></div>
+  <div class="mode" role="radiogroup" aria-label="โหมดการทำงาน">
+    <button type="button" role="radio" aria-checked="true" data-mode="normal">โหมดธรรมดา</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="connected"><i class="dot" id="gedot" aria-hidden="true"></i>เชื่อม GraphEval-TH</button>
+  </div>
+  <label class="who">
+    <span>เข้าใช้งานเป็น</span>
+    <select id="who" aria-label="เลือกพนักงานที่จะใช้งาน"></select>
+  </label>
+</header>
+
+<div class="ribbon" id="ribbon" hidden>
+  <span id="ribbonText">GraphEval-TH ตรวจทุกคำตอบ เทียบกับ Knowledge Graph ของระเบียบและข้อมูลพนักงาน</span>
+</div>
+
+<main class="layout">
+  <section class="chat" aria-label="แชทกับผู้ช่วย HR">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="composer">
+      <div class="answer-mode" id="answerMode" role="group" aria-label="วิธีสร้างคำตอบ">
+        <span>ตอบด้วย</span>
+        <button type="button" data-am="rules" aria-pressed="true">ระบบกฎ</button>
+        <button type="button" data-am="llm" aria-pressed="false">LLM</button>
+        <small id="amHint"></small>
+      </div>
+      <div class="chips" id="chips" aria-label="ตัวอย่างคำถาม"></div>
+      <form class="ask" id="ask">
+        <label class="sr" for="q">พิมพ์คำถาม</label>
+        <textarea id="q" rows="1" placeholder="ถามเรื่องวันลา วันหยุด หรือระเบียบ เช่น ฉันเหลือวันลาพักร้อนกี่วัน" autocomplete="off"></textarea>
+        <button type="submit" id="send">ส่ง</button>
+      </form>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="ข้อมูลประกอบ">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="me" id="tab-me">ข้อมูลของฉัน</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="team" id="tab-team" hidden>ทีมของฉัน</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="ge" id="tab-ge" hidden>GraphEval-TH</button>
+    </nav>
+    <div class="pane" id="pane-me" role="tabpanel" aria-labelledby="tab-me"></div>
+    <div class="pane" id="pane-team" role="tabpanel" aria-labelledby="tab-team" hidden></div>
+    <div class="pane" id="pane-ge" role="tabpanel" aria-labelledby="tab-ge" hidden>
+      <div class="ge-head">
+        <p>ยิงชุดทดสอบทั้งชุดใส่แชทบอทผ่าน HTTP แล้วให้คะแนนตามข้อเท็จจริงสำคัญที่ต้องอยู่ในคำตอบ</p>
+        <button type="button" class="run" id="runBtn">▶ ยิงชุดทดสอบใส่บอท</button>
+        <label class="sample">จำนวนข้อ
+          <select id="runSample"><option value="0">ทั้งหมด</option><option value="200">200 ข้อ</option>
+            <option value="100">100 ข้อ</option><option value="50">50 ข้อ</option></select>
+        </label>
+        <p class="llm-note" id="runNote" hidden></p>
+        <div class="testset" id="testset"></div>
+        <div class="progress" id="progress" hidden><i></i><span></span></div>
+      </div>
+      <div id="runResult"></div>
+      <details class="presenter" id="presenter">
+        <summary>เครื่องมือผู้นำเสนอ</summary>
+        <p class="muted">จำลองบั๊กในแชทบอทเพื่อดูว่า GraphEval-TH จับได้หรือไม่ ปิดไว้เป็นค่าเริ่มต้น</p>
+        <label class="switch"><input type="checkbox" id="bugTenure"><span><b>บั๊กอายุงาน</b>คิดขั้นสิทธิ์ลาพักร้อนจากผลต่างของปี ค.ศ. แทนอายุงานจริง ณ 1 ม.ค.</span></label>
+        <label class="switch"><input type="checkbox" id="bugCalendar"><span><b>บั๊กปฏิทิน</b>นับวันลาแบบจันทร์–ศุกร์ ไม่สนวันหยุดบริษัทและตารางกะ</span></label>
+        <div class="presenter-actions">
+          <button type="button" class="ghost" id="resetBtn">ล้างข้อมูลสาธิต</button>
+          <a class="ghost" id="reportLink" href="#" target="_blank" rel="noopener">เปิดรายงานฉบับเต็ม</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# GraphEval-TH — ชุดตั้งค่าสำหรับ "บริษัท ครัวตัวอย่าง จำกัด" (องค์กรจำลอง 26 คน)
+# ใช้คู่กับแชทบอท HR ใน hrbot/   ·   รัน:  python -m grapheval run --config config.company.toml
+# ผลลัพธ์แยกไว้ที่ outputs/company  (ไม่กระทบผลการทดลองเดิมใน outputs/)
+
+[paths]
+docs_dir = "data/company/policies"
+manual_testset = "data/company/manual_testset.jsonl"
+output_dir = "outputs/company"
+ontology_extra = "data/company/ontology_extra.json"   # คำศัพท์ HR เฉพาะของบริษัทนี้
+company_dir = "data/company"                          # ข้อมูลพนักงานจำลอง -> คำถามรายบุคคล (persona)
+
+[llm]
+backend = "offline"
+model = ""
+base_url = ""
+stages = ["extract", "rephrase", "answer", "judge"]
+concurrency = 4
+timeout = 300
+temperature = 0.3
+max_tokens = 1200
+cache = true
+max_calls = 3000
+
+[generation]
+target_total = 200        # คำถามเชิงนโยบาย (single + multi-hop)
+multi_hop_ratio = 0.5
+category_share = { leave = 1.6, welfare = 0.7, salary = 0.7 }   # เน้นเรื่องวันหยุด/การลา
+dedupe_threshold = 0.90
+paraphrase = true
+seed = 42
+
+[persona]
+enabled = true            # สร้างคำถามรายบุคคลจากข้อมูลพนักงาน + KG (ground truth คำนวณเองโดยไม่พึ่งบอท)
+today = "2026-11-24"      # "วันนี้" ของข้อมูลจำลอง
+max_per_template = 0      # 0 = ทุกคน
+
+[target]
+# แชทบอทที่จะประเมิน: เว้นว่าง = RAG ต้นแบบในตัว GraphEval-TH
+# ตั้งเป็น http://127.0.0.1:8000/api/chat เพื่อยิงชุดทดสอบใส่ hrbot ผ่าน HTTP (หรือใช้ --target)
+url = ""
+default_emp = "E09"       # ผู้ใช้ที่ใช้ถามคำถามเชิงนโยบาย
+timeout = 30
+
+[rag]
+top_k = 3
+answer_clauses = 2
+
+[evaluation]
+coverage_exclude_headings = ["วัตถุประสงค์"]
+annotation_sample_ratio = 0.2
+manual_effort_hours = 32.0
+review_minutes_per_question = 2.0
+coverage_curve_draws = 30
+
+[pdpa]
+block_on = ["high"]
