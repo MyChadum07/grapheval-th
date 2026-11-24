@@ -373,7 +373,7 @@ class LLMClient:
         body = {"model": self.model, "messages": msgs, "stream": False, "keep_alive": self.keep_alive,
                 "options": {"temperature": self.temperature, "num_predict": self.max_tokens, "num_ctx": self.num_ctx,
                             **(self.extra.get("options") or {})}}
-        if fmt:
+        if fmt and not getattr(self, "_no_format", False):
             body["format"] = fmt
         think = self._ollama_think()
         if think is not None:
@@ -383,11 +383,17 @@ class LLMClient:
         try:
             data = self._post(self.base_url + "/api/chat", body, headers, retries=2, timeout=timeout, local=True)
         except RuntimeError as e:
-            if "think" not in body or "HTTP 400" not in str(e):
+            if "HTTP 400" not in str(e):
                 raise
-            body.pop("think")                     # this model does not accept the field: ask once more without it
-            self._caps, self.think = [], None
-            data = self._post(self.base_url + "/api/chat", body, headers, retries=2, timeout=timeout, local=True)
+            if "format" in body and "sampler" in str(e):
+                body.pop("format")                # JSON grammar fails on some models (gemma3, Ollama 0.40): the prompt asks for JSON anyway
+                self._no_format = True
+            elif "think" in body:
+                body.pop("think")                 # this model does not accept the field: ask once more without it
+                self._caps, self.think = [], None
+            else:
+                raise
+            data =self._post(self.base_url + "/api/chat", body, headers, retries=2, timeout=timeout, local=True)
         ev, dur = data.get("eval_count") or 0, (data.get("eval_duration") or 0) / 1e9
         self.last_info = {"tokens_per_s": round(ev / dur, 1) if dur else None,
                           "load_s": round((data.get("load_duration") or 0) / 1e9, 1),

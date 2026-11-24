@@ -20,7 +20,7 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 - Demo company (`config.company.toml`, `data/company`, `outputs/company/`): hrbot (rules + RAG), two UI modes, live
   GraphEval verdicts, 329 persona questions, simulated bugs. Results table in README.
 - LLM answer mode: API keys in `.env` or a local Ollama (auto), UI toggle, number guard, `python -m hrbot setup`.
-- 63 tests pass. No real API key and no real Ollama has been tried yet (tests use fake servers).
+- 63 tests pass. Real Ollama tried 2026-11-25 (reports/local_llm.md); no real API key yet. Tests use fake servers.
 - `reports/project_status.xlsx` is a 2026-10-28 snapshot (before the chatbot work). This list is the current one.
 
 **Ask the user first** (one question round; write the answers here)
@@ -43,9 +43,9 @@ Approved: T1 local commits (no push), T3 model download.
 - [x] T2 (2026-11-25: 61 pass, sha256 unchanged) `python -m pytest -q` (61 pass) and `python -m grapheval run`; the manifest sha256 must still be `68a970bf…`.
 
 **B. Local model on the RTX 5070 Ti (16 GB VRAM)**
-- [ ] T3 [ถามก่อน: ~10 GB download] `ollama --version` (if missing, the user installs https://ollama.com/download),
+- [x] T3 (2026-11-25: both pulled; Ollama 0.40.18 at %LOCALAPPDATA%\Programs\Ollama, not on the bash PATH) [ถามก่อน: ~10 GB download] `ollama --version` (if missing, the user installs https://ollama.com/download),
   then `ollama pull scb10x/typhoon2.1-gemma3-12b` (7.8 GB) and `ollama pull scb10x/typhoon2.5-qwen3-4b` (2.5 GB).
-- [ ] T4 `python -m hrbot check-llm` (prints token/s and load time) and `ollama ps` (PROCESSOR must be `100% GPU`).
+- [x] T4 (2026-11-25: reports/local_llm.md; 12B needed a format-json fix) `python -m hrbot check-llm` (prints token/s and load time) and `ollama ps` (PROCESSOR must be `100% GPU`).
   Write what you measured to `reports/local_llm.md` (date, model, token/s, load s). Only numbers you saw.
 - [x] T5 (2026-11-25: 63 tests; also tests/conftest.py blocks real keys/Ollama in every test) Two small fixes before the experiments in D, each with a test:
   - `grapheval/target.py` `TargetBot.answer` drops the bot's `mode` and `llm` fields. Return them, store them per

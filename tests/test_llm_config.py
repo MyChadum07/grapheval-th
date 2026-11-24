@@ -229,7 +229,8 @@ class FakeOllama(BaseHTTPRequestHandler):
             {"name": "qwen3.5:9b", "size": 6_600_000_000, "details": {"parameter_size": "9B", "quantization_level": "Q4_K_M"}},
             {"name": "scb10x/typhoon2.1-gemma3-12b:latest", "size": 7_800_000_000,
              "details": {"parameter_size": "12.2B", "quantization_level": "Q4_K_M"}},
-            {"name": "strict:latest", "size": 1_000_000_000, "details": {}}]
+            {"name": "strict:latest", "size": 1_000_000_000, "details": {}},
+            {"name": "nogrammar:latest", "size": 1_000_000_000, "details": {}}]
 
     def log_message(self, *a):
         pass
@@ -256,8 +257,12 @@ class FakeOllama(BaseHTTPRequestHandler):
             return self._send({"model": m, "response": "", "done": True, "done_reason": "load"})
         if m.startswith("strict") and "think" in body:
             return self._send({"error": "think value \"false\" is not supported for this model"}, 400)
+        if m.startswith("nogrammar") and "format" in body:      # gemma3 on Ollama 0.40
+            return self._send({"error": "Failed to initialize samplers: std::exception"}, 400)
         prompt = body["messages"][-1]["content"]
-        if body.get("format") == "json":
+        if m.startswith("nogrammar") and "JSON" in prompt:
+            text = '```json\n{"ok": true, "sum": 5}\n```\nI have checked the sum.'
+        elif body.get("format") == "json":
             text = '{"ok": true, "sum": 5, "word": "ลาป่วย"}'
         elif "<ข้อมูลจากระบบHR>" in prompt:
             text = prompt.split("<ข้อมูลจากระบบHR>\n", 1)[1].split("\n", 1)[0] + " ค่ะ"
@@ -315,6 +320,9 @@ def test_ollama_backend(fake_ollama):
     assert q2.complete("x") == "5 พร้อมใช้งาน"                                 # <think> block removed
     st = LLMClient({"provider": "ollama", "model": "strict", "think": False})  # rejects the field -> asked again
     assert st.complete("x") == "5 พร้อมใช้งาน" and "think" not in FakeOllama.seen[-1]["body"]
+    ng = LLMClient({"provider": "ollama", "model": "nogrammar", "cache": False})   # JSON grammar fails -> prompt-only JSON
+    assert ng.complete_json("ตอบเป็น JSON")["sum"] == 5 and "format" not in FakeOllama.seen[-1]["body"]
+    assert ng.complete_json("ตอบเป็น JSON อีกครั้ง")["ok"] and "format" not in FakeOllama.seen[-1]["body"]
 
     free = LLMClient({"provider": "ollama", "max_calls": 1, "cache": False})   # no quota cap on a local model
     assert free.complete("ก") and free.complete("ข") and free.calls == 2
