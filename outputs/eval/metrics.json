@@ -539,7 +539,7 @@
   },
   "kappa": null,
   "time": {
-    "generation_seconds": 1.49,
+    "generation_seconds": 0.78,
     "llm": {
       "backend": "offline",
       "model": "",
@@ -610,12 +610,12 @@
     "low": 2
   },
   "stages_seconds": {
-    "load_corpus": 0.075,
+    "load_corpus": 0.007,
     "pdpa_scan": 0.004,
-    "build_kg": 0.573,
-    "generate_testset": 0.836,
-    "chatbot_eval": 0.085,
-    "annotation_sheet": 0.066
+    "build_kg": 0.16,
+    "generate_testset": 0.605,
+    "chatbot_eval": 0.069,
+    "annotation_sheet": 0.043
   },
   "corpus": {
     "documents": 15,
