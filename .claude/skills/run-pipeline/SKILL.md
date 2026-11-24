@@ -18,10 +18,13 @@ Arguments passed by the user: $ARGUMENTS
    If it fails, read the error, fix the cause if it is in this repo, and rerun once.
 4. Read `outputs/eval/metrics.json` and answer with:
    - a short table: objective, result, target, pass/fail
-     - Obj.1 `coverage.synthetic.section_coverage` (target ≥ 0.80), with the manual set's value and
-       `coverage.synthetic_at_manual_size.section_mean` for a same-size comparison
-     - Obj.2 κ from `kappa.criteria["ใช้งานได้"].kappa` if present, otherwise "รอผู้เชี่ยวชาญให้คะแนน"
-     - Obj.3 `time.reduction` (target ≥ 0.50), stating it rests on the assumptions in `time.assumptions`
+     - Obj.1 `coverage.synthetic.section_coverage` (target ≥ 0.80), with the manual set's value and, at the same size,
+       `coverage.synthetic_selected_at_manual_size.section_coverage` (the system picks N itself) and
+       `coverage.synthetic_at_manual_size.section_mean` (random N from the full set)
+     - Obj.2 κ from `kappa.criteria["ใช้งานได้"].kappa` with `kappa_ci95`, `pabak`, `gwet_ac1` if present, otherwise
+       "รอผู้เชี่ยวชาญให้คะแนน"; if `kappa.stale` is true, say the ratings belong to an older test set
+     - Obj.3 `time.reduction` (target ≥ 0.50), stating whether `time.assumptions.review_minutes_source` is
+       `measured` or `assumed`
    - chatbot accuracy single-hop vs multi-hop (`synthetic.by_hop`), and the weakest 3 question types (`synthetic.by_qtype`)
    - what changed compared with the "before" values, if any
    - LLM usage (`time.llm`) when a backend was used

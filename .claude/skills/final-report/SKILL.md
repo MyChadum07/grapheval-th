@@ -25,6 +25,10 @@ Draft the final report in Thai. Extra instructions from the user: $ARGUMENTS
    - If κ is missing, write that expert review is pending and leave the value blank. Never estimate it.
    - Say which backend generated the questions (`manifest.generator`) and that the baseline manual set is simulated
      unless the user says it was replaced with the team's real set.
-   - Mention the same-size coverage comparison (`coverage.synthetic_at_manual_size`) so the comparison is fair.
-   - The time result depends on `time.assumptions`; state them.
+   - Mention both same-size coverage comparisons (`coverage.synthetic_selected_at_manual_size`: the system picks as
+     many questions as the manual set; `coverage.synthetic_at_manual_size`: random subsets) so the comparison is fair.
+   - Use `synthetic.lexical_overlap` vs `manual.lexical_overlap` when discussing why single-hop accuracy is high.
+   - Report κ with `kappa_ci95`, `pabak` and `gwet_ac1`; explain the kappa paradox if κ is low but agreement is high.
+     Never use a κ whose `stale` flag is true as the current result.
+   - The time result depends on `time.assumptions` (`review_minutes_source` = measured or assumed); state them.
 4. Tell the user where the draft is and list anything they must fill in themselves.
