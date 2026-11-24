@@ -146,6 +146,8 @@ def parse(text: str, today: dt.date, store=None, me: str | None = None) -> Parse
         return intent("weekly_off")
     if re.search(r"กะ(?:อะไร|ไหน)|เข้ากะ|กะเช้า|กะบ่าย|ตารางกะ", t) and not p.leave_type:
         return intent("shift")
+    if re.search(r"(?:ขอ|เพิ่ม|อยากได้)วันหยุด(?:เพิ่ม)?|วันหยุด\S*เพิ่ม|หยุดเพิ่ม", t) and not p.dates and not p.leave_type:
+        return intent("extra_holiday")
     if re.search(r"วันหยุดนักขัตฤกษ์|วันหยุดตามประเพณี|ปฏิทินวันหยุด|วันหยุดชดเชย|วันหยุด(?:ของ)?บริษัท|วันหยุดปี|วันหยุดเดือน|วันหยุด(?:มี)?อะไรบ้าง|หยุดกี่วัน", t):
         return intent("holiday_list")
     if re.search(r"(?:สะสม|ยกยอด|ยกมา|ยกไป|ปีที่แล้ว|ปีก่อน|ปีหน้า|ปีถัดไป|ค้าง|ทบ)", t) and (p.leave_type in (None, "annual")) \

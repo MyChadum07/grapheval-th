@@ -38,6 +38,7 @@ class FakeLLM(BaseHTTPRequestHandler):
     """OpenAI-compatible stub: echoes the first line of the HR facts, or invents a number when told to."""
     bad = False
     seen: list = []
+    reply = None          # fixed answer for a test, instead of the echoed facts
 
     def log_message(self, *a):
         pass
@@ -59,14 +60,14 @@ class FakeLLM(BaseHTTPRequestHandler):
         prompt = body["messages"][-1]["content"]
         first = prompt.split("<ข้อมูลจากระบบHR>\n", 1)[1].split("\n", 1)[0]
         text = "คุณเหลือวันลาพักผ่อนประจำปี 99 วันค่ะ" if FakeLLM.bad else first + " ค่ะ\n• เรียบเรียงโดยโมเดลทดสอบ"
-        self._send({"choices": [{"message": {"content": text}}]})
+        self._send({"choices": [{"message": {"content": FakeLLM.reply or text}}]})
 
 
 @pytest.fixture()
 def fake_server():
     srv = ThreadingHTTPServer(("127.0.0.1", 0), FakeLLM)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    FakeLLM.bad, FakeLLM.seen = False, []
+    FakeLLM.bad, FakeLLM.seen, FakeLLM.reply = False, [], None
     yield f"http://127.0.0.1:{srv.server_address[1]}/v1"
     srv.shutdown()
 
@@ -140,6 +141,7 @@ def test_tidy_llm_formatting():
     assert tidy(raw) == ("คำตอบ\nคุณเหลือ 4 วันทำการค่ะ (HR-LV-03 ข้อ 3.3)\n• ใช้ไป 4 วัน\n"
                          "• รออนุมัติ 2 วัน (HR-LV-08 ข้อ 2.4)")
     assert numbers("สิทธิ์ 8 วัน (HR-LV-03 ข้อ 3.3)") == {8.0, 3.3}
+    assert tidy("ơi แชทบอทยังไม่มีข้อมูลค่ะ") == "แชทบอทยังไม่มีข้อมูลค่ะ"
 
 
 def test_settings_roundtrip(tmp_path):
@@ -211,6 +213,28 @@ def test_live_run_records_llm_use(clean_env, fake_server):
     s = GraphEvalService.summarize(rows)["llm"]
     assert (s["asked"], s["used"], s["fallback"], s["guard"], s["skipped"], s["rules_only"]) == (2, 1, 1, 1, 1, 1)
     assert s["avg_llm_seconds"] == 2.0 and s["models"] == {"fake-a": 2}
+
+
+def test_off_topic_and_chat_style(clean_env, fake_server):
+    clean_env.setenv("LLM_API_KEY", "dummy")
+    app = _app(fake_server)
+    rules = app.bot.answer("วันนี้กินอะไรดี", "E09", mode="rules")
+    assert rules["intent"] == "off_topic" and "นอกขอบเขต" in rules["answer"] and not rules["selected_clauses"]
+    assert "ยินดีค่ะ" in app.bot.answer("ขอบคุณมากครับ", "E09", mode="rules")["answer"]
+    assert app.bot.answer("ลาป่วยกี่วันต้องมีใบรับรองแพทย์", "E09", mode="rules")["intent"] == "policy"
+    out = app.bot.answer("ราคาทองวันนี้เท่าไหร่", "E09")              # LLM mode: friendly reply, no facts given
+    assert out["intent"] == "off_topic" and out["llm"]["used"]
+    assert "ไม่เกี่ยวกับงาน HR" in FakeLLM.seen[-1]["body"]["messages"][-1]["content"]
+    FakeLLM.reply = "สวัสดีค่ะ คุณณัฐวุฒิคะ วันลาพักร้อนเหลือ 4 วันทำการค่ะ"
+    out = app.bot.answer("ฉันเหลือวันลาพักร้อนกี่วัน", "E09")
+    assert out["llm"]["used"] and out["answer"].startswith("วันลาพักร้อนเหลือ 4")   # no greeting / name opener
+    FakeLLM.reply = "วันหยุดตามประเพณีถัดไปคือวันพ่อแห่งชาติ 5 ก.ย. 2569 ค่ะ"     # right day, wrong month
+    out = app.bot.answer("วันหยุดถัดไปของฉันคือวันไหน", "E09")
+    assert out["llm"].get("guard") and "ก.ย." not in out["answer"] and "5 ธ.ค." in out["answer"]
+    assert app.bot.answer("วันหยุดของบริษัทในปีนี้มีวันไหนบ้าง", "E09")["llm"].get("skipped")   # date list stays exact
+    FakeLLM.reply = "ลาเพื่อสมรสต้องกรอกแบบฟอร์ม HR-FM-01 ค่ะ"                   # a form code that does not exist
+    out = app.bot.answer("แต่งงานลาได้กี่วัน", "E09")
+    assert out["llm"].get("guard") and "HR-FM-01" not in out["answer"]
 
 
 def test_llm_unavailable_falls_back(clean_env):

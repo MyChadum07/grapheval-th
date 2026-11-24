@@ -204,6 +204,23 @@ def test_leave_request_flow(bot):
     assert blocked["data"].get("draft_blocked") and "HR-LV-03#5.4" in blocked["selected_clauses"]
 
 
+def test_holiday_questions_pass_for_everyone(bot, tmp_path):
+    from grapheval.service import GraphEvalService
+    cfg = load_config(ROOT / "config.company.toml")
+    cfg["paths"]["output_dir"] = str(tmp_path / "out")
+    svc = GraphEvalService(cfg, "http://127.0.0.1:9/api/chat", build_if_missing=False)
+    try:
+        for e in ("E01", "E12", "E13"):                     # OFFICE, SIX_DAY, SHIFT
+            for q in ("วันหยุดของบริษัทในปีนี้มีวันไหนบ้าง", "วันหยุดถัดไปของฉันคือวันไหน", "ขอวันหยุดเพิ่มได้ไหม"):
+                a = bot.answer(q, e)
+                assert svc.check(q, a["answer"], e, a["selected_clauses"])["verdict"] == "pass", (e, q, a["answer"])
+        assert bot.answer("วันหยุดถัดไปของฉันคือวันไหน", "E01")["answer"].startswith("วันหยุดถัดไปของคุณคือวันเสาร์ที่ 28 พ.ย.")
+        assert svc.check("ขอวันหยุดเพิ่มได้ไหม", "ได้ค่ะ", "E01")["template"] == "extra_holiday"
+        assert svc.check("ขออะไรสักอย่างในวันหยุดได้ไหม", "x", "E01")["verdict"] == "unknown"   # one shared word: no match
+    finally:
+        O.use_extra(None)
+
+
 # ---------------------------------------------------------------- HTTP: bot server + GraphEval service
 def test_http_end_to_end(tmp_path):
     from grapheval.service import GraphEvalService

@@ -431,6 +431,18 @@ class PersonaGenerator:
                     f"สิทธิ์ลากิจปีละ {num(rem + used)} วัน (HR-LV-05#2.1) − ใช้ไป {num(used)} วัน = {num(rem)} วัน",
                     [f"พนักงาน:{emp['emp_id']}", "—สิทธิ์→ HR-LV-05#2.1", f"—ใช้ไป→ {num(used)} วัน"], extra={"expected": rem})
 
+    def t_extra_holiday(self, emp):
+        """ "ขอวันหยุดเพิ่มได้ไหม": holidays are fixed by the annual announcement, so the answer is the leave still left."""
+        n = self.kb.qty("HR-LV-02#2.1", unit="วัน")
+        ann, biz = self.t_annual_remaining(emp), self.t_business_remaining(emp)
+        exp = (f"วันหยุดตามประเพณีกำหนดตามประกาศ ({num(n)} วัน, HR-LV-02#2.1) ไม่มีการขอเพิ่ม → ใช้วันลา: "
+               f"พักร้อน{ann.answer}, ลากิจ{biz.answer}")
+        # one "เหลือ" often covers both ("เหลือพักร้อน 6 วัน และลากิจ 3 วัน"): the leave name may stand next to the number
+        biz_facts = [{**f, "near": f["near"] + ["ลากิจ", "กิจธุระ"]} for f in biz.key_facts]
+        return Item("extra_holiday", emp["emp_id"], "", exp, ann.key_facts + biz_facts,
+                    ["HR-LV-02#2.1"] + ann.evidence[:1] + biz.evidence, exp,
+                    ann.path[:3] + biz.path[1:])
+
     def t_weekly_off(self, emp):
         cal = self.T.cal(emp)
         days = [f"วัน{WEEKDAYS[w]}" for w in sorted(cal.off)]
@@ -721,6 +733,7 @@ MATCHERS = [  # (template, regex) — GraphEval-TH's own question matching, inde
     ("business_remaining", r"(?=.*(?:ลากิจ|กิจธุระ))(?=.*(?:เหลือ|ได้อีก))"),
     ("weekly_off", r"หยุด(?:ประจำ)?สัปดาห์|หยุดวัน(?:ไหน|อะไร)|วันหยุดประจำสัปดาห์"),
     ("approver", r"ใคร.*อนุมัติ|อนุมัติ.*ใคร|ผู้อนุมัติ"),
+    ("extra_holiday", r"(?:ขอ|เพิ่ม|อยากได้)วันหยุด|วันหยุด.*เพิ่ม|หยุดเพิ่ม"),   # live only (not in the persona test set)
     ("next_holiday", r"วันหยุด.*(?:ถัดไป|ต่อไป|ครั้งหน้า|ที่จะถึง)"),
     ("opd_remaining", r"(?=.*(?:ผู้ป่วยนอก|OPD|opd|ค่ารักษา))(?=.*(?:เหลือ|ได้อีก))"),
     ("pvd_rate", r"(?=.*(?:สมทบ|กองทุนสำรอง))(?=.*(?:ร้อยละ|เปอร์เซ็นต์|%|กี่))"),

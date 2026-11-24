@@ -118,7 +118,9 @@ class GraphEvalService:
             if not q or not toks:
                 continue
             inter = len(q & toks)
-            sim = 0.5 * inter / len(q | toks) + 0.5 * inter / len(q)
+            if inter < 2:
+                continue   # one shared word ("วันหยุด") is not the same question
+            sim =0.5 * inter / len(q | toks) + 0.5 * inter / len(q)
             if dq != _digits(items[i]["question"]):
                 sim *= 0.6   # "อายุงาน 3 ปี" กับ "อายุงาน 5 ปี" คนละคำถาม
             qt = items[i].get("qtype")

@@ -20,7 +20,7 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 - Demo company (`config.company.toml`, `data/company`, `outputs/company/`): hrbot (rules + RAG), two UI modes, live
   GraphEval verdicts, 329 persona questions, simulated bugs. Results table in README.
 - LLM answer mode: API keys in `.env` or a local Ollama (auto), UI toggle, number guard, `python -m hrbot setup`.
-- 63 tests pass. Real Ollama tried 2026-11-25 (reports/local_llm.md); no real API key yet. Tests use fake servers.
+- 64 tests pass. Real Ollama tried 2026-11-25 (reports/local_llm.md); no real API key yet. Tests use fake servers.
 - `reports/project_status.xlsx` is a 2026-10-28 snapshot (before the chatbot work). This list is the current one.
 
 **Ask the user first** (one question round; write the answers here)
@@ -75,7 +75,7 @@ Approved: T1 local commits (no push), T3 model download.
   Typhoon 4B, LLM with Typhoon 12B (switch via `python -m hrbot setup` or `model =` in `hrbot.toml`, then restart).
   Runs are saved in `outputs/company/eval/live_runs/`. Summarize them in `reports/chatbot_llm_comparison.md`:
   accuracy per group and template, share of answers written by the LLM vs fallbacks, seconds per answer.
-- [ ] T12 (optional) `/analyze-failures` on the LLM runs. Change the prompt (`SYSTEM` in `hrbot/llm_writer.py`) only
+- [ ] T12 (2026-11-25, user request: new SYSTEM/TASK prompts, `off_topic` intent (BM25 < 3, or < 5 and no HR word), document-code guard, chat-style opener strip; all 572 rule answers unchanged; LLM runs of T11 not yet compared) (optional) `/analyze-failures` on the LLM runs. Change the prompt (`SYSTEM` in `hrbot/llm_writer.py`) only
   if rules-mode results stay the same and the tests pass.
 
 **E. Report and presentation**
@@ -101,7 +101,7 @@ seen the system.
 ## Commands
 ```bash
 pip install -r requirements.txt            # Python 3.10+ (3.10 reads config.toml via tomli)
-python -m pytest -q                        # must pass after every code change (63 tests, ~15 s; no real API or Ollama calls)
+python -m pytest -q                        # must pass after every code change (64 tests, ~15 s; no real API or Ollama calls)
 python -m grapheval run                    # full pipeline, offline mode, ~2 s, deterministic (seed 42)
 python -m grapheval run --n 100 --seed 7   # other size / seed
 python -m grapheval check-llm --backend claude_code --model haiku   # 1 call: is the LLM backend usable?

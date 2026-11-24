@@ -57,6 +57,15 @@ UNSUPPORTED_PERSONAL = re.compile(r"เบิก|ค่ารักษา|ทั
                                   r"โบนัส|ขึ้นเงินเดือน|ปรับเงินเดือน|ทำงานในวันหยุด|เบี้ยเลี้ยง|ค่าน้ำมัน", re.I)
 
 
+# คำถามนอกเรื่อง HR: คะแนน BM25 ต่ำมาก หรือต่ำและไม่มีคำศัพท์ HR เลย
+# (วัด 2026-11-25: คำถามในชุดทดสอบทุกชุดได้คะแนน >= 5.2, คำถามนอกเรื่องตัวอย่าง <= 4.6)
+HR_WORDS = re.compile(r"ลา(?!ภ|ย)|หยุด|สวัสดิการ|เงินเดือน|ค่าจ้าง|ค่าแรง|โอที|\bOT\b|ล่วงเวลา|เบิก|ประกัน|กองทุน|โบนัส|"
+                      r"ประเมิน|ทดลองงาน|เข้ากะ|ค่ากะ|กะ(?:เช้า|บ่าย|ดึก|งาน)|เข้างาน|เวลางาน|ระเบียบ|สิทธิ|\bHR\b|"
+                      r"ทรัพยากรบุคคล|เบี้ย|ค่า(?:รักษา|ตำแหน่ง|ครองชีพ|เดินทาง|ทันต)|ใบลา|สลิป|อนุมัติ|ลาออก|เกษียณ", re.I)
+OFF_TOPIC_HARD, OFF_TOPIC_SOFT = 3.0, 5.0
+THANKS = re.compile(r"ขอบคุณ|ขอบใจ|thank|แต๊งกิ้ว|โอเค|ok\b|เข้าใจแล้ว|ได้เลย|^\s*5{3,}\s*$", re.I)
+
+
 def th_type(t: str) -> str:
     return LEAVE_TYPES.get(t, (t, ""))[0]
 
@@ -126,6 +135,8 @@ class HRBot:
     def answer(self, question: str, emp_id: str | None = None, mode: str | None = None, **_ctx) -> dict:
         emp = self.store.employees.get(emp_id or "") or self.store.employees["E09"]
         p = parse(question, self.today, self.store, emp["emp_id"])
+        if p.intent == "policy" and self.off_topic(p.text):
+            p.intent = "off_topic"
         intent = p.intent
         fn = getattr(self, f"h_{intent}", None)
         if fn is None and re.fullmatch(r"(annual|sick|business)_(remaining|used|entitlement)", intent):
@@ -147,13 +158,15 @@ class HRBot:
         blocked = r.data.get("privacy", {}).get("blocked")
         if intent in SKIP_INTENTS or blocked:          # by design, not a failure (UI shows it in neutral colour)
             why = ("การปฏิเสธข้อมูลส่วนบุคคลไม่ผ่าน LLM" if blocked else
-                   "" if intent in ("greeting", "help") else "การยื่น/ยกเลิก/อนุมัติ/ติดตามใบลาไม่ผ่าน LLM")
+                   "" if intent in ("greeting", "help") else
+                   "รายการวันหยุดแสดงจากปฏิทินบริษัทโดยตรง" if intent == "holiday_list" else
+                   "การยื่น/ยกเลิก/อนุมัติ/ติดตามใบลาไม่ผ่าน LLM")
             out["llm"] = {"used": False, "skipped": True, "reason": why}
             return
         if not self.writer:
             out["llm"] = {"used": False, "reason": "ยังไม่ได้ตั้งค่า LLM (python -m hrbot setup)"}
             return
-        kind = "policy" if intent == "policy" else "personal"
+        kind = intent if intent in ("policy", "off_topic") else "personal"
         facts = [ln for ln in r.lines if kind == "personal" or ln.startswith("หมายเหตุ")]
         clauses = [(c, self.corpus.clauses[c].text) for c in r.clauses if c in self.corpus.clauses][:6]
         who = f"คุณ{emp['first_name']} {emp['position']}"
@@ -169,6 +182,20 @@ class HRBot:
         r.add("ถามเรื่องวันลาคงเหลือ วันหยุดของคุณ การยื่นใบลา หรือระเบียบสวัสดิการต่าง ๆ ได้เลยค่ะ")
         r.actions.append({"type": "suggest", "items": ["ฉันเหลือวันลาพักร้อนกี่วัน", "วันหยุดถัดไปของฉันคือวันไหน",
                                                         "ถ้าลา 4–8 ธ.ค. ใช้วันลากี่วัน"]})
+
+    def off_topic(self, text: str) -> bool:
+        hits = self.rag.retrieve(expand_query(text))
+        top = hits[0][1] if hits else 0.0
+        return top < OFF_TOPIC_HARD or (top < OFF_TOPIC_SOFT and not HR_WORDS.search(text))
+
+    def h_off_topic(self, p, emp, r):
+        if THANKS.search(p.text):
+            r.add("ยินดีค่ะ ถ้ามีเรื่องวันลา วันหยุด เงินเดือน หรือสวัสดิการให้ช่วยอีก ถามได้เลยนะคะ")
+            return
+        r.add("ขออภัยค่ะ เรื่องนี้อยู่นอกขอบเขตของแชทบอท HR ของบริษัท จึงยังไม่มีข้อมูลให้ค่ะ")
+        r.add("ถามเรื่องวันลา วันหยุด เงินเดือนและค่าตอบแทน หรือสวัสดิการของบริษัทได้เลยค่ะ")
+        r.actions.append({"type": "suggest", "items": ["ฉันเหลือวันลาพักร้อนกี่วัน", "วันหยุดถัดไปของฉันคือวันไหน",
+                                                        "เบิกค่ารักษาพยาบาลได้ปีละเท่าไหร่"]})
 
     def h_help(self, p, emp, r):
         r.add("ตัวอย่างสิ่งที่ถามได้ค่ะ")
@@ -385,7 +412,15 @@ class HRBot:
             r.add(f"ไม่มีวันหยุดตามประเพณีเหลือในปี {self.year_th} แล้ว ประกาศวันหยุดปีถัดไปภายใน 15 ธ.ค. {r.ref('HR-LV-02#5.1')}")
             return
         d, h = nxt[0]
-        r.add(f"วันหยุดตามประเพณีถัดไปคือ {h['name']} {fmt(d, weekday=True)} {r.ref(h['clause'])}")
+        bullet = ""
+        if not re.search(r"นักขัตฤกษ์|ตามประเพณี|บริษัท|ยาว", p.text):   # "วันหยุดถัดไปของฉัน" = my next day off
+            cal = self.rules.cal(emp)
+            off = next(x for x in (self.today + dt.timedelta(days=i) for i in range(1, 15)) if not cal.is_workday(x))
+            why = cal.off_reason(off)
+            ref = r.ref(self._sched(emp)["weekly_off_clause"]) if why == "วันหยุดประจำสัปดาห์" else ""
+            r.add(f"วันหยุดถัดไปของคุณคือ{fmt(off, weekday=True)} ({why}) {ref}".rstrip())
+            bullet = "• "
+        r.add(f"{bullet}วันหยุดตามประเพณีถัดไปคือ {h['name']} {fmt(d, weekday=True)} {r.ref(h['clause'])}")
         note = self._holiday_note(emp, d, r)
         if note:
             r.add("• " + note)
@@ -409,6 +444,19 @@ class HRBot:
             elif emp["schedule"] == "SIX_DAY" and d.weekday() == 5:
                 r.add(f"• {fmt(d)} เป็นวันทำงานปกติของคุณ จึงหยุดในวันนั้นเลยโดยไม่มีวันหยุดชดเชย {r.ref('HR-LV-02#4.3')}")
         r.data["holiday"] = [d.isoformat() for d, _ in hs]
+
+    def h_extra_holiday(self, p, emp, r):
+        """ "ขอวันหยุดเพิ่มได้ไหม" — วันหยุดกำหนดตามประกาศ ไม่มีการขอเพิ่มรายบุคคล จึงแนะนำวันลาที่ยังเหลือ"""
+        ru, recs = self.rules, self.recs()
+        a, bz = ru.annual_balance(emp, recs, self.today), ru.business(emp, recs)
+        n = len(self.store.company["holidays"])
+        r.add(f"วันหยุดของบริษัทเป็นไปตามประกาศวันหยุดตามประเพณีประจำปี ปี {self.year_th} มี {n} วัน {r.ref('HR-LV-02#2.1')} "
+              f"และในระเบียบไม่มีข้อที่ให้ขอวันหยุดเพิ่มเป็นรายบุคคลค่ะ")
+        r.add("ถ้าอยากหยุดเพิ่ม ใช้วันลาของคุณได้ค่ะ")
+        r.add(f"• ลาพักผ่อนประจำปีคงเหลือ {fmt_days(a['remaining'])} วัน {r.ref(a['entitlement']['clause'])}")
+        r.add(f"• ลากิจธุระคงเหลือ {fmt_days(bz['remaining'])} วัน {r.ref('HR-LV-05#2.1')}")
+        r.add("• ยื่นใบลาในแชทนี้ได้เลย เช่น \"ขอลาพักร้อน 21–22 ธ.ค.\"")
+        r.data.update({"annual": a, "business": bz})
 
     def h_holiday_list(self, p, emp, r):
         hs = sorted((dt.date.fromisoformat(h["date"]), h) for h in self.store.company["holidays"])
