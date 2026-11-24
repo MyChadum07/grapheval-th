@@ -1,0 +1,24 @@
+{
+  "findings": [
+    {
+      "doc": "HR-LV-01",
+      "line": 8,
+      "kind": "landline_phone",
+      "severity": "low",
+      "masked": "02*******00"
+    },
+    {
+      "doc": "HR-LV-01",
+      "line": 8,
+      "kind": "email",
+      "severity": "low",
+      "masked": "hr*********************th"
+    }
+  ],
+  "by_severity": {
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "n_docs": 15
+}

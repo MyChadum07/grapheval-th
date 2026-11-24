@@ -1,0 +1,7 @@
+{"ts": "2026-11-25T02:02:50+07:00", "event": "run_started", "actor": "system:achir", "backend": "ollama:scb10x/typhoon2.1-gemma3-12b", "stages": ["rephrase"], "version": "1.0.0", "tokenizer": "pythainlp-newmm"}
+{"ts": "2026-11-25T02:02:50+07:00", "event": "pdpa_scan", "actor": "system:achir", "n_docs": 15, "by_severity": {"high": 0, "medium": 0, "low": 2}, "blocked": 0}
+{"ts": "2026-11-25T02:02:50+07:00", "event": "kg_built", "actor": "system:achir", "extractor": "offline (rule + template)", "nodes": 604, "edges": 1348}
+{"ts": "2026-11-25T02:07:58+07:00", "event": "testset_generated", "actor": "system:achir", "n": 300, "candidates": 375, "generator": "ollama:scb10x/typhoon2.1-gemma3-12b", "sha256": "eb908e20e31bd968bfbda7d494fa77bd812fca89e7a86380e06ba9c51e963aeb", "status": "draft"}
+{"ts": "2026-11-25T02:07:59+07:00", "event": "chatbot_evaluated", "actor": "system:achir", "chatbot": "extractive", "n_synthetic": 300, "n_manual": 60, "accuracy_synthetic": 0.6}
+{"ts": "2026-11-25T02:07:59+07:00", "event": "annotation_sheet_exported", "actor": "system:achir", "n": 60, "file": "expert_review_sheet.xlsx", "kept_rated_sheet": false}
+{"ts": "2026-11-25T02:07:59+07:00", "event": "run_finished", "actor": "system:achir", "seconds": 308.77, "report": "index.html"}

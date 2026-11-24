@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "n_questions": 300,
+  "n_candidates": 375,
+  "generator": "ollama:scb10x/typhoon2.1-gemma3-12b",
+  "seed": 42,
+  "sha256": "eb908e20e31bd968bfbda7d494fa77bd812fca89e7a86380e06ba9c51e963aeb",
+  "approvals": []
+}
