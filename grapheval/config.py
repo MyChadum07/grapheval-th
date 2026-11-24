@@ -2,16 +2,25 @@
 from __future__ import annotations
 
 import copy
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10: same API from the `tomli` package
+    import tomli as tomllib
 
 DEFAULTS: dict = {
     "paths": {
         "docs_dir": "data/raw_docs",
         "manual_testset": "data/manual_testset.jsonl",
         "output_dir": "outputs",
+        "ontology_extra": "",   # optional JSON of extra HR entities for this corpus (see data/company/ontology_extra.json)
+        "company_dir": "",      # optional simulated company data (employees, leave records) -> personal test questions
     },
+    "target": {"url": "", "default_emp": "", "timeout": 30},   # evaluate an external chatbot over HTTP (see hrbot)
+    "persona": {"enabled": True, "max_per_template": 0, "today": ""},
     "llm": {
+        "provider": "",          # preset: anthropic / openai / typhoon / gemini / ollama / claude_code / openai_compat
         "backend": "offline",
         "model": "",
         "base_url": "",
@@ -63,7 +72,9 @@ def load_config(path: str | Path | None = None, root: Path | None = None) -> dic
             cfg = _merge(cfg, tomllib.load(f))
         root = p.resolve().parent
     cfg["_root"] = str(root)
-    for key in ("docs_dir", "manual_testset", "output_dir"):
+    for key in ("docs_dir", "manual_testset", "output_dir", "ontology_extra", "company_dir"):
+        if not cfg["paths"].get(key):
+            continue
         val = Path(cfg["paths"][key])
         cfg["paths"][key] = str(val if val.is_absolute() else root / val)
     return cfg

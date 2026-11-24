@@ -8,9 +8,12 @@ Extend this file when adding new policy documents (or let the LLM extractor disc
 """
 from __future__ import annotations
 
+import copy
 import difflib
+import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 # entity type -> {canonical: [aliases...]}
 BENEFIT = "BENEFIT"        # สิทธิ / สวัสดิการ / ค่าตอบแทน
@@ -186,6 +189,41 @@ def _build_gazetteer() -> list[Gaz]:
 
 
 GAZETTEER = _build_gazetteer()
+
+
+# ---------------------------------------------------------------- per-corpus extensions
+# A corpus can bring its own HR vocabulary (JSON with the same tables as above) without touching the built-in
+# ontology, so the original experiment on data/raw_docs extracts exactly the same entities as before.
+_TABLES = ("BENEFITS", "CONCEPTS", "GROUPS", "DOCUMENTS", "AUTHORITIES", "CHANNELS", "BENEFIT_CATEGORY")
+_BASE = {name: copy.deepcopy(globals()[name]) for name in _TABLES}
+ACTIVE_EXTRA: str | None = None
+
+
+def use_extra(path: str | Path | None = None) -> None:
+    """Reset to the built-in ontology, then add the entities from `path` (a JSON file), if given."""
+    global GAZETTEER, ACTIVE_EXTRA
+    for name in _TABLES:  # mutate in place so other modules holding a reference see the change
+        table = globals()[name]
+        table.clear()
+        table.update(copy.deepcopy(_BASE[name]))
+    ACTIVE_EXTRA = None
+    if path:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        for name in ("BENEFITS", "CONCEPTS", "GROUPS", "DOCUMENTS", "CHANNELS"):
+            table = globals()[name]
+            for canon, aliases in data.get(name, {}).items():
+                merged = table.setdefault(canon, [])
+                merged.extend(a for a in [canon, *aliases] if a not in merged)
+        for canon, (kind, aliases) in data.get("AUTHORITIES", {}).items():
+            AUTHORITIES[canon] = (kind, list(dict.fromkeys([canon, *aliases])))
+        BENEFIT_CATEGORY.update(data.get("BENEFIT_CATEGORY", {}))
+        ACTIVE_EXTRA = str(path)
+    GAZETTEER = _build_gazetteer()
+
+
+def configure(cfg: dict) -> None:
+    """Apply the corpus-specific ontology named in the config (or reset to the built-in one)."""
+    use_extra(cfg.get("paths", {}).get("ontology_extra") or None)
 
 
 def find_mentions(text: str) -> list[dict]:

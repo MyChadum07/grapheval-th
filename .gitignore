@@ -7,3 +7,7 @@ __pycache__/
 outputs/cache/
 outputs/review/
 .claude/settings.local.json
+data/company/runtime/
+outputs/company/eval/live_runs/
+!.env.example
+hrbot.toml.bak

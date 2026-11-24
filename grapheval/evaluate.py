@@ -7,7 +7,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from grapheval.thai import contains_fact
+from grapheval.thai import contains_fact, contains_fact_near, tokenize
 
 NEG_RE = re.compile(r"ไม่มีสิทธิ์|ไม่ได้รับ|ไม่สามารถ|ไม่จ่าย|ไม่ถือเป็น|ไม่นับ|ไม่ถูกหัก|ไม่นำมารวม|ไม่ได้|ไม่ต้อง")
 
@@ -26,7 +26,7 @@ def load_jsonl(path) -> list[dict]:
 
 
 def write_jsonl(rows, path) -> None:
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:  # LF on every OS -> same sha256 in the manifest
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -34,7 +34,12 @@ def write_jsonl(rows, path) -> None:
 def score_answer(item: dict, out: dict, corpus) -> dict:
     facts_ok = []
     for f in item["key_facts"]:
-        if "any" in f:
+        if "near" in f:
+            facts_ok.append(contains_fact_near(out["answer"], f["any"], f["near"], f.get("window", 32),
+                                               f.get("dir", "after")))
+        elif "none" in f:
+            facts_ok.append(not contains_fact(out["answer"], f["none"]))
+        elif "any" in f:
             facts_ok.append(contains_fact(out["answer"], f["any"]))
         elif "polarity" in f:
             if out.get("selected_clauses") and f.get("clause"):
@@ -51,7 +56,7 @@ def score_answer(item: dict, out: dict, corpus) -> dict:
         "facts_ok": facts_ok,
         "retrieval_recall": len(ev_secs & got) / len(ev_secs) if ev_secs else 0.0,
         "retrieval_all": ev_secs <= got,
-        "clause_recall": (len(set(item["evidence"]) & sel) / len(item["evidence"])) if sel else None,
+        "clause_recall": (len(set(item["evidence"]) & sel) / len(item["evidence"])) if sel and item["evidence"] else None,
     }
 
 
@@ -61,12 +66,12 @@ def run_chatbot(items: list[dict], bot, corpus, judge=None, label: str = "") -> 
 
     def ask(it):
         try:
-            return bot.answer(it["question"])
+            return bot.answer(it["question"], **(it.get("context") or {}))
         except Exception as e:
             return {"answer": "", "retrieved": [], "selected_clauses": [], "error": str(e)[:200]}
 
     bot_llm = getattr(bot, "llm", None)
-    workers = bot_llm.concurrency if (bot_llm is not None and bot_llm.enabled) else 1
+    workers = bot_llm.concurrency if (bot_llm is not None and bot_llm.enabled) else getattr(bot, "concurrency", 1)
     outs = pmap(ask, items, workers, f"chatbot {label}".strip() if workers > 1 else "")
     results = []
     for it, out in zip(items, outs):
@@ -75,6 +80,9 @@ def run_chatbot(items: list[dict], bot, corpus, judge=None, label: str = "") -> 
                "question": it["question"], "reference": it["answer"], "answer": out["answer"],
                "retrieved": out["retrieved"], "selected_clauses": out.get("selected_clauses", []),
                "evidence": it["evidence"], "sections": it["sections"], **sc, "correct_keyfacts": sc["correct"]}
+        for k in ("template", "context", "explain"):   # personal (persona) items
+            if it.get(k):
+                row[k] = it[k]
         if out.get("error"):
             row["chatbot_error"] = out["error"]
         results.append(row)
@@ -147,6 +155,20 @@ def coverage_curve(items: list[dict], universe_sections: list[str], universe_cla
         out.append({"n": n, "section_mean": round(sum(vals_s) / draws, 4), "section_min": min(vals_s),
                     "section_max": max(vals_s), "clause_mean": round(sum(vals_c) / draws, 4)})
     return out
+
+
+def lexical_overlap(items: list[dict], corpus) -> dict:
+    """Share of a question's content words that also occur in its evidence clauses (mean, by hop).
+    Near 1 = the question copies the policy wording, which keyword retrieval finds easily; employees paraphrase."""
+    groups = defaultdict(list)
+    for it in items:
+        qt = set(tokenize(it["question"]))
+        if not qt:
+            continue
+        ev = {t for cid in it["evidence"] for t in tokenize(corpus.clauses[cid].text)}
+        for k in (it["hop"], "all"):
+            groups[k].append(len(qt & ev) / len(qt))
+    return {k: {"n": len(v), "mean": round(sum(v) / len(v), 4)} for k, v in sorted(groups.items())}
 
 
 def coverage_by_category(items: list[dict], corpus, universe_sections: list[str]) -> dict:

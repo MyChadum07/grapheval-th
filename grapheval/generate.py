@@ -103,9 +103,11 @@ def clause_slots(cf: ClauseFacts, corpus: Corpus) -> list[dict]:
     for i, q in enumerate(cf.quantities):
         if q["is_range"] or q["unit"] == "เกรด":
             continue
+        div = q["unit"] == "หารด้วย"  # a bare "8" would match any 8 in the answer
         slots.append({"kind": q["role"].lower(), "start": q["start"], "end": q["end"], "qword": qword_for_unit(q["unit"]),
-                      "answer": q["surface"] if q["unit"] != "หารด้วย" else f"หารด้วย {q['surface']}",
-                      "facts": [{"any": [q["surface"]]}], "subject": subj(q["start"]), "qty": i,
+                      "answer": f"หารด้วย {q['surface']}" if div else q["surface"],
+                      "facts": [{"any": [f"หารด้วย {q['surface']}", f"หาร {q['surface']}", f"÷ {q['surface']}"]
+                                 if div else [q["surface"]]}], "subject": subj(q["start"]), "qty": i,
                       "unit": q["unit"], "value": q["lo"], "period": q["period"]})
     for grp in _merge_spans(cf.dates, text):
         has_month = all(d["has_month"] for d in grp)
@@ -140,6 +142,7 @@ def clause_slots(cf: ClauseFacts, corpus: Corpus) -> list[dict]:
 def tidy(q: str, doc_title: str) -> str:
     q = re.sub(r"\s*\(HR-[A-Z]{2}-\d{2}\)", "", q)
     q = q.replace("ระเบียบนี้", doc_title)
+    q = re.sub(r"ๆ(?=[ก-๙A-Za-z0-9])", "ๆ ", q)  # "ต่าง ๆต้อง" -> "ต่าง ๆ ต้อง"
     q = re.sub(r"\s+", " ", q).strip()
     return q
 
@@ -152,6 +155,8 @@ def cloze(cf: ClauseFacts, slot: dict, doc_title: str) -> str:
         before = before.rstrip()                  # "ไม่เกิน 60 วัน" -> "ไม่เกินกี่วัน" (keep "ณ วันใด")
     if surface[-1:].isdigit():                    # "วันที่ 25 ของเดือน" -> "วันที่เท่าไรของเดือน"
         after = after.lstrip()
+    if m := re.search(r"\sและต้อง", after):      # drop a second, unrelated obligation after the asked span
+        after = after[: m.start()]
     return tidy(before + slot["qword"] + after, doc_title)
 
 

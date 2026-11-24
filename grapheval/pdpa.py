@@ -15,7 +15,7 @@ _ORG_EMAIL_HINTS = ("hr", "helpdesk", "info", "contact", "support", "admin", "no
 PATTERNS = [
     ("thai_national_id", re.compile(r"(?<!\d)(\d)[- ]?(\d{4})[- ]?(\d{5})[- ]?(\d{2})[- ]?(\d)(?!\d)"), "high"),
     ("bank_account", re.compile(r"(?<!\d)\d{3}-\d-\d{5}-\d(?!\d)"), "high"),
-    ("person_name", re.compile(r"(?:นางสาว|น\.ส\.|นาง|นาย(?!จ้าง))\s*[ก-๙]{2,20}\s+[ก-๙]{2,25}"), "high"),
+    ("person_name", re.compile(r"(?<!พระ)(?:นางสาว|น\.ส\.|นาง|นาย(?!จ้าง))\s*[ก-๙]{2,20}\s+[ก-๙]{2,25}"), "high"),
     ("mobile_phone", re.compile(r"(?<!\d)0[689]\d[- ]?\d{3}[- ]?\d{4}(?!\d)"), "medium"),
     ("landline_phone", re.compile(r"(?<!\d)0[2-7][- ]?\d{3}[- ]?\d{4}(?!\d)"), "low"),
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), None),

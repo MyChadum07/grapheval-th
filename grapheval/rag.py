@@ -70,7 +70,8 @@ class RagChatbot:
         order = sorted(range(len(sc)), key=lambda i: -sc[i])[: (k or self.top_k)]
         return [(self.sec_ids[i], round(sc[i], 3)) for i in order]
 
-    def answer(self, question: str) -> dict:
+    def answer(self, question: str, **_context) -> dict:
+        """`_context` (e.g. emp_id for personal questions) is ignored: this prototype only knows the documents."""
         hits = self.retrieve(question)
         if self.llm is not None and self.llm.enabled:
             ctx = "\n\n".join(

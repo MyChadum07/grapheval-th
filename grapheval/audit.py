@@ -21,7 +21,7 @@ def log_event(out_dir: str | Path, event: str, actor: str | None = None, **detai
            "actor": actor or _whoami(), **details}
     p = Path(out_dir) / "audit_log.jsonl"
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "a", encoding="utf-8") as f:
+    with open(p, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     return rec
 

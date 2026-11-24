@@ -1,6 +1,7 @@
 networkx>=3.0
 pythainlp>=5.0
 openpyxl>=3.1
+tomli>=2.0; python_version < "3.11"   # Python 3.10 has no built-in tomllib
 pytest>=8.0
 scikit-learn>=1.3   # optional: used only to cross-check Cohen's kappa in tests
 # optional readers for your own documents

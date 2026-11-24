@@ -354,7 +354,7 @@ def extract_llm(corpus: Corpus, llm) -> list[ClauseFacts]:
 
 
 def save_facts(facts: list[ClauseFacts], path) -> None:
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         for cf in facts:
             f.write(json.dumps(cf.to_dict(), ensure_ascii=False) + "\n")
 

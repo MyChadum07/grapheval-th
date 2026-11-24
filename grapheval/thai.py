@@ -73,9 +73,50 @@ def compact(text: str) -> str:
     return re.sub(r"\s+", "", t)
 
 
+@lru_cache(maxsize=4096)
+def _fact_pattern(alt: str) -> re.Pattern | None:
+    c = compact(alt)
+    if not c:
+        return None
+    pat = r"\s*".join(map(re.escape, c))
+    if c[0].isdigit():   # whole numbers only: "5 วัน" must not match "15 วัน" or "1.5 วัน"
+        pat = r"(?<!\d)(?<!\d[.,])" + pat
+    if c[-1].isdigit():  # "ร้อยละ 5" must not match "ร้อยละ 50" or "ร้อยละ 5.5"
+        pat += r"(?!\d)(?![.,]\d)"
+    return re.compile(pat)
+
+
 def contains_fact(answer: str, alternatives: list[str]) -> bool:
-    a = compact(answer)
-    return any(compact(alt) in a for alt in alternatives if alt)
+    """Any alternative appears in the answer, ignoring spacing, case and thousands separators."""
+    a = re.sub(r"(?<=\d),(?=\d{3})", "", normalize(answer).lower())
+    return any((p := _fact_pattern(alt)) is not None and p.search(a) is not None for alt in alternatives if alt)
+
+
+def _compact_with_map(text: str) -> str:
+    return re.sub(r"\s+", "", re.sub(r"(?<=\d),(?=\d{3})", "", normalize(text).lower()))
+
+
+def contains_fact_near(answer: str, alternatives: list[str], cues: list[str], window: int = 32,
+                       direction: str = "after") -> bool:
+    """An alternative occurs within `window` characters after (or before) one of the cue words.
+
+    Personal answers mix several numbers ("สิทธิ์ 8 วัน ใช้ไป 4 วัน คงเหลือ 4 วัน"); the cue pins the one asked for.
+    Spaces are ignored, so the window counts Thai characters.
+    """
+    a = _compact_with_map(answer)
+    pats = [p for alt in alternatives if alt and (p := _fact_pattern(alt)) is not None]
+    for cue in cues:
+        c = compact(cue)
+        for m in re.finditer(re.escape(c), a):
+            if direction in ("after", "both"):
+                seg = a[m.end(): m.end() + window]
+                if any(p.search(seg) for p in pats):
+                    return True
+            if direction in ("before", "both"):
+                seg = a[max(0, m.start() - window): m.start()]
+                if any(p.search(seg) for p in pats):
+                    return True
+    return False
 
 
 def jaccard(a: list[str], b: list[str]) -> float:

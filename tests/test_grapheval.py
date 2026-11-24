@@ -5,10 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from grapheval.annotate import cohen_kappa, kappa_from_sheet, export_sheet, stratified_sample
+from grapheval.annotate import (bootstrap_ci, cohen_kappa, export_sheet, gwet_ac1, kappa_from_sheet,
+                                kappa_matches_testset, pabak, sheet_has_ratings, stratified_sample)
 from grapheval.config import load_config
 from grapheval.corpus import load_corpus, parse_document
-from grapheval.evaluate import coverage, load_jsonl, score_answer
+from grapheval.evaluate import coverage, lexical_overlap, load_jsonl, score_answer
 from grapheval.extract import extract_llm, extract_offline, find_polarity, find_quantities
 from grapheval.generate import Generator, cloze, clause_slots, rephrase, select, yesno
 from grapheval.kg import build_graph, graph_stats
@@ -35,6 +36,17 @@ def test_normalize_thai_digits_and_dash():
     assert normalize("อายุงาน ๑—๓ ปี") == "อายุงาน 1–3 ปี"
     assert compact("20,000 บาท") == "20000บาท"
     assert contains_fact("เบิกได้ 20000 บาทต่อปี", ["20,000 บาท"])
+
+
+def test_contains_fact_matches_whole_numbers_only():
+    assert contains_fact("ลาได้ปีละ 15 วันทำการ", ["15 วันทำการ"])
+    assert not contains_fact("ลาได้ปีละ 15 วันทำการ", ["5 วันทำการ"])
+    assert not contains_fact("หักร้อยละ 50 ของค่าจ้าง", ["ร้อยละ 5"])
+    assert not contains_fact("ได้ 1.5 เท่า", ["5 เท่า"])
+    assert contains_fact("ได้ 1.5 เท่าของอัตราค่าจ้าง", ["1.5 เท่า"])
+    assert contains_fact("ทุนไม่เกิน 1,000,000 บาท", ["1000000 บาท"])
+    assert contains_fact("(ข้อ 3.1) 15 วัน", ["15 วัน"])
+    assert contains_fact("ระบบ HR Self-Service", ["ระบบ HR Self-Service"])
 
 
 def test_parse_document_structure():
@@ -142,6 +154,33 @@ def test_coverage():
     assert cv["section_coverage"] == 0.5 and cv["uncovered_sections"] == ["A#3", "A#4"]
 
 
+def test_lexical_overlap(corpus):
+    text = corpus.clauses["HR-LV-02#2.2"].text
+    lo = lexical_overlap([{"question": text, "evidence": ["HR-LV-02#2.2"], "hop": "single"},
+                          {"question": "ป่วยหยุดงานได้กี่วัน", "evidence": ["HR-LV-02#2.2"], "hop": "single"}], corpus)
+    assert lo["single"]["n"] == 2 and 0 < lo["single"]["mean"] < 1
+
+
+def test_pipeline_end_to_end_is_deterministic(tmp_path):
+    from grapheval.pipeline import run_all
+
+    hashes = []
+    for run in ("a", "b"):
+        cfg = load_config(ROOT / "config.toml")
+        cfg["paths"]["output_dir"] = str(tmp_path / run)
+        cfg["generation"]["target_total"] = 60
+        m = run_all(cfg)
+        ts = tmp_path / run / "testset" / "synthetic_testset.jsonl"
+        assert b"\r\n" not in ts.read_bytes()  # LF everywhere -> the manifest hash does not depend on the OS
+        hashes.append(json.loads((tmp_path / run / "testset" / "testset_manifest.json").read_text("utf-8"))["sha256"])
+    assert hashes[0] == hashes[1]
+    assert m["coverage"]["synthetic"]["n_questions"] == 60
+    assert m["coverage"]["synthetic_selected_at_manual_size"]["section_coverage"] >= 0.8
+    assert m["synthetic"]["lexical_overlap"]["all"]["n"] == 60
+    html = (tmp_path / "b" / "report" / "index.html").read_text("utf-8")
+    assert "__DATA__" not in html and "GE-0001" in html
+
+
 # ---------------------------------------------------------------- kappa
 def test_cohen_kappa_matches_sklearn():
     sk = pytest.importorskip("sklearn.metrics")
@@ -151,12 +190,29 @@ def test_cohen_kappa_matches_sklearn():
     assert abs(cohen_kappa(a, b) - sk.cohen_kappa_score(a, b)) < 1e-9
 
 
+def test_kappa_paradox_statistics():
+    # experts agree on 58 of 60 questions and almost all pass: kappa collapses, PABAK / AC1 do not
+    a = [1] * 59 + [0]
+    b = [1] * 58 + [0, 1]
+    assert cohen_kappa(a, b) < 0.1
+    assert abs(pabak(a, b) - (2 * 58 / 60 - 1)) < 1e-9
+    assert gwet_ac1(a, b) > 0.9
+    lo, hi = bootstrap_ci(a, b)
+    assert lo <= cohen_kappa(a, b) <= hi
+    assert gwet_ac1([1, 0, 1, 0], [1, 0, 1, 0]) == 1.0
+
+
+def _items(n=10):
+    return [{"qid": f"GE-{i:04d}", "category": "leave", "hop": "single", "qtype": "value", "question": f"q{i}",
+             "answer": f"a{i}", "evidence": ["HR-LV-01#2.1"]} for i in range(n)]
+
+
 def test_kappa_sheet_roundtrip(tmp_path, corpus):
     from openpyxl import load_workbook
 
-    items = [{"qid": f"GE-{i:04d}", "category": "leave", "hop": "single", "qtype": "value", "question": "q",
-              "answer": "a", "evidence": ["HR-LV-01#2.1"]} for i in range(10)]
+    items = _items()
     p = export_sheet(stratified_sample(items, 1.0, 1), corpus, tmp_path / "s.xlsx")
+    assert not sheet_has_ratings(p)
     wb = load_workbook(p)
     ws = wb["ให้คะแนน"]
     head = [c.value for c in ws[1]]
@@ -164,10 +220,65 @@ def test_kappa_sheet_roundtrip(tmp_path, corpus):
         for crit in ("ถูกต้อง", "ตอบได้จากเอกสาร", "เป็นธรรมชาติ", "ใช้งานได้"):
             ws.cell(row=r, column=head.index(f"A_{crit}") + 1, value=1)
             ws.cell(row=r, column=head.index(f"B_{crit}") + 1, value=1 if r != 2 else 0)
+    wr = wb["ผู้ประเมิน"]
+    wr.cell(row=2, column=4, value=20)   # rater A: 20 minutes for 10 questions
+    wr.cell(row=3, column=4, value=30)   # rater B: 30 minutes
     wb.save(p)
+    assert sheet_has_ratings(p)
     rep = kappa_from_sheet(p)
-    assert rep["criteria"]["ใช้งานได้"]["n_rated"] == 10
-    assert rep["approval_rate_both"] == 0.9
+    use = rep["criteria"]["ใช้งานได้"]
+    assert use["n_rated"] == 10 and rep["approval_rate_both"] == 0.9
+    assert use["pabak"] == 0.8 and use["gwet_ac1"] is not None and use["kappa_ci95"]
+    assert rep["review_time"]["minutes_per_question"] == 2.5
+    assert kappa_matches_testset(rep, items) is True
+    changed = [dict(it, question="ถามใหม่") if it["qid"] == "GE-0003" else it for it in items]
+    assert kappa_matches_testset(rep, changed) is False
+
+
+def test_llm_review_compared_outside_rater_columns(tmp_path, corpus):
+    from openpyxl import load_workbook
+
+    p = export_sheet(_items(4), corpus, tmp_path / "s.xlsx")
+    wb = load_workbook(p)
+    ws = wb["ให้คะแนน"]
+    head = [c.value for c in ws[1]]
+    assert not any(str(h).startswith("LLM_") for h in head)  # experts never see the LLM verdicts
+    for r in range(2, 6):
+        ws.cell(row=r, column=head.index("A_ใช้งานได้") + 1, value=r % 2)
+        ws.cell(row=r, column=head.index("B_ใช้งานได้") + 1, value=r % 2)
+    wb.save(p)
+    llm = tmp_path / "llm_review.jsonl"
+    llm.write_text("".join(json.dumps({"qid": f"GE-{i:04d}", "ใช้งานได้": (i + 2) % 2}) + "\n" for i in range(4)),
+                   encoding="utf-8")
+    rep = kappa_from_sheet(p, llm)
+    e = rep["llm_review"]["criteria"]["ใช้งานได้"]
+    assert e["n"] == 4 and e["kappa_vs_consensus"] == 1.0
+
+
+def test_rated_sheet_is_not_overwritten(tmp_path, corpus):
+    from openpyxl import load_workbook
+
+    from grapheval.pipeline import stage_annotation
+
+    cfg = load_config(ROOT / "config.toml")
+    cfg["paths"]["output_dir"] = str(tmp_path)
+    first = stage_annotation(cfg, corpus, _items())
+    wb = load_workbook(first)
+    ws = wb["ให้คะแนน"]
+    ws.cell(row=2, column=[c.value for c in ws[1]].index("A_ถูกต้อง") + 1, value=1)
+    wb.save(first)
+    second = stage_annotation(cfg, corpus, _items())
+    assert second.name == "expert_review_sheet.new.xlsx" and sheet_has_ratings(first)
+
+
+def test_time_uses_measured_review_minutes():
+    from grapheval.pipeline import time_metrics
+
+    cfg = load_config(ROOT / "config.toml")
+    t = time_metrics(cfg, 3.6, 60, {}, {"review_time": {"minutes_per_question": 1.5}, "stale": False})
+    assert t["assumptions"]["review_minutes_source"] == "measured" and t["expert_review_hours"] == 1.5
+    t = time_metrics(cfg, 3.6, 60, {}, {"review_time": {"minutes_per_question": 1.5}, "stale": True})
+    assert t["assumptions"]["review_minutes_source"] == "assumed" and t["expert_review_hours"] == 2.0
 
 
 # ---------------------------------------------------------------- PDPA

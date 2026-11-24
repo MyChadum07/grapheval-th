@@ -224,9 +224,9 @@ footer { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--rul
     <div class="two">
       <div class="figure">
         <h3>ความครอบคลุมเมื่อเพิ่มจำนวนคำถาม</h3>
-        <div class="legend"><span><i style="background:var(--syn)"></i>ชุดสังเคราะห์ (GraphEval-TH)</span><span><i style="background:var(--base)"></i>ชุดที่เขียนเอง (baseline)</span><span><i style="background:var(--ink-3);height:0;border-top:2px dashed var(--ink-3)"></i>เป้าหมาย 80%</span></div>
+        <div class="legend"><span><i style="background:var(--syn)"></i>สุ่มจากชุดสังเคราะห์ (GraphEval-TH)</span><span><i class="sq" style="background:var(--syn);transform:rotate(45deg) scale(.85)"></i>ระบบเลือกเองเท่าจำนวนชุดเขียนเอง</span><span><i style="background:var(--base)"></i>ชุดที่เขียนเอง (baseline)</span><span><i style="background:var(--ink-3);height:0;border-top:2px dashed var(--ink-3)"></i>เป้าหมาย 80%</span></div>
         <div id="covchart"></div>
-        <p class="small muted">แต่ละจุดคือค่าเฉลี่ยจากการสุ่มคำถาม N ข้อซ้ำ <span id="draws"></span> รอบ จึงเทียบสองชุดที่ขนาดเท่ากันได้</p>
+        <p class="small muted">เส้นแต่ละจุดคือค่าเฉลี่ยจากการสุ่มคำถาม N ข้อซ้ำ <span id="draws"></span> รอบ จึงเทียบสองชุดที่ขนาดเท่ากันได้ ส่วนจุดสี่เหลี่ยมข้าวหลามตัดคือชุดที่ระบบเลือกเองด้วยวิธีเน้นหัวข้อที่ยังไม่ถูกถาม</p>
       </div>
       <div class="figure">
         <h3>แยกตามหมวดเอกสาร</h3>
@@ -325,19 +325,21 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
   const cov = M.coverage, t = M.time, kp = M.kappa, T = D.targets;
   const covOk = cov.synthetic.section_coverage >= T.coverage;
   const redOk = t.reduction >= T.reduction;
-  const kv = kp && kp.criteria && kp.criteria["ใช้งานได้"] ? kp.criteria["ใช้งานได้"].kappa : null;
+  const ku = kp && kp.criteria && kp.criteria["ใช้งานได้"] ? kp.criteria["ใช้งานได้"] : null, kv = ku ? ku.kappa : null;
+  const stale = !!(kp && kp.stale);
   const chip = (ok, pend) => pend ? '<span class="chip warn">รอข้อมูลผู้เชี่ยวชาญ</span>' : ok ? '<span class="chip good">✓ ผ่านเป้า</span>' : '<span class="chip bad">✗ ไม่ผ่านเป้า</span>';
-  const man = cov.manual;
+  const man = cov.manual, sel = cov.synthetic_selected_at_manual_size;
+  const measured = t.assumptions && t.assumptions.review_minutes_source === "measured";
   $("#verdicts").innerHTML = `
     <div class="verdict"><div class="row"><h3>1 · ความครอบคลุมเนื้อหา</h3>${chip(covOk)}</div>
       <div class="big">${pct(cov.synthetic.section_coverage)}</div>
-      <div class="tgt">เป้า ≥ 80% · ชุดเขียนเอง ${man ? pct(man.section_coverage) : "–"} (${man ? man.n_questions : 0} ข้อ)</div></div>
-    <div class="verdict"><div class="row"><h3>2 · ความเห็นตรงกันของผู้เชี่ยวชาญ</h3>${chip(kv != null && kv >= T.kappa, kv == null)}</div>
+      <div class="tgt">เป้า ≥ 80% · ชุดเขียนเอง ${man ? pct(man.section_coverage) : "–"} (${man ? man.n_questions : 0} ข้อ)${sel && man ? ` · ที่ ${man.n_questions} ข้อเท่ากัน ระบบเลือกเองได้ ${pct(sel.section_coverage)}` : ""}</div></div>
+    <div class="verdict"><div class="row"><h3>2 · ความเห็นตรงกันของผู้เชี่ยวชาญ</h3>${stale ? '<span class="chip warn">ผลของชุดทดสอบรุ่นก่อน</span>' : chip(kv != null && kv >= T.kappa, kv == null)}</div>
       <div class="big">${kv == null ? "κ = ?" : "κ = " + kv.toFixed(2)}</div>
-      <div class="tgt">เป้า Cohen's κ ≥ 0.6 · ${kv == null ? "ส่งชีตให้ผู้เชี่ยวชาญ 2 คนให้คะแนน " + (t.review_sample_size) + " ข้อ" : "อนุมัติโดยทั้งคู่ " + pct(kp.approval_rate_both)}</div></div>
+      <div class="tgt">เป้า Cohen's κ ≥ 0.6 · ${kv == null ? "ส่งชีตให้ผู้เชี่ยวชาญ 2 คนให้คะแนน " + (t.review_sample_size) + " ข้อ" : "AC1 " + (ku.gwet_ac1 ?? "–") + " · อนุมัติโดยทั้งคู่ " + pct(kp.approval_rate_both)}</div></div>
     <div class="verdict"><div class="row"><h3>3 · ลดเวลาสร้างชุดทดสอบ</h3>${chip(redOk)}</div>
       <div class="big">−${pct(t.reduction, 0)}</div>
-      <div class="tgt">เป้า ≥ 50% · ${t.total_hours} ชม. เทียบ ${t.manual_baseline_hours} ชม. (เขียนเอง)</div></div>`;
+      <div class="tgt">เป้า ≥ 50% · ${t.total_hours} ชม. เทียบ ${t.manual_baseline_hours} ชม. (เขียนเอง) · เวลาตรวจ${measured ? "วัดจริง" : "ตามสมมติฐาน"}</div></div>`;
   const s = M.synthetic.composition.by_hop;
   const facts = [
     [cov.synthetic.n_questions, "คำถามสังเคราะห์"], [`${s.single || 0} / ${s.multi || 0}`, "single / multi-hop"],
@@ -379,6 +381,13 @@ function drawCoverage() {
     svg.append("g").selectAll("circle").data(data).join("circle").attr("cx", d => x(d.n)).attr("cy", d => y(d.section_mean)).attr("r", 4)
       .attr("fill", css(col)).attr("stroke", css("--panel")).attr("stroke-width", 2);
   });
+  const sel = M.coverage.synthetic_selected_at_manual_size;
+  if (sel) {  // the system choosing as many questions as the manual set has
+    svg.append("path").attr("d", d3.symbol(d3.symbolDiamond, 110)()).attr("transform", `translate(${x(sel.n_questions)},${y(sel.section_coverage)})`)
+      .attr("fill", css("--syn")).attr("stroke", css("--panel")).attr("stroke-width", 1.5);
+    svg.append("text").attr("x", x(sel.n_questions) + 10).attr("y", y(sel.section_coverage) + 4).style("fill", css("--ink")).style("font-weight", 600)
+      .text(`เลือกเอง ${sel.n_questions} ข้อ: ${pct(sel.section_coverage)}`);
+  }
   const ls = syn[syn.length - 1], lm = man[man.length - 1];
   if (ls) svg.append("text").attr("x", x(ls.n) - 4).attr("y", y(ls.section_mean) + 18).attr("text-anchor", "end").style("fill", css("--ink")).style("font-weight", 600).text(pct(ls.section_mean));
   if (lm) svg.append("text").attr("x", x(lm.n) + 8).attr("y", y(lm.section_mean) + 4).style("fill", css("--ink")).style("font-weight", 600).text(pct(lm.section_mean));
@@ -403,8 +412,10 @@ function drawCoverage() {
   const c = M.coverage;
   h += `<tr><td><b>ระดับข้อย่อย (clause)</b></td><td class="num">${c.synthetic.clauses_total}</td><td class="num">${pct(c.synthetic.clause_coverage)}</td><td class="num">${c.manual ? pct(c.manual.clause_coverage) : "–"}</td></tr>`;
   $("#covcat").innerHTML = h;
-  const eq = c.synthetic_at_manual_size;
-  $("#covnote").innerHTML = eq && c.manual ? `ที่ขนาดเท่ากัน (${c.manual.n_questions} ข้อ) ชุดสังเคราะห์ครอบคลุมเฉลี่ย ${pct(eq.section_mean)} เทียบกับ ${pct(c.manual.section_coverage)} ของชุดเขียนเอง ส่วนต่างที่เหลือมาจากจำนวนข้อที่มากกว่าและการเลือกคำถามที่เน้นหัวข้อที่ยังไม่ถูกถาม` +
+  const eq = c.synthetic_at_manual_size, sel = c.synthetic_selected_at_manual_size;
+  $("#covnote").innerHTML = eq && c.manual ? `ที่ขนาดเท่ากัน (${c.manual.n_questions} ข้อ): ` +
+    (sel ? `ถ้าให้ GraphEval-TH เลือก ${c.manual.n_questions} ข้อเอง ครอบคลุม <b>${pct(sel.section_coverage)}</b> · ` : "") +
+    `ถ้าสุ่ม ${c.manual.n_questions} ข้อจากชุด ${c.synthetic.n_questions} ข้อ เฉลี่ย ${pct(eq.section_mean)} · ชุดเขียนเอง ${pct(c.manual.section_coverage)} — ความได้เปรียบหลักจึงมาจากการเลือกคำถามที่เน้นหัวข้อที่ยังไม่ถูกถาม ไม่ใช่แค่จำนวนข้อที่มากกว่า` +
     (c.synthetic.uncovered_sections.length ? `<br>หัวข้อที่ยังไม่มีคำถาม: <span class="mono">${c.synthetic.uncovered_sections.join(", ")}</span>` : "") : "";
 })();
 
@@ -434,14 +445,22 @@ function drawAccuracy() {
 
 (function () {
   const bh = M.synthetic.by_hop, man = M.manual;
-  $("#botmode").textContent = `chatbot ต้นแบบ: BM25 retriever + ตัวตอบแบบ ${M.chatbot_mode === "extractive" ? "extractive (เลือกข้อความจากเอกสาร)" : M.chatbot_mode} · ${M.judge && M.judge !== "key facts" ? "ตัดสินถูก/ผิดด้วย LLM-as-judge (" + M.judge + ")" : "ตัดสินถูก/ผิดจากข้อเท็จจริงสำคัญ (key facts) ที่ต้องปรากฏในคำตอบ"}`;
-  let h = `<tr><th>ชุด / ระดับ</th><th class="num">n</th><th class="num">ตอบถูก</th><th class="num">ดึงหลักฐานครบ</th></tr>`;
-  for (const k of ["single", "multi"]) if (bh[k]) h += `<tr><td>สังเคราะห์ · ${k}-hop</td><td class="num">${bh[k].n}</td><td class="num">${pct(bh[k].accuracy)}</td><td class="num">${pct(bh[k].retrieval_all_hit)}</td></tr>`;
-  if (man) for (const k of ["single", "multi"]) if (man.by_hop[k]) h += `<tr><td>เขียนเอง · ${k}-hop</td><td class="num">${man.by_hop[k].n}</td><td class="num">${pct(man.by_hop[k].accuracy)}</td><td class="num">${pct(man.by_hop[k].retrieval_all_hit)}</td></tr>`;
+  $("#botmode").textContent = `${String(M.chatbot_mode).startsWith("http:") ? "แชทบอทภายนอกที่ทดสอบผ่าน HTTP: " + M.chatbot_mode : "chatbot ต้นแบบ: BM25 retriever + ตัวตอบแบบ " + (M.chatbot_mode === "extractive" ? "extractive (เลือกข้อความจากเอกสาร)" : M.chatbot_mode)} · ${M.judge && M.judge !== "key facts" ? "ตัดสินถูก/ผิดด้วย LLM-as-judge (" + M.judge + ")" : "ตัดสินถูก/ผิดจากข้อเท็จจริงสำคัญ (key facts) ที่ต้องปรากฏในคำตอบ"}`;
+  const lo = (set, k) => set && set.lexical_overlap && set.lexical_overlap[k] ? pct(set.lexical_overlap[k].mean, 0) : "–";
+  let h = `<tr><th>ชุด / ระดับ</th><th class="num">n</th><th class="num">ตอบถูก</th><th class="num">ดึงหลักฐานครบ</th><th class="num" title="สัดส่วนคำในคำถามที่พบในข้อความหลักฐาน">คำซ้ำกับเอกสาร</th></tr>`;
+  for (const k of ["single", "multi"]) if (bh[k]) h += `<tr><td>สังเคราะห์ · ${k}-hop</td><td class="num">${bh[k].n}</td><td class="num">${pct(bh[k].accuracy)}</td><td class="num">${pct(bh[k].retrieval_all_hit)}</td><td class="num">${lo(M.synthetic, k)}</td></tr>`;
+  if (man) for (const k of ["single", "multi"]) if (man.by_hop[k]) h += `<tr><td>เขียนเอง · ${k}-hop</td><td class="num">${man.by_hop[k].n}</td><td class="num">${pct(man.by_hop[k].accuracy)}</td><td class="num">${pct(man.by_hop[k].retrieval_all_hit)}</td><td class="num">${lo(man, k)}</td></tr>`;
+  const P = M.persona;
+  if (P) {
+    h += `<tr><td>รายบุคคล (persona)</td><td class="num">${P.overall.n}</td><td class="num">${pct(P.overall.accuracy)}</td><td class="num">–</td><td class="num">–</td></tr>`;
+    const weak = Object.entries(P.by_template).filter(([, v]) => v.accuracy < 1).sort((a, b) => a[1].accuracy - b[1].accuracy);
+    h += `<tr><td colspan="5" class="small muted">คำถามรายบุคคลสร้างจาก KG + ข้อมูลพนักงานจำลอง (ground truth คำนวณเองโดยไม่พึ่งแชทบอท)` +
+      (weak.length ? ` · ตอบผิดมากสุด: ${weak.slice(0, 6).map(([k, v]) => `${esc(k)} ${pct(v.accuracy)} (n=${v.n})`).join(", ")}` : " · ตอบถูกทุกเทมเพลต") + `</td></tr>`;
+  }
   $("#hoptable").innerHTML = h;
   const s = bh.single, mu = bh.multi;
   $("#hopnote").innerHTML = s && mu ? `chatbot ตอบคำถาม multi-hop ถูกเพียง <b>${pct(mu.accuracy)}</b> เทียบกับ <b>${pct(s.accuracy)}</b> ใน single-hop สอดคล้องกับข้อมูล Thumb-Down ที่ว่า multi-hop ได้คะแนนแย่สุด ชุดเขียนเองมี multi-hop เพียง ${man && man.composition.by_hop.multi || 0} ข้อ จึงมองไม่เห็นจุดอ่อนนี้` +
-    (man && man.overall.accuracy < s.accuracy - 0.15 ? `<br><br>ชุดเขียนเองใช้ภาษาพูด (เช่น “ลาพักร้อน”, “โอที”) chatbot จึงตอบถูก ${pct(man.overall.accuracy)} — ชี้ว่าคำถามสังเคราะห์แบบเทมเพลตยังใกล้ถ้อยคำในเอกสารเกินไป ควรใช้โหมด LLM rephrase เพื่อทดสอบเรื่องคำพ้องความหมาย` : "") : "";
+    (man && man.overall.accuracy < s.accuracy - 0.15 ? `<br><br>ชุดเขียนเองใช้ภาษาพูด (เช่น “ลาพักร้อน”, “โอที”) chatbot จึงตอบถูก ${pct(man.overall.accuracy)} — คำในคำถาม single-hop สังเคราะห์พบในข้อความต้นฉบับ ${lo(M.synthetic, "single")} เทียบกับ ${lo(man, "single")} ของชุดเขียนเอง ชี้ว่าคำถามแบบเทมเพลตยังใกล้ถ้อยคำในเอกสารเกินไป ควรใช้โหมด LLM rephrase เพื่อทดสอบเรื่องคำพ้องความหมาย` : "") : "";
 })();
 
 // ---------- KG explorer
@@ -533,8 +552,18 @@ $("#qmore").addEventListener("click", () => { shown += 50; renderQ(); });
   const kp = M.kappa;
   let h = `<h3>Cohen's kappa ระหว่างผู้เชี่ยวชาญ 2 คน</h3>`;
   if (!kp) h += `<p class="small">ระบบสุ่มคำถาม ${M.time.review_sample_size} ข้อ (แบบแบ่งชั้นตามหมวดและระดับ) ไว้ในไฟล์ <span class="mono">outputs/annotation/expert_review_sheet.xlsx</span> ให้ทีม HR/QA 2 คนให้คะแนนแยกกัน 4 เกณฑ์ แล้วรัน <span class="mono">python -m grapheval kappa --file …</span> ผลจะขึ้นที่นี่</p><p class="small muted">ค่าที่ยังว่างอยู่เป็นความตั้งใจ ระบบไม่สร้างคะแนนผู้เชี่ยวชาญขึ้นเอง</p>`;
-  else { h += `<div class="scroll"><table><tr><th>เกณฑ์</th><th class="num">n</th><th class="num">κ</th><th class="num">เห็นตรงกัน</th><th>ระดับ</th></tr>` +
-    Object.entries(kp.criteria).map(([c, e]) => `<tr><td>${c}</td><td class="num">${e.n_rated}</td><td class="num">${e.kappa ?? "–"}</td><td class="num">${pct(e.percent_agreement, 0)}</td><td>${e.interpretation}</td></tr>`).join("") + `</table></div><p class="small">อนุมัติโดยทั้งสองคน ${pct(kp.approval_rate_both)}</p>`; }
+  else {
+    const ci = e => e.kappa_ci95 ? ` <span class="muted small">(${e.kappa_ci95[0].toFixed(2)}–${e.kappa_ci95[1].toFixed(2)})</span>` : "";
+    h += (kp.stale ? `<p class="note">ผลนี้มาจากชีตของชุดทดสอบรุ่นก่อน คำถามที่ผู้เชี่ยวชาญตรวจเปลี่ยนไปแล้ว ให้ส่งชีตใหม่ให้ตรวจก่อนสรุปผล</p>` : "") +
+      `<div class="scroll"><table><tr><th>เกณฑ์</th><th class="num">n</th><th class="num">κ (95% CI)</th><th class="num">PABAK</th><th class="num">AC1</th><th class="num">เห็นตรงกัน</th><th>ระดับ (κ)</th></tr>` +
+      Object.entries(kp.criteria).map(([c, e]) => `<tr><td>${c}</td><td class="num">${e.n_rated}</td><td class="num">${e.kappa ?? "–"}${ci(e)}</td><td class="num">${e.pabak ?? "–"}</td><td class="num">${e.gwet_ac1 ?? "–"}</td><td class="num">${pct(e.percent_agreement, 0)}</td><td>${e.interpretation}</td></tr>`).join("") +
+      `</table></div><p class="small">อนุมัติโดยทั้งสองคน ${pct(kp.approval_rate_both)}` +
+      (kp.review_time ? ` · เวลาตรวจจริงเฉลี่ย ${kp.review_time.minutes_per_question} นาที/ข้อ` : "") + `</p>` +
+      `<p class="small muted">ถ้าคำถามเกือบทุกข้อผ่าน κ อาจต่ำทั้งที่ผู้ประเมินเห็นตรงกันเกือบหมด (kappa paradox) จึงแสดง PABAK และ Gwet's AC1 ประกอบ</p>`;
+    const lr = kp.llm_review;
+    if (lr) h += `<h3>LLM ตรวจเบื้องต้น เทียบกับผู้เชี่ยวชาญ</h3><div class="scroll"><table><tr><th>เกณฑ์</th><th class="num">n</th><th class="num">κ เทียบข้อที่ A และ B เห็นตรงกัน</th><th class="num">เห็นตรงกัน</th></tr>` +
+      Object.entries(lr.criteria).map(([c, e]) => `<tr><td>${c}</td><td class="num">${e.n}</td><td class="num">${e.kappa_vs_consensus ?? "–"}</td><td class="num">${pct(e.agreement_vs_consensus, 0)}</td></tr>`).join("") + `</table></div>`;
+  }
   $("#kappabox").innerHTML = h;
   const p = M.pdpa || {};
   $("#pdpabox").innerHTML = `<h3>ตรวจข้อมูลส่วนบุคคล (PDPA) ก่อนนำเข้า</h3>
@@ -548,9 +577,15 @@ $("#qmore").addEventListener("click", () => { shown += 50; renderQ(); });
 
 // ---------- method & limitations
 (function () {
-  const t = M.time;
+  const t = M.time, c = M.coverage;
+  const measured = t.assumptions.review_minutes_source === "measured";
   const items = [
-    ["เวลา (วัตถุประสงค์ 3)", `เวลารวม = เวลาประมวลผล ${t.generation_seconds} วินาที + เวลาผู้เชี่ยวชาญตรวจ ${t.review_sample_size} ข้อ × ${t.assumptions.review_minutes_per_question} นาที = ${t.total_hours} ชม. เทียบกับการเขียนเอง ${t.manual_baseline_hours} ชม. (~4 วันทำงาน ตามข้อเสนอ) ทั้งสองค่าเป็นสมมติฐานที่ปรับได้ใน config.toml ควรจับเวลาจริงของทีมเมื่อทดลอง`],
+    ["เวลา (วัตถุประสงค์ 3)", `เวลารวม = เวลาประมวลผล ${t.generation_seconds} วินาที + เวลาผู้เชี่ยวชาญตรวจ ${t.review_sample_size} ข้อ × ${t.assumptions.review_minutes_per_question} นาที = ${t.total_hours} ชม. เทียบกับการเขียนเอง ${t.manual_baseline_hours} ชม. (~4 วันทำงาน ตามข้อเสนอ) ` +
+      (measured ? `เวลาตรวจต่อข้อวัดจริงจากที่ผู้เชี่ยวชาญกรอกในชีต ส่วนเวลาเขียนเองยังเป็นค่าจากข้อเสนอที่ปรับได้ใน config.toml`
+                : `ทั้งสองค่าเป็นสมมติฐานที่ปรับได้ใน config.toml เมื่อผู้เชี่ยวชาญกรอกเวลาที่ใช้ในชีต “ผู้ประเมิน” ระบบจะใช้เวลาตรวจจริงแทน`)],
+    ["เทียบที่ขนาดเท่ากัน", `รายงาน 2 แบบ: ให้ระบบเลือก ${c.manual ? c.manual.n_questions : "N"} ข้อเองด้วยวิธีเดียวกับชุดหลัก (วัดความสามารถของการเลือกคำถาม) และสุ่ม ${c.manual ? c.manual.n_questions : "N"} ข้อจากชุดหลักซ้ำ ${c.draws} รอบ (วัดว่าคำถามแต่ละข้อครอบคลุมเฉลี่ยเท่าไร)`],
+    ["ความใกล้ถ้อยคำเอกสาร", `สัดส่วนคำในคำถาม (หลังตัดคำและตัดคำทั่วไป) ที่พบในข้อความหลักฐาน ยิ่งสูง chatbot ที่ค้นด้วยคำยิ่งตอบง่าย ใช้ดูว่าคำถามสังเคราะห์ใกล้คำถามจริงแค่ไหนเมื่อเทียบกับชุดเขียนเอง`],
+    ["การตีความ kappa", `ใช้ Cohen's κ ของเกณฑ์ “ใช้งานได้” เป็นเกณฑ์ผ่านตามข้อเสนอ และแสดงช่วงความเชื่อมั่น 95% (bootstrap), PABAK และ Gwet's AC1 ประกอบ เพราะเมื่อคำถามเกือบทุกข้อผ่าน κ อาจต่ำแม้ผู้ประเมินเห็นตรงกันเกือบทุกข้อ`],
     ["ชุดเขียนเอง (baseline)", `ชุด ${M.coverage.manual ? M.coverage.manual.n_questions : 0} ข้อใน data/manual_testset.jsonl เขียนจำลองแบบที่ทีม HR มักเขียนจาก FAQ เพื่อให้รันเปรียบเทียบได้ ควรแทนด้วยชุดจริงของทีมก่อนสรุปผล`],
     ["การตัดสินคำตอบ", `โหมด offline ตัดสินจาก key facts (ตัวเลข/เอกสาร/ผู้อนุมัติ) ที่ต้องปรากฏในคำตอบ และสำหรับคำถามมีสิทธิ์หรือไม่ ดูว่า chatbot เลือกข้อความต้นฉบับถูกข้อหรือไม่ เมื่อใช้ LLM จะใช้ LLM-as-judge เพิ่ม`],
     ["ความเป็นธรรมชาติของภาษา", `โหมด offline สร้างคำถามด้วยเทมเพลตภาษาไทย (แทนคำตอบด้วยคำแสดงคำถาม เช่น “กี่วัน” “ใคร”) และสุ่มคำพ้องแบบภาษาพูด เมื่อใช้ LLM ระบบจะเกลาถ้อยคำโดยยังผูกกับข้อเท็จจริงเดิม`],
