@@ -375,5 +375,7 @@ for ws in wb.worksheets:
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+if "Sheet" in wb.sheetnames:
+    del wb["Sheet"]
 wb.save(OUT)
 print(OUT)
