@@ -1,0 +1,30 @@
+<section id="architecture">
+<p class="eyebrow">องค์ประกอบ 06 · ส่วน B: ความรู้และการออกแบบ</p>
+<h2 class="title">สถาปัตยกรรมระบบที่สร้างจริง</h2>
+<!-- 1 0,0,356,220  2 436,0,356,220  3 872,0,356,220  4 1308,0,356,220  5 1308,340,356,220  6 872,340,356,220  7 436,340,356,220  8 0,340,356,220 -->
+<div class="flow" style="height:560px">
+<div class="node" style="left:0px; top:0px; width:356px; height:220px"><p class="ntitle">1 เอกสาร HR</p><p class="ndesc">ระเบียบจำลอง 15 ฉบับ 3 หมวด แยกเป็นหัวข้อและข้อย่อย</p></div>
+<div class="node" style="left:436px; top:0px; width:356px; height:220px"><p class="ntitle">2 ตรวจ PDPA</p><p class="ndesc">สแกนข้อมูลส่วนบุคคล ก่อนประมวลผล พบเฉพาะระดับต่ำ 2 จุด</p></div>
+<div class="node" style="left:872px; top:0px; width:356px; height:220px"><p class="ntitle">3 สกัดความสัมพันธ์</p><p class="ndesc">จับคำศัพท์ด้วย ontology และใช้ regex ดึงตัวเลข วันที่ และเงื่อนไข</p></div>
+<div class="node key" style="left:1308px; top:0px; width:356px; height:220px"><p class="ntitle">4 Knowledge Graph</p><p class="ndesc">604 โหนด 1,348 เส้นเชื่อม 22 ชนิดความสัมพันธ์</p></div>
+<div class="node" style="left:1308px; top:340px; width:356px; height:220px"><p class="ntitle">5 เลือกคำถาม</p><p class="ndesc">เลือก 300 จาก 375 ข้อ เน้นหัวข้อที่ยังไม่ถูกถาม ตามโควตาชนิดคำถาม</p></div>
+<div class="node" style="left:872px; top:340px; width:356px; height:220px"><p class="ntitle">6 เขียนเป็นภาษาไทย</p><p class="ndesc">ใช้แม่แบบ หรือให้ LLM เกลาเป็นภาษาพูด</p></div>
+<div class="node" style="left:436px; top:340px; width:356px; height:220px"><p class="ntitle">7 ชุดทดสอบ 300 ข้อ</p><p class="ndesc">ทุกข้อมีเฉลย เลขข้อที่เป็นหลักฐาน และเส้นทางในกราฟ</p></div>
+<div class="node" style="left:0px; top:340px; width:356px; height:220px"><p class="ntitle">8 ทดสอบและรายงาน</p><p class="ndesc">ส่งคำถามให้ chatbot วัดความถูกต้อง ความครอบคลุม แล้วออกรายงาน</p></div>
+<x-connector x1="356" y1="110" x2="436" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="792" y1="110" x2="872" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1228" y1="110" x2="1308" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1486" y1="220" x2="1486" y2="340" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1308" y1="450" x2="1228" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="872" y1="450" x2="792" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="436" y1="450" x2="356" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+</div>
+<p class="small muted" style="margin-top:24px">เส้นฐานคือชุดเขียนเอง 60 ข้อ ทั้ง pipeline รันแบบ offline ได้ และกำหนด seed 42 ผลจึงทำซ้ำได้ ส่วน LLM ใช้เสริมในขั้นที่ 6</p>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ภาพรวมระบบ 8 ขั้น อ่านจากซ้ายไปขวาแถวบน แล้วย้อนกลับจากขวาไปซ้ายแถวล่าง
+เริ่มจากเอกสาร HR จำลอง ตรวจข้อมูลส่วนบุคคลก่อน แล้วสกัดความสัมพันธ์ ส่วนที่เปลี่ยนจากข้อเสนอคือ ตัวเลข วันที่ และเงื่อนไข ใช้ regex เสมอ เพราะแม่นกว่าให้ LLM อ่านตัวเลข
+ผลที่ได้คือกราฟ 604 โหนด 1,348 เส้นเชื่อม ซึ่งเป็นหัวใจของระบบ
+จากกราฟ ระบบสร้างคำถามตั้งต้น 375 ข้อ แล้วเลือก 300 ข้อ โดยให้น้ำหนักกับหัวข้อที่ยังไม่มีคำถาม และรักษาสัดส่วนชนิดคำถาม
+ขั้นที่ 6 จะใช้แม่แบบ หรือให้ LLM เกลาภาษาก็ได้ ทุกข้อเก็บเฉลย เลขข้อที่เป็นหลักฐาน และเส้นทางในกราฟ จึงตรวจย้อนกลับได้
+ทุกอย่างรันแบบ offline ได้ และกำหนด seed ไว้ รันซ้ำได้ผลเดิมทุกครั้ง</aside>
+</section>

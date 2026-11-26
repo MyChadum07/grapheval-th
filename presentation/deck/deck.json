@@ -1,0 +1,23 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-25T18:05:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "GraphEval-TH นำเสนอผลโครงงาน",
+  "cover": "cover",
+  "order": ["cover", "topic", "problem", "objectives", "scope", "related", "architecture", "kg", "data",
+            "coverage", "weakspots", "rephrase", "obj23", "demo", "modes", "botrun", "bugs", "localllm",
+            "responsible", "plan", "next", "thanks"],
+  "sections": {
+    "a": {"description": "ส่วน A ปัญหาและเป้าหมาย: หัวข้อ ปัญหา วัตถุประสงค์พร้อมผล และขอบเขต", "start": "cover"},
+    "b": {"description": "ส่วน B ความรู้และการออกแบบ: งานที่เกี่ยวข้อง สถาปัตยกรรม Knowledge Graph และข้อมูล", "start": "related"},
+    "c": {"description": "ผลตามตัวชี้วัด: ความครอบคลุม จุดอ่อนของ chatbot การเกลาภาษาด้วย LLM และวัตถุประสงค์ 2–3", "start": "coverage"},
+    "d": {"description": "ส่วนขยาย: สาธิตแชทบอท HR 2 โหมด การยิงชุดทดสอบ การจับบั๊ก และ LLM บนเครื่อง", "start": "demo"},
+    "e": {"description": "ส่วน C ความรับผิดชอบและแผน: Responsible AI แผนเทียบที่ทำจริง ข้อจำกัดและขั้นต่อไป", "start": "responsible"}
+  },
+  "faces": {
+    "kanit": {"family": "Kanit", "href": "https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&display=swap"},
+    "sarabun": {"family": "Sarabun", "href": "https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap"}
+  },
+  "designSystems": []
+}

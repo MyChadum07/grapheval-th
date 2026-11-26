@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>GraphEval-TH นำเสนอผลโครงงาน — preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="deck/deck.css">
+<style>
+html, body { margin: 0; background: #C9CFDB; }
+body { padding: 24px; counter-reset: page; }
+.report { width: 1920px; margin: 0 auto 32px; background: #fff; border-radius: 12px; padding: 24px 32px;
+  box-sizing: border-box; font: 18px/1.5 Tahoma, sans-serif; color: #15203D; }
+.report h1 { font: 600 26px/1.3 Tahoma, sans-serif; margin: 0 0 8px; }
+.report p, .report li { font-size: 18px; line-height: 1.5; margin: 0; }
+.report ul { margin: 6px 0 0; padding-left: 24px; }
+.report .warn { color: #9A4A0A; font-weight: 600; }
+.report a { color: #2B59D6; }
+.slide-wrap { width: 1920px; margin: 0 auto 48px; }
+.slide-head { font: 600 20px/1.4 Tahoma, sans-serif; color: #15203D; margin: 0 0 8px; }
+.slide-wrap > section { width: 1920px; height: 1080px; position: relative; overflow: hidden;
+  box-shadow: 0 2px 14px rgba(18, 27, 54, .25); }
+.slide-wrap > section > aside { display: none; }
+x-connector { display: none; }
+table.t { border-collapse: collapse; }
+table.t th, table.t td { padding: 0.35em 0.6em; text-align: left; vertical-align: top;
+  border-bottom: 1px solid #D3D9E5; }
+.slide-notes { background: #fff; border-radius: 0 0 12px 12px; padding: 16px 28px; margin: 0;
+  font: 19px/1.6 Tahoma, sans-serif; color: #15203D; white-space: pre-wrap; }
+.flagged { outline: 4px solid #D0021B !important; outline-offset: -2px; }
+</style>
+</head>
+<body>
+<div id="report" class="report"><p>กำลังตรวจ…</p></div>
+<div class="slide-wrap" id="wrap-cover">
+<p class="slide-head">หน้า 1 · cover · GraphEval-TH</p>
+<section id="cover" class="dark" data-transition="fade">
+<svg class="cover-graph" aria-label="" width="760" height="760" viewBox="0 0 760 760">
+<g stroke="#2E3B66" stroke-width="2">
+<line x1="380" y1="380" x2="380" y2="170"/><line x1="380" y1="380" x2="562" y2="275"/><line x1="380" y1="380" x2="198" y2="275"/>
+<line x1="380" y1="170" x2="550" y2="86"/><line x1="562" y1="275" x2="550" y2="86"/><line x1="562" y1="275" x2="720" y2="380"/>
+<line x1="562" y1="485" x2="720" y2="380"/><line x1="562" y1="485" x2="550" y2="674"/><line x1="380" y1="590" x2="550" y2="674"/>
+<line x1="380" y1="590" x2="210" y2="674"/><line x1="198" y1="485" x2="210" y2="674"/><line x1="198" y1="485" x2="40" y2="380"/>
+<line x1="198" y1="275" x2="40" y2="380"/><line x1="198" y1="275" x2="210" y2="86"/><line x1="380" y1="170" x2="210" y2="86"/>
+</g>
+<g stroke="#93ADFF" stroke-width="5">
+<line x1="380" y1="380" x2="562" y2="485"/><line x1="380" y1="380" x2="380" y2="590"/><line x1="380" y1="380" x2="198" y2="485"/>
+</g>
+<g fill="#1F2B52" stroke="#3C4C7E" stroke-width="2">
+<circle cx="380" cy="170" r="16"/><circle cx="562" cy="275" r="16"/><circle cx="198" cy="275" r="16"/>
+<circle cx="550" cy="86" r="11"/><circle cx="720" cy="380" r="11"/><circle cx="550" cy="674" r="11"/>
+<circle cx="210" cy="674" r="11"/><circle cx="40" cy="380" r="11"/><circle cx="210" cy="86" r="11"/>
+</g>
+<g fill="#93ADFF">
+<circle cx="562" cy="485" r="18"/><circle cx="380" cy="590" r="18"/><circle cx="198" cy="485" r="18"/>
+</g>
+<circle cx="380" cy="380" r="30" fill="#EEF1F8"/>
+<circle cx="380" cy="380" r="14" fill="#2B59D6"/>
+</svg>
+<div class="stack tight" style="width:900px">
+<p class="eyebrow">AI and Its Application · นำเสนอผลโครงงาน</p>
+<h1 class="display">GraphEval-TH</h1>
+<p class="lead on-dark">ระบบสร้างชุดทดสอบสังเคราะห์ด้วย Knowledge Graph เพื่อประเมิน RAG Chatbot ภาษาไทยในงาน HR</p>
+<p class="small on-dark-muted">Synthetic Test-Set Generation via Knowledge Graph for Evaluating Thai HR RAG Chatbots</p>
+</div>
+<div class="spacer"></div>
+<div class="stack tight" style="width:900px">
+<p class="small on-dark-muted">ผู้นำเสนอ</p>
+<p class="lead on-dark">อชิระ ทาสุวรรณ</p>
+<p class="small on-dark-muted">วิชา AI and Its Application · อ.ณัฐฐา จารุศิลาวงศ์</p>
+</div>
+<aside>สวัสดีครับ ผมอชิระ ทาสุวรรณ วันนี้จะนำเสนอผลของโครงงาน GraphEval-TH ต่อจากข้อเสนอกลางภาค
+ระบบนี้สร้างชุดคำถามทดสอบภาษาไทยจาก Knowledge Graph ของระเบียบ HR แล้วใช้ชุดนั้นประเมิน RAG chatbot
+ลำดับการนำเสนอเป็นไปตาม 10 องค์ประกอบเดียวกับตอนเสนอโครงงาน เพิ่มผลลัพธ์จริงตามตัวชี้วัด และการสาธิตระบบในตอนท้าย
+ภาพกราฟด้านขวาคือแนวคิดหลัก: โหนดกลางคือสิทธิ์หนึ่งเรื่อง เส้นสีฟ้าคือเส้นทางที่ระบบเดินเพื่อสร้างคำถามแบบหลายขั้น</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+สวัสดีครับ ผมอชิระ ทาสุวรรณ วันนี้จะนำเสนอผลของโครงงาน GraphEval-TH ต่อจากข้อเสนอกลางภาค
+ระบบนี้สร้างชุดคำถามทดสอบภาษาไทยจาก Knowledge Graph ของระเบียบ HR แล้วใช้ชุดนั้นประเมิน RAG chatbot
+ลำดับการนำเสนอเป็นไปตาม 10 องค์ประกอบเดียวกับตอนเสนอโครงงาน เพิ่มผลลัพธ์จริงตามตัวชี้วัด และการสาธิตระบบในตอนท้าย
+ภาพกราฟด้านขวาคือแนวคิดหลัก: โหนดกลางคือสิทธิ์หนึ่งเรื่อง เส้นสีฟ้าคือเส้นทางที่ระบบเดินเพื่อสร้างคำถามแบบหลายขั้น</p>
+</div>
+<div class="slide-wrap" id="wrap-topic">
+<p class="slide-head">หน้า 2 · topic · ชื่อโครงงานและสิ่งที่ส่งมอบ</p>
+<section id="topic">
+<p class="eyebrow">องค์ประกอบ 01 · ส่วน A: ปัญหาและเป้าหมาย</p>
+<h2 class="title">ชื่อโครงงานและสิ่งที่ส่งมอบ</h2>
+<div style="display:grid; grid-template-columns:600px 1fr; gap:40px">
+<div class="panel tint" style="gap:16px">
+<p class="label">ชื่อโครงงาน</p>
+<h3>GraphEval-TH: ระบบสร้างชุดทดสอบสังเคราะห์ด้วย Knowledge Graph สำหรับประเมิน RAG Chatbot ภาษาไทยในงาน HR</h3>
+<p class="small muted">Synthetic Test-Set Generation via Knowledge Graph for Evaluating Thai HR RAG Chatbots</p>
+<p class="small">หัวข้อที่เลือก: <b>หัวข้อ 1</b> Synthetic Data Generation และ <b>หัวข้อ 8</b> Knowledge Graph and AI</p>
+</div>
+<div class="grid2">
+<div class="panel outline"><h3>Pipeline สร้างชุดทดสอบ</h3><p class="small">จากเอกสาร HR สร้าง Knowledge Graph แล้วได้คำถาม 300 ข้อ พร้อมเฉลย และเลขข้อระเบียบที่เป็นหลักฐาน ประมวลผลไม่ถึง 1 วินาที</p></div>
+<div class="panel outline"><h3>รายงานผลและชีตผู้เชี่ยวชาญ</h3><p class="small">รายงาน HTML โต้ตอบได้ ชีตสุ่ม 60 ข้อ (20%) พร้อมคู่มือผู้ประเมิน และบันทึกการสร้างและการอนุมัติ</p></div>
+<div class="panel outline"><h3>แชทบอท HR สาธิต 2 โหมด</h3><p class="small">บริษัทจำลอง พนักงาน 26 คน ระเบียบ 17 ฉบับ มีโหมดธรรมดา และโหมดที่ GraphEval-TH ตรวจทุกคำตอบ</p></div>
+<div class="panel outline"><h3>LLM ภาษาไทยบนเครื่อง</h3><p class="small">Typhoon บนการ์ดจอ RTX 5070 Ti ใช้เกลาคำถาม และให้แชทบอทเรียบเรียงคำตอบ ไม่มีค่าใช้จ่ายต่อครั้ง</p></div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>หัวข้อยังเป็นหัวข้อเดิมจากข้อเสนอ คือหัวข้อ 1 การสร้างข้อมูลสังเคราะห์ ผสานกับหัวข้อ 8 Knowledge Graph
+สิ่งที่ส่งมอบจริงมี 4 ส่วน
+หนึ่ง pipeline ที่อ่านเอกสาร HR สร้างกราฟ แล้วสร้างชุดคำถาม 300 ข้อพร้อมเฉลยและเลขข้อระเบียบที่ใช้อ้างอิง
+สอง รายงานผลและชีตสำหรับผู้เชี่ยวชาญ
+สาม แชทบอท HR สาธิตที่เปิดได้ 2 โหมด ซึ่งจะโชว์ในช่วงท้าย
+สี่ การรันโมเดลภาษาไทยบนการ์ดจอของเครื่องเอง ทำให้ทดลองกับ LLM ได้โดยไม่เสียค่า API</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+หัวข้อยังเป็นหัวข้อเดิมจากข้อเสนอ คือหัวข้อ 1 การสร้างข้อมูลสังเคราะห์ ผสานกับหัวข้อ 8 Knowledge Graph
+สิ่งที่ส่งมอบจริงมี 4 ส่วน
+หนึ่ง pipeline ที่อ่านเอกสาร HR สร้างกราฟ แล้วสร้างชุดคำถาม 300 ข้อพร้อมเฉลยและเลขข้อระเบียบที่ใช้อ้างอิง
+สอง รายงานผลและชีตสำหรับผู้เชี่ยวชาญ
+สาม แชทบอท HR สาธิตที่เปิดได้ 2 โหมด ซึ่งจะโชว์ในช่วงท้าย
+สี่ การรันโมเดลภาษาไทยบนการ์ดจอของเครื่องเอง ทำให้ทดลองกับ LLM ได้โดยไม่เสียค่า API</p>
+</div>
+<div class="slide-wrap" id="wrap-problem">
+<p class="slide-head">หน้า 3 · problem · ที่มาและความสำคัญของปัญหา</p>
+<section id="problem">
+<p class="eyebrow">องค์ประกอบ 02 · ส่วน A: ปัญหาและเป้าหมาย</p>
+<h2 class="title">ที่มาและความสำคัญของปัญหา</h2>
+<div style="display:grid; grid-template-columns:1fr 600px; gap:64px">
+<div class="stack">
+<p class="lead">องค์กรใช้ RAG Chatbot ตอบคำถามพนักงานเรื่องนโยบาย HR แต่ยังวัดคุณภาพด้วยชุดคำถามที่ทีมเขียนเองไม่กี่สิบข้อ</p>
+<p>ชุดที่เขียนเองมักถามซ้ำแต่เรื่องยอดนิยม และแทบไม่มีคำถามที่ต้องเชื่อมข้อมูลหลายข้อ (multi-hop) จุดอ่อนของ chatbot จึงหลุดไปถึงพนักงานจริง จากข้อมูล Thumb-Down ของ EZ Chatbot คำถามแบบ multi-hop คือกลุ่มที่ได้คะแนนแย่ที่สุด</p>
+<p class="accent-text">ทำไมต้อง AI: Knowledge Graph บอกได้ว่าเนื้อหาส่วนไหนยังไม่ถูกถาม และ LLM ช่วยเขียนคำถามให้เหมือนภาษาที่พนักงานพิมพ์จริง</p>
+</div>
+<div class="panel tint" style="gap:20px">
+<p class="label">วัดจากชุดเขียนเอง 60 ข้อ ที่จำลองแบบ FAQ ของทีม HR</p>
+<div class="stat"><p class="num">55.6%</p><p class="small">ของหัวข้อในระเบียบที่ถูกถามถึง (40 จาก 72 หัวข้อ)</p></div>
+<div class="stat"><p class="num">25.9%</p><p class="small">ของข้อย่อย (53 จาก 205) ใกล้กับที่ข้อเสนอประเมินไว้ราว 25%</p></div>
+<div class="stat"><p class="num">3 ข้อ</p><p class="small">เป็นคำถาม multi-hop จากทั้งหมด 60 ข้อ</p></div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ปัญหาเดิมจากข้อเสนอคือ เราประเมิน chatbot ด้วยชุดคำถามที่คนเขียนเอง ซึ่งครอบคลุมเนื้อหาน้อยและแทบไม่มีคำถามหลายขั้น
+ตอนเสนอโครงงานผมประเมินไว้ว่าชุดเขียนเองครอบคลุมราว 25% ตอนนี้วัดได้แล้วกับชุดเขียนเอง 60 ข้อของโครงงาน ซึ่งเป็นชุดจำลองแบบคำถามที่ทีม HR มักเขียนจาก FAQ
+ระดับหัวข้อครอบคลุม 55.6% และระดับข้อย่อยเหลือแค่ 25.9% ใกล้กับที่ประเมินไว้
+และมีคำถามหลายขั้นเพียง 3 ข้อ ซึ่งเป็นกลุ่มที่ผู้ใช้ EZ Chatbot ให้ Thumb-Down มากที่สุด
+(ตัวเลขทั้งหมดในหน้านี้มาจาก outputs/eval/metrics.json ของการรันโหมด offline seed 42)</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ปัญหาเดิมจากข้อเสนอคือ เราประเมิน chatbot ด้วยชุดคำถามที่คนเขียนเอง ซึ่งครอบคลุมเนื้อหาน้อยและแทบไม่มีคำถามหลายขั้น
+ตอนเสนอโครงงานผมประเมินไว้ว่าชุดเขียนเองครอบคลุมราว 25% ตอนนี้วัดได้แล้วกับชุดเขียนเอง 60 ข้อของโครงงาน ซึ่งเป็นชุดจำลองแบบคำถามที่ทีม HR มักเขียนจาก FAQ
+ระดับหัวข้อครอบคลุม 55.6% และระดับข้อย่อยเหลือแค่ 25.9% ใกล้กับที่ประเมินไว้
+และมีคำถามหลายขั้นเพียง 3 ข้อ ซึ่งเป็นกลุ่มที่ผู้ใช้ EZ Chatbot ให้ Thumb-Down มากที่สุด
+(ตัวเลขทั้งหมดในหน้านี้มาจาก outputs/eval/metrics.json ของการรันโหมด offline seed 42)</p>
+</div>
+<div class="slide-wrap" id="wrap-objectives">
+<p class="slide-head">หน้า 4 · objectives · วัตถุประสงค์ คำถามของโครงงาน และผลที่ได้</p>
+<section id="objectives">
+<p class="eyebrow">องค์ประกอบ 03 · ส่วน A: ปัญหาและเป้าหมาย</p>
+<h2 class="title">วัตถุประสงค์ คำถามของโครงงาน และผลที่ได้</h2>
+<div class="grid3">
+<div class="panel" style="gap:12px">
+<p class="label">วัตถุประสงค์ 1 · ครอบคลุมเนื้อหา</p>
+<p class="small muted">เป้า: อย่างน้อย 80% ของหัวข้อ</p>
+<p class="big">98.6%</p>
+<p class="pill pass">ผ่านเป้า</p>
+<p class="small">71 จาก 72 หัวข้อ เทียบกับ 55.6% ของชุดเขียนเอง</p>
+</div>
+<div class="panel" style="gap:12px">
+<p class="label">วัตถุประสงค์ 2 · เห็นตรงกับผู้เชี่ยวชาญ</p>
+<p class="small muted">เป้า: Cohen’s κ อย่างน้อย 0.6</p>
+<p class="big wait">รอผล</p>
+<p class="pill wait">รอผู้ประเมิน 2 คน</p>
+<p class="small">ชีตสุ่ม 60 ข้อและคู่มือผู้ประเมินพร้อมแล้ว ระบบไม่สร้างคะแนนแทนคน</p>
+</div>
+<div class="panel" style="gap:12px">
+<p class="label">วัตถุประสงค์ 3 · ลดเวลาและต้นทุน</p>
+<p class="small muted">เป้า: ลดลงอย่างน้อย 50%</p>
+<p class="big">~94%</p>
+<p class="pill wait">ผ่านตามค่าประมาณ</p>
+<p class="small">ราว 2 ชม. เทียบกับ 32 ชม. เวลาตรวจยังเป็นค่าสมมติ รอเวลาจริงจากผู้ประเมิน</p>
+</div>
+</div>
+<div class="stack tight" style="margin-top:36px">
+<p><b class="strong">RQ1</b> ระบบที่ใช้ KG + LLM สร้างคำถามครอบคลุมกว่าชุดที่เขียนเองหรือไม่: <b class="strong">ใช่</b> 98.6% เทียบกับ 55.6%</p>
+<p><b class="strong">RQ2</b> ผู้เชี่ยวชาญเห็นด้วยกับคุณภาพคำถามสังเคราะห์ในระดับใด: <b class="strong">รอผล κ</b> จากผู้ประเมิน 2 คน</p>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>สรุปผลก่อนลงรายละเอียด
+วัตถุประสงค์ที่ 1 ผ่านชัดเจน ชุดสังเคราะห์ครอบคลุม 71 จาก 72 หัวข้อ หรือ 98.6% เป้าคือ 80%
+วัตถุประสงค์ที่ 2 ยังรอผล ชีตสุ่ม 60 ข้อกับคู่มือผู้ประเมินพร้อมแล้ว แต่ต้องให้ผู้เชี่ยวชาญจริง 2 คนให้คะแนนก่อน ระบบตั้งใจไม่สร้างคะแนนแทนคน
+วัตถุประสงค์ที่ 3 ลดเวลาได้ราว 94% แต่เป็นค่าประมาณ เพราะเวลาเขียนเอง 32 ชั่วโมงมาจากข้อเสนอ และเวลาตรวจ 2 นาทีต่อข้อเป็นค่าสมมติ จะถูกแทนด้วยเวลาจริงจากชีตผู้ประเมิน
+ดังนั้น RQ1 ตอบได้แล้วว่าใช่ ส่วน RQ2 รอผลค่า κ</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+สรุปผลก่อนลงรายละเอียด
+วัตถุประสงค์ที่ 1 ผ่านชัดเจน ชุดสังเคราะห์ครอบคลุม 71 จาก 72 หัวข้อ หรือ 98.6% เป้าคือ 80%
+วัตถุประสงค์ที่ 2 ยังรอผล ชีตสุ่ม 60 ข้อกับคู่มือผู้ประเมินพร้อมแล้ว แต่ต้องให้ผู้เชี่ยวชาญจริง 2 คนให้คะแนนก่อน ระบบตั้งใจไม่สร้างคะแนนแทนคน
+วัตถุประสงค์ที่ 3 ลดเวลาได้ราว 94% แต่เป็นค่าประมาณ เพราะเวลาเขียนเอง 32 ชั่วโมงมาจากข้อเสนอ และเวลาตรวจ 2 นาทีต่อข้อเป็นค่าสมมติ จะถูกแทนด้วยเวลาจริงจากชีตผู้ประเมิน
+ดังนั้น RQ1 ตอบได้แล้วว่าใช่ ส่วน RQ2 รอผลค่า κ</p>
+</div>
+<div class="slide-wrap" id="wrap-scope">
+<p class="slide-head">หน้า 5 · scope · ขอบเขต ผู้ใช้งาน และผู้มีส่วนได้ส่วนเสีย</p>
+<section id="scope">
+<p class="eyebrow">องค์ประกอบ 04 · ส่วน A: ปัญหาและเป้าหมาย</p>
+<h2 class="title">ขอบเขต ผู้ใช้งาน และผู้มีส่วนได้ส่วนเสีย</h2>
+<table class="t">
+<tr class="head"><th style="width:50%">ทำแล้ว (In scope)</th><th>ไม่ทำ (Out of scope)</th></tr>
+<tr class="band"><td>เอกสารนโยบาย HR จำลอง 15 ฉบับ 3 หมวด (ลา สวัสดิการ เงินเดือน)</td><td>ข้อมูลพนักงานจริงหรือข้อมูลลับขององค์กร</td></tr>
+<tr><td>คำถาม single-hop 9 ชนิด และ multi-hop 4 ชนิด</td><td>ภาษาอื่นนอกจากภาษาไทย</td></tr>
+<tr class="band"><td>ทดสอบกับ RAG chatbot ต้นแบบ และแชทบอท HR สาธิตผ่าน HTTP</td><td>การนำไปใช้งานจริงในระบบ production</td></tr>
+</table>
+<div class="grid3" style="margin-top:32px">
+<div class="panel outline"><h3>ผู้ใช้งาน</h3><p class="small">ทีม L&amp;D / HR Analytics และทีม QA ที่ดูแลคุณภาพ chatbot</p></div>
+<div class="panel outline"><h3>ผู้มีส่วนได้ส่วนเสีย</h3><p class="small">ฝ่าย HR เจ้าของระเบียบ พนักงานผู้ถาม และทีมพัฒนา AI</p></div>
+<div class="panel outline"><h3>ข้อจำกัด</h3><p class="small">12 สัปดาห์ ทีมงาน 1 คน จึงใช้ LLM บนเครื่องแทน API ที่มีโควตา</p></div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ขอบเขตตรงกับที่เสนอไว้ และทำครบทั้ง 3 ข้อ
+เอกสารเป็นระเบียบจำลอง 15 ฉบับใน 3 หมวด ไม่มีข้อมูลพนักงานจริง
+คำถามมี 2 ระดับ single-hop 9 ชนิดและ multi-hop 4 ชนิด
+ทดสอบกับ chatbot ต้นแบบตามแผน และเพิ่มแชทบอท HR สาธิตที่ต่อกันผ่าน HTTP เพื่อแสดงว่าใช้กับ chatbot ตัวอื่นได้
+ข้อจำกัดเรื่องโควตา API แก้ด้วยการรันโมเดลภาษาไทยบนการ์ดจอของเครื่องเอง</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ขอบเขตตรงกับที่เสนอไว้ และทำครบทั้ง 3 ข้อ
+เอกสารเป็นระเบียบจำลอง 15 ฉบับใน 3 หมวด ไม่มีข้อมูลพนักงานจริง
+คำถามมี 2 ระดับ single-hop 9 ชนิดและ multi-hop 4 ชนิด
+ทดสอบกับ chatbot ต้นแบบตามแผน และเพิ่มแชทบอท HR สาธิตที่ต่อกันผ่าน HTTP เพื่อแสดงว่าใช้กับ chatbot ตัวอื่นได้
+ข้อจำกัดเรื่องโควตา API แก้ด้วยการรันโมเดลภาษาไทยบนการ์ดจอของเครื่องเอง</p>
+</div>
+<div class="slide-wrap" id="wrap-related">
+<p class="slide-head">หน้า 6 · related · งานวิจัยและแนวทางที่เกี่ยวข้อง</p>
+<section id="related">
+<p class="eyebrow">องค์ประกอบ 05 · ส่วน B: ความรู้และการออกแบบ</p>
+<h2 class="title">งานวิจัยและแนวทางที่เกี่ยวข้อง</h2>
+<table class="t">
+<tr class="head"><th style="width:30%">งาน</th><th style="width:37%">วิธีการ</th><th>ข้อจำกัดเมื่อเทียบกับโจทย์นี้</th></tr>
+<tr class="band"><td>RAGAS (Es et al., 2023)</td><td>สร้างคำถามทดสอบจากเอกสารด้วย LLM โดยตรง</td><td>ไม่ใช้โครงสร้างความสัมพันธ์ มักได้คำถาม single-hop</td></tr>
+<tr><td>KG-based Multi-hop QA (Yu et al., 2022)</td><td>ใช้ Knowledge Graph สร้างคำถามเชิงเหตุผลหลายขั้น</td><td>ทดสอบเฉพาะภาษาอังกฤษ โดเมนเปิด (Wikidata)</td></tr>
+<tr class="band"><td>GraphRAG (Edge et al., 2024)</td><td>ให้ LLM สร้างกราฟจากเอกสาร เพื่อช่วยตอบคำถามภาพรวม</td><td>ใช้กราฟฝั่งการตอบ ไม่ได้ใช้สร้างชุดทดสอบ</td></tr>
+<tr><td>แนวทางปัจจุบันในองค์กร</td><td>ผู้เชี่ยวชาญเขียนคำถามทดสอบเอง</td><td>ช้า ครอบคลุมน้อย แทบไม่มีคำถาม multi-hop</td></tr>
+<tr class="hl"><td>โครงงานนี้ (GraphEval-TH)</td><td>ผสาน KG + LLM สร้างคำถามหลายขั้นภาษาไทย</td><td>ใช้เอกสารจำลอง และยังรอผลประเมินจากผู้เชี่ยวชาญ</td></tr>
+</table>
+<div class="panel dark" style="margin-top:32px">
+<p class="label">ช่องว่างงานวิจัย (Research Gap)</p>
+<p class="lead">ยังไม่มีงานที่ผสาน KG กับ LLM สร้างคำถามทดสอบภาษาไทยสำหรับงาน HR โครงงานนี้เติมช่องว่างนั้น</p>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ตารางนี้ต่อยอดจากหน้าเดียวกันในข้อเสนอ
+RAGAS ให้แนวคิดเรื่องชุดทดสอบสังเคราะห์และการวัดผลอัตโนมัติ แต่ถ้าให้ LLM อ่านเอกสารแล้วเขียนคำถามเลย มักได้คำถามขั้นเดียว
+งานของ Yu และคณะ ใช้กราฟความรู้สร้างคำถามหลายขั้น โครงงานนี้ยืมแนวคิดการเดินเส้นทางในกราฟมาใช้ แต่งานนั้นเป็นภาษาอังกฤษบน Wikidata
+GraphRAG สร้างกราฟจากเอกสารเหมือนกัน แต่ใช้ช่วยฝั่งการตอบคำถาม ไม่ได้ใช้สร้างชุดทดสอบ
+แถวสุดท้ายผมใส่ข้อจำกัดของโครงงานนี้ตรง ๆ คือใช้เอกสารจำลอง และผลประเมินจากผู้เชี่ยวชาญยังไม่ออก</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ตารางนี้ต่อยอดจากหน้าเดียวกันในข้อเสนอ
+RAGAS ให้แนวคิดเรื่องชุดทดสอบสังเคราะห์และการวัดผลอัตโนมัติ แต่ถ้าให้ LLM อ่านเอกสารแล้วเขียนคำถามเลย มักได้คำถามขั้นเดียว
+งานของ Yu และคณะ ใช้กราฟความรู้สร้างคำถามหลายขั้น โครงงานนี้ยืมแนวคิดการเดินเส้นทางในกราฟมาใช้ แต่งานนั้นเป็นภาษาอังกฤษบน Wikidata
+GraphRAG สร้างกราฟจากเอกสารเหมือนกัน แต่ใช้ช่วยฝั่งการตอบคำถาม ไม่ได้ใช้สร้างชุดทดสอบ
+แถวสุดท้ายผมใส่ข้อจำกัดของโครงงานนี้ตรง ๆ คือใช้เอกสารจำลอง และผลประเมินจากผู้เชี่ยวชาญยังไม่ออก</p>
+</div>
+<div class="slide-wrap" id="wrap-architecture">
+<p class="slide-head">หน้า 7 · architecture · สถาปัตยกรรมระบบที่สร้างจริง</p>
+<section id="architecture">
+<p class="eyebrow">องค์ประกอบ 06 · ส่วน B: ความรู้และการออกแบบ</p>
+<h2 class="title">สถาปัตยกรรมระบบที่สร้างจริง</h2>
+<!-- 1 0,0,356,220  2 436,0,356,220  3 872,0,356,220  4 1308,0,356,220  5 1308,340,356,220  6 872,340,356,220  7 436,340,356,220  8 0,340,356,220 -->
+<div class="flow" style="height:560px">
+<div class="node" style="left:0px; top:0px; width:356px; height:220px"><p class="ntitle">1 เอกสาร HR</p><p class="ndesc">ระเบียบจำลอง 15 ฉบับ 3 หมวด แยกเป็นหัวข้อและข้อย่อย</p></div>
+<div class="node" style="left:436px; top:0px; width:356px; height:220px"><p class="ntitle">2 ตรวจ PDPA</p><p class="ndesc">สแกนข้อมูลส่วนบุคคล ก่อนประมวลผล พบเฉพาะระดับต่ำ 2 จุด</p></div>
+<div class="node" style="left:872px; top:0px; width:356px; height:220px"><p class="ntitle">3 สกัดความสัมพันธ์</p><p class="ndesc">จับคำศัพท์ด้วย ontology และใช้ regex ดึงตัวเลข วันที่ และเงื่อนไข</p></div>
+<div class="node key" style="left:1308px; top:0px; width:356px; height:220px"><p class="ntitle">4 Knowledge Graph</p><p class="ndesc">604 โหนด 1,348 เส้นเชื่อม 22 ชนิดความสัมพันธ์</p></div>
+<div class="node" style="left:1308px; top:340px; width:356px; height:220px"><p class="ntitle">5 เลือกคำถาม</p><p class="ndesc">เลือก 300 จาก 375 ข้อ เน้นหัวข้อที่ยังไม่ถูกถาม ตามโควตาชนิดคำถาม</p></div>
+<div class="node" style="left:872px; top:340px; width:356px; height:220px"><p class="ntitle">6 เขียนเป็นภาษาไทย</p><p class="ndesc">ใช้แม่แบบ หรือให้ LLM เกลาเป็นภาษาพูด</p></div>
+<div class="node" style="left:436px; top:340px; width:356px; height:220px"><p class="ntitle">7 ชุดทดสอบ 300 ข้อ</p><p class="ndesc">ทุกข้อมีเฉลย เลขข้อที่เป็นหลักฐาน และเส้นทางในกราฟ</p></div>
+<div class="node" style="left:0px; top:340px; width:356px; height:220px"><p class="ntitle">8 ทดสอบและรายงาน</p><p class="ndesc">ส่งคำถามให้ chatbot วัดความถูกต้อง ความครอบคลุม แล้วออกรายงาน</p></div>
+<x-connector x1="356" y1="110" x2="436" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="792" y1="110" x2="872" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1228" y1="110" x2="1308" y2="110" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1486" y1="220" x2="1486" y2="340" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="1308" y1="450" x2="1228" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="872" y1="450" x2="792" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="436" y1="450" x2="356" y2="450" style="color:#8C95AA; border-width:3px"></x-connector>
+</div>
+<p class="small muted" style="margin-top:24px">เส้นฐานคือชุดเขียนเอง 60 ข้อ ทั้ง pipeline รันแบบ offline ได้ และกำหนด seed 42 ผลจึงทำซ้ำได้ ส่วน LLM ใช้เสริมในขั้นที่ 6</p>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ภาพรวมระบบ 8 ขั้น อ่านจากซ้ายไปขวาแถวบน แล้วย้อนกลับจากขวาไปซ้ายแถวล่าง
+เริ่มจากเอกสาร HR จำลอง ตรวจข้อมูลส่วนบุคคลก่อน แล้วสกัดความสัมพันธ์ ส่วนที่เปลี่ยนจากข้อเสนอคือ ตัวเลข วันที่ และเงื่อนไข ใช้ regex เสมอ เพราะแม่นกว่าให้ LLM อ่านตัวเลข
+ผลที่ได้คือกราฟ 604 โหนด 1,348 เส้นเชื่อม ซึ่งเป็นหัวใจของระบบ
+จากกราฟ ระบบสร้างคำถามตั้งต้น 375 ข้อ แล้วเลือก 300 ข้อ โดยให้น้ำหนักกับหัวข้อที่ยังไม่มีคำถาม และรักษาสัดส่วนชนิดคำถาม
+ขั้นที่ 6 จะใช้แม่แบบ หรือให้ LLM เกลาภาษาก็ได้ ทุกข้อเก็บเฉลย เลขข้อที่เป็นหลักฐาน และเส้นทางในกราฟ จึงตรวจย้อนกลับได้
+ทุกอย่างรันแบบ offline ได้ และกำหนด seed ไว้ รันซ้ำได้ผลเดิมทุกครั้ง</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ภาพรวมระบบ 8 ขั้น อ่านจากซ้ายไปขวาแถวบน แล้วย้อนกลับจากขวาไปซ้ายแถวล่าง
+เริ่มจากเอกสาร HR จำลอง ตรวจข้อมูลส่วนบุคคลก่อน แล้วสกัดความสัมพันธ์ ส่วนที่เปลี่ยนจากข้อเสนอคือ ตัวเลข วันที่ และเงื่อนไข ใช้ regex เสมอ เพราะแม่นกว่าให้ LLM อ่านตัวเลข
+ผลที่ได้คือกราฟ 604 โหนด 1,348 เส้นเชื่อม ซึ่งเป็นหัวใจของระบบ
+จากกราฟ ระบบสร้างคำถามตั้งต้น 375 ข้อ แล้วเลือก 300 ข้อ โดยให้น้ำหนักกับหัวข้อที่ยังไม่มีคำถาม และรักษาสัดส่วนชนิดคำถาม
+ขั้นที่ 6 จะใช้แม่แบบ หรือให้ LLM เกลาภาษาก็ได้ ทุกข้อเก็บเฉลย เลขข้อที่เป็นหลักฐาน และเส้นทางในกราฟ จึงตรวจย้อนกลับได้
+ทุกอย่างรันแบบ offline ได้ และกำหนด seed ไว้ รันซ้ำได้ผลเดิมทุกครั้ง</p>
+</div>
+<div class="slide-wrap" id="wrap-kg">
+<p class="slide-head">หน้า 8 · kg · ตัวอย่าง Knowledge Graph จากระเบียบการลาอุปสมบท</p>
+<section id="kg">
+<p class="eyebrow">องค์ประกอบ 06 · ส่วน B: ความรู้และการออกแบบ</p>
+<h2 class="title">ตัวอย่าง Knowledge Graph จากระเบียบการลาอุปสมบท</h2>
+<div style="display:flex; gap:48px">
+<!-- C 460,240,240,120  N1 0,0,340,120  N2 820,0,340,120  N3 0,240,340,120  N4 820,240,340,120  N5 0,480,340,120  N6 410,480,340,120  N7 820,480,340,120 -->
+<div class="kg" style="width:1160px; height:600px; flex:none">
+<div class="node center" style="left:460px; top:240px; width:240px; height:120px"><p class="ntitle">ลาอุปสมบท</p><p class="ndesc">HR-LV-03 ข้อ 3</p></div>
+<div class="node" style="left:0px; top:0px; width:340px; height:120px"><p class="ntitle">พนักงานชาย</p><p class="ndesc">ผู้มีสิทธิ์ ข้อ 3.1</p></div>
+<div class="node" style="left:820px; top:0px; width:340px; height:120px"><p class="ntitle">อายุงาน 2 ปีขึ้นไป</p><p class="ndesc">เงื่อนไข ข้อ 3.1</p></div>
+<div class="node" style="left:0px; top:240px; width:340px; height:120px"><p class="ntitle">15 วัน ได้รับค่าจ้าง</p><p class="ndesc">จำนวนวันลา ข้อ 3.1</p></div>
+<div class="node" style="left:820px; top:240px; width:340px; height:120px"><p class="ntitle">1 ครั้งตลอดอายุงาน</p><p class="ndesc">จำนวนครั้ง ข้อ 3.2</p></div>
+<div class="node hit" style="left:0px; top:480px; width:340px; height:120px"><p class="ntitle">หนังสือรับรองจากวัด</p><p class="ndesc">เอกสารที่ต้องแนบ ข้อ 3.3</p></div>
+<div class="node hit" style="left:410px; top:480px; width:340px; height:120px"><p class="ntitle">ยื่นล่วงหน้า 30 วัน</p><p class="ndesc">กำหนดยื่น ข้อ 3.3</p></div>
+<div class="node hit" style="left:820px; top:480px; width:340px; height:120px"><p class="ntitle">ผู้จัดการฝ่าย</p><p class="ndesc">ผู้อนุมัติ ข้อ 3.4</p></div>
+<x-connector x1="460" y1="260" x2="170" y2="120" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="700" y1="260" x2="990" y2="120" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="460" y1="300" x2="340" y2="300" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="700" y1="300" x2="820" y2="300" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="460" y1="340" x2="170" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="580" y1="360" x2="580" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="700" y1="340" x2="990" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
+</div>
+<div class="stack" style="width:456px; flex:none">
+<div class="grid2">
+<div class="stat"><p class="num">604</p><p class="small">โหนดทั้งกราฟ</p></div>
+<div class="stat"><p class="num">1,348</p><p class="small">เส้นเชื่อม 22 ชนิด</p></div>
+</div>
+<p class="small">47 เอนทิตีปรากฏข้ามเอกสาร ใช้สร้างคำถามแบบเชื่อมข้ามเอกสาร</p>
+<div class="panel tint">
+<p class="label">คำถามหลายขั้นจาก 3 เส้นทางสีน้ำเงิน</p>
+<p class="small strong">“หากต้องการลาบวช ต้องแนบเอกสารใด และต้องได้รับอนุมัติจากใคร และต้องยื่นล่วงหน้ากี่วัน คะ”</p>
+<p class="small">เฉลย: แนบหนังสือรับรองจากวัด ผู้จัดการฝ่ายอนุมัติ และยื่นล่วงหน้า 30 วัน</p>
+<p class="small muted">GE-0083 หลักฐาน HR-LV-03 ข้อ 3.3 และ 3.4</p>
+</div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>นี่คือส่วนหนึ่งของกราฟจริงในไฟล์ outputs/kg/graph.json
+โหนดกลางคือสิทธิ์ลาอุปสมบท เส้นเชื่อมแต่ละเส้นมีชนิด เช่น ผู้มีสิทธิ์ เงื่อนไข เอกสารที่ต้องแนบ กำหนดยื่น และผู้อนุมัติ และทุกโหนดจำได้ว่ามาจากข้อไหนของระเบียบ
+พอเดิน 3 เส้นทางสีน้ำเงินพร้อมกัน ก็ได้คำถามหลายขั้นแบบขั้นตอนการใช้สิทธิ์ ข้อ GE-0083 ซึ่งต้องตอบให้ครบทั้ง 3 ส่วนถึงจะนับว่าถูก
+ทั้งกราฟมี 604 โหนด 1,348 เส้นเชื่อม 22 ชนิด สกัดความสัมพันธ์เชิงความหมายได้ 398 รายการจาก 138 เอนทิตี
+และมี 47 เอนทิตีที่ปรากฏในหลายเอกสาร ซึ่งเป็นที่มาของคำถามแบบเชื่อมข้ามเอกสาร (bridge)</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+นี่คือส่วนหนึ่งของกราฟจริงในไฟล์ outputs/kg/graph.json
+โหนดกลางคือสิทธิ์ลาอุปสมบท เส้นเชื่อมแต่ละเส้นมีชนิด เช่น ผู้มีสิทธิ์ เงื่อนไข เอกสารที่ต้องแนบ กำหนดยื่น และผู้อนุมัติ และทุกโหนดจำได้ว่ามาจากข้อไหนของระเบียบ
+พอเดิน 3 เส้นทางสีน้ำเงินพร้อมกัน ก็ได้คำถามหลายขั้นแบบขั้นตอนการใช้สิทธิ์ ข้อ GE-0083 ซึ่งต้องตอบให้ครบทั้ง 3 ส่วนถึงจะนับว่าถูก
+ทั้งกราฟมี 604 โหนด 1,348 เส้นเชื่อม 22 ชนิด สกัดความสัมพันธ์เชิงความหมายได้ 398 รายการจาก 138 เอนทิตี
+และมี 47 เอนทิตีที่ปรากฏในหลายเอกสาร ซึ่งเป็นที่มาของคำถามแบบเชื่อมข้ามเอกสาร (bridge)</p>
+</div>
+<div class="slide-wrap" id="wrap-data">
+<p class="slide-head">หน้า 9 · data · ข้อมูลที่ใช้: ตามแผนและที่ใช้จริง</p>
+<section id="data">
+<p class="eyebrow">องค์ประกอบ 07 · ส่วน B: ความรู้และการออกแบบ</p>
+<h2 class="title">ข้อมูลที่ใช้: ตามแผนและที่ใช้จริง</h2>
+<table class="t">
+<tr class="head"><th style="width:19%">รายการ</th><th style="width:34%">ตามข้อเสนอ</th><th>ที่ใช้จริง</th></tr>
+<tr class="band"><td>แหล่งที่มา</td><td>เอกสารนโยบาย HR จำลอง/สาธารณะ ไม่ใช้ข้อมูลพนักงานจริง</td><td>ระเบียบจำลองของบริษัทสมมติ ทุกฉบับระบุว่าไม่ใช่นโยบายจริงขององค์กรใด</td></tr>
+<tr><td>ชนิดข้อมูล</td><td>เอกสารภาษาไทย (PDF/Word) และคำถาม-คำตอบ</td><td>Markdown แยกหัวข้อและข้อย่อย (ระบบอ่าน .docx และ .pdf ได้) และชุดเขียนเอง 60 ข้อ</td></tr>
+<tr class="band"><td>ปริมาณ</td><td>เอกสาร ~15–20 ไฟล์ (~200 หน้า) คำถามสังเคราะห์ ~300 ข้อ</td><td>15 ฉบับ 87 หัวข้อ 220 ข้อย่อย ได้คำถาม 300 ข้อ จากคำถามตั้งต้น 375 ข้อ</td></tr>
+<tr><td>การติดป้ายกำกับ</td><td>ทีม HR/QA 2 คน ตรวจคำถามสังเคราะห์แบบสุ่ม 20%</td><td>ชีตสุ่มแบบแบ่งชั้น 60 ข้อ (20%) ให้คะแนน 4 เกณฑ์ พร้อมคู่มือ รอผู้ประเมิน 2 คน</td></tr>
+<tr class="band"><td>ตรวจ PDPA</td><td>คัดกรองข้อมูลส่วนบุคคลตาม PDPA (องค์ประกอบ 09)</td><td>ไม่พบความเสี่ยงระดับสูงหรือปานกลาง พบระดับต่ำ 2 จุด</td></tr>
+<tr class="hl"><td>ส่วนขยาย</td><td>ไม่ได้อยู่ในแผน</td><td>บริษัทจำลอง: ระเบียบ 17 ฉบับ พนักงาน 26 คน 6 แผนก ใบลา 56 ใบ ชุดเขียนเอง 42 ข้อ</td></tr>
+</table>
+<p class="small muted" style="margin-top:28px">ชุดเขียนเอง 60 ข้อ จำลองแบบคำถามที่ทีม HR มักเขียนจาก FAQ ก่อนสรุปผลจริงควรแทนด้วยชุดที่ทีมเขียนจริง</p>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>เทียบแผนกับสิ่งที่ใช้จริงทีละแถว
+แหล่งข้อมูลเป็นระเบียบจำลองทั้งหมด ไม่มีข้อมูลพนักงานจริง
+ปริมาณใกล้แผน คือ 15 ฉบับ แต่สั้นกว่าเอกสารจริงที่ประมาณ 200 หน้า ระบบแตกเป็น 87 หัวข้อ 220 ข้อย่อย ถ้าไม่นับหัวข้อวัตถุประสงค์ จะเหลือ 72 หัวข้อ 205 ข้อย่อยที่ใช้วัดความครอบคลุม
+การติดป้ายกำกับ ระบบเตรียมชีตสุ่มแบบแบ่งชั้นตามหมวดและระดับไว้ 60 ข้อ หรือ 20% ตามแผน แต่ยังรอผู้ประเมิน 2 คน
+แถวสุดท้ายเป็นส่วนที่เพิ่มจากแผน คือบริษัทจำลองสำหรับแชทบอทสาธิต
+ข้อควรระวัง ชุดเขียนเอง 60 ข้อที่ใช้เป็นเส้นฐานก็เป็นชุดจำลอง ก่อนสรุปผลจริงควรใช้ชุดที่ทีม HR เขียนจริง</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+เทียบแผนกับสิ่งที่ใช้จริงทีละแถว
+แหล่งข้อมูลเป็นระเบียบจำลองทั้งหมด ไม่มีข้อมูลพนักงานจริง
+ปริมาณใกล้แผน คือ 15 ฉบับ แต่สั้นกว่าเอกสารจริงที่ประมาณ 200 หน้า ระบบแตกเป็น 87 หัวข้อ 220 ข้อย่อย ถ้าไม่นับหัวข้อวัตถุประสงค์ จะเหลือ 72 หัวข้อ 205 ข้อย่อยที่ใช้วัดความครอบคลุม
+การติดป้ายกำกับ ระบบเตรียมชีตสุ่มแบบแบ่งชั้นตามหมวดและระดับไว้ 60 ข้อ หรือ 20% ตามแผน แต่ยังรอผู้ประเมิน 2 คน
+แถวสุดท้ายเป็นส่วนที่เพิ่มจากแผน คือบริษัทจำลองสำหรับแชทบอทสาธิต
+ข้อควรระวัง ชุดเขียนเอง 60 ข้อที่ใช้เป็นเส้นฐานก็เป็นชุดจำลอง ก่อนสรุปผลจริงควรใช้ชุดที่ทีม HR เขียนจริง</p>
+</div>
+<div class="slide-wrap" id="wrap-coverage">
+<p class="slide-head">หน้า 10 · coverage · ผลวัตถุประสงค์ 1: ความครอบคลุมเนื้อหา</p>
+<section id="coverage">
+<p class="eyebrow">องค์ประกอบ 08 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">ผลวัตถุประสงค์ 1: ความครอบคลุมเนื้อหา</h2>
+<div class="bars">
+<div class="bar"><div><p class="name">ชุดเขียนเอง 60 ข้อ</p><p class="sub">40 จาก 72 หัวข้อ</p></div><div class="track"><div class="fill grey" style="width:500px"></div></div><p class="val">55.6%</p></div>
+<div class="bar"><div><p class="name">สุ่ม 60 ข้อจากชุดสังเคราะห์</p><p class="sub">เฉลี่ยสุ่ม 30 ครั้ง ช่วง 52.8–72.2%</p></div><div class="track"><div class="fill mid" style="width:565px"></div></div><p class="val">62.8%</p></div>
+<div class="bar"><div><p class="name">ระบบเลือก 60 ข้อ</p><p class="sub">เน้นหัวข้อที่ยังไม่ถูกถาม</p></div><div class="track"><div class="fill" style="width:887px"></div></div><p class="val">98.6%</p></div>
+<div class="bar"><div><p class="name">ชุดสังเคราะห์ 300 ข้อ</p><p class="sub">71 จาก 72 หัวข้อ</p></div><div class="track"><div class="fill" style="width:887px"></div></div><p class="val">98.6%</p></div>
+</div>
+<div class="grid2" style="margin-top:48px">
+<div class="panel tint"><p class="label">สิ่งที่ทำให้ต่าง</p><p class="lead">ระบบเลือก 60 ข้อได้ 98.6% ขณะที่สุ่ม 60 ข้อได้ 62.8% ข้อได้เปรียบจึงมาจากวิธีเลือก ไม่ใช่จำนวนข้อ</p></div>
+<div class="panel"><p class="label">ระดับข้อย่อย (205 ข้อ)</p><p class="lead">ชุดสังเคราะห์ 300 ข้อ ครอบคลุม 86.8% เทียบกับชุดเขียนเอง 25.9%</p></div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>วัตถุประสงค์ที่ 1 ผ่าน เป้าคือ 80% ของหัวข้อ ชุดสังเคราะห์ได้ 98.6% คือ 71 จาก 72 หัวข้อ
+หัวข้อเดียวที่ไม่ถูกถามคือ HR-WF-02 ข้อ 2 เรื่องผู้ได้รับความคุ้มครองประกันกลุ่ม
+แต่ถ้าเทียบแค่จำนวน ชุดสังเคราะห์มีตั้ง 300 ข้อ ผมจึงเทียบที่ 60 ข้อเท่ากันด้วย
+ถ้าสุ่ม 60 ข้อจากชุดสังเคราะห์ 30 รอบ ได้เฉลี่ย 62.8% ใกล้ชุดเขียนเอง
+แต่ถ้าให้ระบบเลือก 60 ข้อ โดยเน้นหัวข้อที่ยังไม่มีคำถาม ได้ 98.6% เท่ากับทั้งชุด
+ข้อสรุปคือ จุดแข็งอยู่ที่การใช้กราฟรู้ว่าส่วนไหนยังไม่ถูกถาม
+ระดับข้อย่อย ชุดสังเคราะห์ได้ 86.8% ชุดเขียนเองได้ 25.9%
+ถ้าแยกหมวด ชุดเขียนเองครอบคลุมหมวดเงินเดือนน้อยสุด 41.7% ส่วนชุดสังเคราะห์ได้ 100% 96.2% และ 100% ในหมวดลา สวัสดิการ และเงินเดือน</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+วัตถุประสงค์ที่ 1 ผ่าน เป้าคือ 80% ของหัวข้อ ชุดสังเคราะห์ได้ 98.6% คือ 71 จาก 72 หัวข้อ
+หัวข้อเดียวที่ไม่ถูกถามคือ HR-WF-02 ข้อ 2 เรื่องผู้ได้รับความคุ้มครองประกันกลุ่ม
+แต่ถ้าเทียบแค่จำนวน ชุดสังเคราะห์มีตั้ง 300 ข้อ ผมจึงเทียบที่ 60 ข้อเท่ากันด้วย
+ถ้าสุ่ม 60 ข้อจากชุดสังเคราะห์ 30 รอบ ได้เฉลี่ย 62.8% ใกล้ชุดเขียนเอง
+แต่ถ้าให้ระบบเลือก 60 ข้อ โดยเน้นหัวข้อที่ยังไม่มีคำถาม ได้ 98.6% เท่ากับทั้งชุด
+ข้อสรุปคือ จุดแข็งอยู่ที่การใช้กราฟรู้ว่าส่วนไหนยังไม่ถูกถาม
+ระดับข้อย่อย ชุดสังเคราะห์ได้ 86.8% ชุดเขียนเองได้ 25.9%
+ถ้าแยกหมวด ชุดเขียนเองครอบคลุมหมวดเงินเดือนน้อยสุด 41.7% ส่วนชุดสังเคราะห์ได้ 100% 96.2% และ 100% ในหมวดลา สวัสดิการ และเงินเดือน</p>
+</div>
+<div class="slide-wrap" id="wrap-weakspots">
+<p class="slide-head">หน้า 11 · weakspots · จุดอ่อนของ chatbot ที่ชุดสังเคราะห์เผยให้เห็น</p>
+<section id="weakspots">
+<p class="eyebrow">องค์ประกอบ 08 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">จุดอ่อนของ chatbot ที่ชุดสังเคราะห์เผยให้เห็น</h2>
+<div style="display:flex; gap:56px">
+<div class="bars narrow" style="width:1110px; flex:none">
+<p class="group">chatbot ต้นแบบตอบถูก แยกตามระดับคำถาม</p>
+<div class="bar"><p class="name">single-hop (171 ข้อ)</p><div class="track"><div class="fill" style="width:537px"></div></div><p class="val">95.9%</p></div>
+<div class="bar"><p class="name">multi-hop (129 ข้อ)</p><div class="track"><div class="fill" style="width:304px"></div></div><p class="val">54.3%</p></div>
+<p class="group" style="margin-top:20px">แยกชนิดของ multi-hop</p>
+<div class="bar"><p class="name">เปรียบเทียบ (48 ข้อ)</p><div class="track"><div class="fill" style="width:234px"></div></div><p class="val">41.7%</p></div>
+<div class="bar"><p class="name">รวบรวมรายการ (12 ข้อ)</p><div class="track"><div class="fill" style="width:234px"></div></div><p class="val">41.7%</p></div>
+<div class="bar"><p class="name">เชื่อมข้ามเอกสาร (58 ข้อ)</p><div class="track"><div class="fill" style="width:348px"></div></div><p class="val">62.1%</p></div>
+<div class="bar"><p class="name">ขั้นตอนการใช้สิทธิ์ (11 ข้อ)</p><div class="track"><div class="fill" style="width:458px"></div></div><p class="val">81.8%</p></div>
+</div>
+<div class="panel" style="width:498px; flex:none; gap:18px">
+<p class="label">ทำไมชุดเขียนเองมองไม่เห็นจุดนี้</p>
+<p class="small">มีคำถาม multi-hop เพียง 3 จาก 60 ข้อ และ chatbot ตอบผิดทั้ง 3 ข้อ</p>
+<p class="small">ชุดเขียนเองใช้ภาษาพูด เช่น “ลาพักร้อน” “โอที” chatbot แบบ BM25 จึงตอบถูกเพียง 46.7%</p>
+<p class="small">คำถามแม่แบบใช้คำซ้ำกับเอกสาร 85.6% (ชุดเขียนเอง 61.8%) คะแนน single-hop จึงอาจสูงเกินจริง</p>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>หน้านี้ตอบว่าชุดทดสอบที่ครอบคลุมกว่ามีประโยชน์อย่างไร
+chatbot ต้นแบบ ค้นด้วย BM25 แล้วดึงข้อความมาตอบ ตอบคำถามขั้นเดียวถูก 95.9% แต่คำถามหลายขั้นถูกแค่ 54.3%
+ที่แย่สุดคือคำถามเปรียบเทียบและรวบรวมรายการ ถูกแค่ 41.7%
+จุดนี้ชุดเขียนเองมองไม่เห็น เพราะมีคำถามหลายขั้นแค่ 3 ข้อ ซึ่ง chatbot ตอบผิดทั้งหมด
+แต่ต้องระวังอีกด้าน คำถามแม่แบบใช้คำเดียวกับเอกสารถึง 85.6% ทำให้ BM25 ค้นเจอง่าย คะแนนขั้นเดียวจึงอาจสูงเกินจริง
+ส่วนชุดเขียนเองใช้ภาษาพูด chatbot จึงตอบถูกแค่ 46.7%
+นี่คือเหตุผลที่หน้าถัดไปผมลองให้ LLM เกลาคำถามให้เป็นภาษาพูด</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+หน้านี้ตอบว่าชุดทดสอบที่ครอบคลุมกว่ามีประโยชน์อย่างไร
+chatbot ต้นแบบ ค้นด้วย BM25 แล้วดึงข้อความมาตอบ ตอบคำถามขั้นเดียวถูก 95.9% แต่คำถามหลายขั้นถูกแค่ 54.3%
+ที่แย่สุดคือคำถามเปรียบเทียบและรวบรวมรายการ ถูกแค่ 41.7%
+จุดนี้ชุดเขียนเองมองไม่เห็น เพราะมีคำถามหลายขั้นแค่ 3 ข้อ ซึ่ง chatbot ตอบผิดทั้งหมด
+แต่ต้องระวังอีกด้าน คำถามแม่แบบใช้คำเดียวกับเอกสารถึง 85.6% ทำให้ BM25 ค้นเจอง่าย คะแนนขั้นเดียวจึงอาจสูงเกินจริง
+ส่วนชุดเขียนเองใช้ภาษาพูด chatbot จึงตอบถูกแค่ 46.7%
+นี่คือเหตุผลที่หน้าถัดไปผมลองให้ LLM เกลาคำถามให้เป็นภาษาพูด</p>
+</div>
+<div class="slide-wrap" id="wrap-rephrase">
+<p class="slide-head">หน้า 12 · rephrase · ผลการให้ LLM บนเครื่องเกลาคำถาม</p>
+<section id="rephrase">
+<p class="eyebrow">องค์ประกอบ 08 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">ผลการให้ LLM บนเครื่องเกลาคำถาม</h2>
+<div style="display:flex; gap:48px">
+<div class="stack" style="width:1000px; flex:none">
+<p class="label">Typhoon 2.1 Gemma3 12B บน RTX 5070 Ti เกลาคำถาม 300 ข้อในราว 5 นาที</p>
+<table class="t">
+<tr class="head"><th style="width:34%">ตัวชี้วัด</th><th style="width:22%; text-align:right">แม่แบบ</th><th style="width:22%; text-align:right">LLM เกลา</th><th style="text-align:right">ชุดเขียนเอง</th></tr>
+<tr class="hl"><td>คำในคำถามซ้ำกับเอกสาร</td><td>85.6%</td><td>61.5%</td><td>61.8%</td></tr>
+<tr><td>chatbot ตอบถูกรวม</td><td>78.0%</td><td>60.0%</td><td>46.7%</td></tr>
+<tr class="band"><td>ตอบถูก single-hop</td><td>95.9%</td><td>81.3%</td><td>49.1%</td></tr>
+<tr><td>ตอบถูก multi-hop</td><td>54.3%</td><td>31.8%</td><td>0% (3 ข้อ)</td></tr>
+<tr class="band"><td>ความครอบคลุมหัวข้อ</td><td>98.6%</td><td>98.6%</td><td>55.6%</td></tr>
+</table>
+<div class="panel dark">
+<p class="label">ข้อสรุป</p>
+<p class="lead">ภาษาใกล้คนพิมพ์จริงขึ้น แต่บางข้อความหมายเพี้ยน ตัวเลข 60% จึงยังสรุปไม่ได้ ต้องให้ผู้เชี่ยวชาญตรวจก่อนใช้</p>
+</div>
+</div>
+<div class="stack" style="width:616px; flex:none">
+<div class="panel outline">
+<p class="label">GE-0028 ประเภทการลาเปลี่ยน</p>
+<p class="small">แม่แบบ: …มีสิทธิ์<b>ลากิจธุระ</b>โดยได้รับค่าจ้างได้ปีละกี่วันทำการ</p>
+<p class="small">LLM: …พนักงานสามารถ<b>ลาพักผ่อน</b>ได้กี่วันทำการ โดยที่ยังได้รับค่าจ้าง?</p>
+</div>
+<div class="panel outline">
+<p class="label">GE-0017 เงื่อนไขเปลี่ยน</p>
+<p class="small">แม่แบบ: การลาป่วย<b>ตั้งแต่ 3 วันทำการ</b>ติดต่อกันขึ้นไปต้องแนบเอกสารใด</p>
+<p class="small">LLM: ถ้าฉันลาป่วยติดต่อกัน<b>เกิน 3 วันทำการ</b> ต้องทำยังไงบ้างคะ?</p>
+</div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>จากหน้าที่แล้ว คำถามแม่แบบใช้คำเหมือนเอกสารมากเกินไป ผมจึงให้ Typhoon 12B ที่รันบนการ์ดจอของเครื่องเกลาคำถามทั้ง 300 ข้อ ใช้เวลาราว 5 นาที เรียกโมเดล 300 ครั้ง ไม่มีค่าใช้จ่าย
+ผลแรก คำที่ซ้ำกับเอกสารลดจาก 85.6% เหลือ 61.5% ใกล้ชุดที่คนเขียนที่ 61.8% แปลว่าภาษาใกล้คนพิมพ์จริงขึ้น
+ผลที่สอง chatbot ตอบถูกลดจาก 78% เหลือ 60% ซึ่งน่าจะสะท้อนความยากจริงมากขึ้น ส่วนความครอบคลุมยังเท่าเดิม
+แต่ผมเปิดดูรายข้อแล้วพบว่าบางข้อความหมายเพี้ยน เช่น GE-0028 คำถามเปลี่ยนจากลากิจเป็นลาพักผ่อน แต่เฉลยยังเป็นลากิจ 3 วัน และ GE-0017 เปลี่ยนจากตั้งแต่ 3 วันเป็นเกิน 3 วัน
+ดังนั้นตัวเลข 60% ยังสรุปไม่ได้ว่า chatbot แย่ลงเท่าไร ส่วนหนึ่งอาจมาจากคำถามที่เพี้ยนเอง ต้องให้ผู้เชี่ยวชาญตรวจก่อนอนุมัติชุดนี้</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+จากหน้าที่แล้ว คำถามแม่แบบใช้คำเหมือนเอกสารมากเกินไป ผมจึงให้ Typhoon 12B ที่รันบนการ์ดจอของเครื่องเกลาคำถามทั้ง 300 ข้อ ใช้เวลาราว 5 นาที เรียกโมเดล 300 ครั้ง ไม่มีค่าใช้จ่าย
+ผลแรก คำที่ซ้ำกับเอกสารลดจาก 85.6% เหลือ 61.5% ใกล้ชุดที่คนเขียนที่ 61.8% แปลว่าภาษาใกล้คนพิมพ์จริงขึ้น
+ผลที่สอง chatbot ตอบถูกลดจาก 78% เหลือ 60% ซึ่งน่าจะสะท้อนความยากจริงมากขึ้น ส่วนความครอบคลุมยังเท่าเดิม
+แต่ผมเปิดดูรายข้อแล้วพบว่าบางข้อความหมายเพี้ยน เช่น GE-0028 คำถามเปลี่ยนจากลากิจเป็นลาพักผ่อน แต่เฉลยยังเป็นลากิจ 3 วัน และ GE-0017 เปลี่ยนจากตั้งแต่ 3 วันเป็นเกิน 3 วัน
+ดังนั้นตัวเลข 60% ยังสรุปไม่ได้ว่า chatbot แย่ลงเท่าไร ส่วนหนึ่งอาจมาจากคำถามที่เพี้ยนเอง ต้องให้ผู้เชี่ยวชาญตรวจก่อนอนุมัติชุดนี้</p>
+</div>
+<div class="slide-wrap" id="wrap-obj23">
+<p class="slide-head">หน้า 13 · obj23 · ผลวัตถุประสงค์ 2 และ 3</p>
+<section id="obj23">
+<p class="eyebrow">องค์ประกอบ 08 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">ผลวัตถุประสงค์ 2 และ 3</h2>
+<div class="grid2">
+<div class="panel" style="gap:14px">
+<p class="label">วัตถุประสงค์ 2: ความเห็นตรงกับผู้เชี่ยวชาญ (κ ≥ 0.6)</p>
+<p class="num" style="color:var(--amber)">รอผล</p>
+<p class="pill wait">รอผู้ประเมิน 2 คน</p>
+<p class="small">ชีตสุ่มแบบแบ่งชั้น 60 ข้อ (20%) ให้ 1/0 แยกกันใน 4 เกณฑ์: ถูกต้อง ตอบได้จากเอกสาร เป็นธรรมชาติ ใช้งานได้</p>
+<p class="small">รายงาน Cohen’s κ พร้อมช่วงความเชื่อมั่น 95% คู่กับ PABAK และ Gwet’s AC1</p>
+<p class="small">ตัวอย่าง kappa paradox: เห็นตรงกัน 58 จาก 60 ข้อ อาจได้ κ ≈ 0 ขณะที่ AC1 ≈ 0.97</p>
+<p class="small muted">ผลตรวจเบื้องต้นจาก LLM ไม่ใส่ในชีตผู้เชี่ยวชาญ เพื่อไม่ชี้นำ</p>
+</div>
+<div class="panel" style="gap:14px">
+<p class="label">วัตถุประสงค์ 3: ลดเวลาและต้นทุน (≥ 50%)</p>
+<p class="num">~94%</p>
+<p class="pill wait">ผ่านตามค่าประมาณ</p>
+<div class="grid2" style="margin-top:6px">
+<div class="stat"><p class="num" style="color:var(--muted)">32 ชม.</p><p class="small">เขียนเองตามที่ประเมินในข้อเสนอ (~4 วันทำงาน)</p></div>
+<div class="stat"><p class="num">2 ชม.</p><p class="small">ประมวลผล 0.78 วินาที และตรวจ 60 ข้อ ข้อละ 2 นาที</p></div>
+</div>
+<p class="small">ถ้าใช้ LLM เกลาเพิ่ม รวม 2.09 ชม. ยังลดได้ 93.5%</p>
+<p class="small muted">เวลาตรวจข้อละ 2 นาทีเป็นค่าสมมติ จะใช้เวลาจริงที่ผู้ประเมินกรอกในชีตแทน</p>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>วัตถุประสงค์ที่ 2 ยังรอผล ระบบเตรียมชีตสุ่ม 60 ข้อ แบ่งชั้นตามหมวดและระดับ ผู้เชี่ยวชาญ 2 คนให้คะแนน 1 หรือ 0 แยกกันใน 4 เกณฑ์
+พอได้คะแนนแล้ว คำสั่ง kappa จะคำนวณ Cohen’s kappa ต่อเกณฑ์ พร้อมช่วงความเชื่อมั่นแบบ bootstrap
+ผมรายงาน PABAK และ AC1 คู่กันด้วย เพราะถ้าคำถามเกือบทุกข้อผ่าน kappa อาจต่ำผิดปกติ ตัวอย่างบนสไลด์เป็นตัวเลขสมมติเพื่ออธิบายปรากฏการณ์นี้ ไม่ใช่ผลจริง
+ระบบไม่สร้างคะแนนผู้เชี่ยวชาญเอง ค่า kappa จึงว่างจนกว่าจะมีคนให้คะแนนจริง
+วัตถุประสงค์ที่ 3 ลดเวลาได้ราว 94% จาก 32 ชั่วโมงเหลือ 2 ชั่วโมง แต่เวลาตรวจข้อละ 2 นาทีเป็นค่าสมมติ จึงเขียนว่าผ่านตามค่าประมาณ และจะใช้เวลาจริงจากชีตผู้ประเมินแทน</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+วัตถุประสงค์ที่ 2 ยังรอผล ระบบเตรียมชีตสุ่ม 60 ข้อ แบ่งชั้นตามหมวดและระดับ ผู้เชี่ยวชาญ 2 คนให้คะแนน 1 หรือ 0 แยกกันใน 4 เกณฑ์
+พอได้คะแนนแล้ว คำสั่ง kappa จะคำนวณ Cohen’s kappa ต่อเกณฑ์ พร้อมช่วงความเชื่อมั่นแบบ bootstrap
+ผมรายงาน PABAK และ AC1 คู่กันด้วย เพราะถ้าคำถามเกือบทุกข้อผ่าน kappa อาจต่ำผิดปกติ ตัวอย่างบนสไลด์เป็นตัวเลขสมมติเพื่ออธิบายปรากฏการณ์นี้ ไม่ใช่ผลจริง
+ระบบไม่สร้างคะแนนผู้เชี่ยวชาญเอง ค่า kappa จึงว่างจนกว่าจะมีคนให้คะแนนจริง
+วัตถุประสงค์ที่ 3 ลดเวลาได้ราว 94% จาก 32 ชั่วโมงเหลือ 2 ชั่วโมง แต่เวลาตรวจข้อละ 2 นาทีเป็นค่าสมมติ จึงเขียนว่าผ่านตามค่าประมาณ และจะใช้เวลาจริงจากชีตผู้ประเมินแทน</p>
+</div>
+<div class="slide-wrap" id="wrap-demo">
+<p class="slide-head">หน้า 14 · demo · ต่อ GraphEval-TH เข้ากับแชทบอท HR อีกตัวผ่าน HTTP แล้วให้ตรวจทุกคำตอบ</p>
+<section id="demo" class="accent">
+<p class="eyebrow">ส่วนขยาย · สาธิตระบบ</p>
+<p class="statement" style="width:1400px">ต่อ GraphEval-TH เข้ากับแชทบอท HR อีกตัวผ่าน HTTP แล้วให้ตรวจทุกคำตอบ</p>
+<p class="lead" style="margin-top:32px; width:1400px">บริษัทจำลอง พนักงาน 26 คน ระเบียบ 17 ฉบับ ชุดทดสอบ 530 ข้อ</p>
+<aside>ส่วนที่เพิ่มจากข้อเสนอ คือแสดงว่า GraphEval-TH ใช้กับ chatbot ตัวอื่นได้จริง ไม่ใช่แค่ chatbot ต้นแบบของตัวเอง
+ผมสร้างแชทบอท HR ของบริษัทจำลองที่มีพนักงาน 26 คน ระเบียบ 17 ฉบับ ตอบได้ทั้งคำถามทั่วไปและคำถามรายบุคคล เช่น ผมเหลือวันลาพักร้อนกี่วัน
+GraphEval-TH ต่อกับบอทผ่าน HTTP สร้างชุดทดสอบจากกราฟของบริษัทนี้ แล้วตรวจคำตอบของบอททีละข้อ
+(ถ้าสาธิตสด เปิด python -m hrbot แล้วเข้า http://127.0.0.1:8000 ตามลำดับใน docs/demo_script.md)</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ส่วนที่เพิ่มจากข้อเสนอ คือแสดงว่า GraphEval-TH ใช้กับ chatbot ตัวอื่นได้จริง ไม่ใช่แค่ chatbot ต้นแบบของตัวเอง
+ผมสร้างแชทบอท HR ของบริษัทจำลองที่มีพนักงาน 26 คน ระเบียบ 17 ฉบับ ตอบได้ทั้งคำถามทั่วไปและคำถามรายบุคคล เช่น ผมเหลือวันลาพักร้อนกี่วัน
+GraphEval-TH ต่อกับบอทผ่าน HTTP สร้างชุดทดสอบจากกราฟของบริษัทนี้ แล้วตรวจคำตอบของบอททีละข้อ
+(ถ้าสาธิตสด เปิด python -m hrbot แล้วเข้า http://127.0.0.1:8000 ตามลำดับใน docs/demo_script.md)</p>
+</div>
+<div class="slide-wrap" id="wrap-modes">
+<p class="slide-head">หน้า 15 · modes · แชทบอท HR สาธิต 2 โหมด</p>
+<section id="modes">
+<p class="eyebrow">ส่วนขยาย · สาธิตระบบ</p>
+<h2 class="title">แชทบอท HR สาธิต 2 โหมด</h2>
+<div style="display:flex; gap:48px; align-items:flex-start">
+<img src="assets/modes-connected.png" alt="หน้าจอแชทบอท HR ในโหมดเชื่อม GraphEval-TH ตอบว่าเหลือวันลาพักผ่อน 4 วันทำการ มีตราประทับผ่าน และคำตอบที่ถูกตามค่าที่คำนวณจาก KG" class="shot" style="width:1080px; height:489px; object-fit:contain; flex:none">
+<div class="stack" style="width:536px; flex:none">
+<div class="panel outline"><h3>โหมดธรรมดา</h3><p class="small">ตอบวันลาคงเหลือ วันหยุดของฉัน คำนวณวันลา ยื่นและอนุมัติใบลา จากข้อมูลพนักงานจำลองและระเบียบ 17 ฉบับ พร้อมอ้างเลขข้อ</p></div>
+<div class="panel tint"><h3>โหมดเชื่อม GraphEval-TH</h3><p class="small">ทุกคำตอบถูกตรวจกับค่าที่คำนวณจาก KG และข้อมูลพนักงาน แล้วติดตราผ่านหรือไม่ผ่าน พร้อมคำตอบที่ถูกและหลักฐาน</p></div>
+<p class="small muted">ในภาพ: บอทตอบเหลือ 4 วันทำการ ตรงกับค่าที่ GraphEval-TH คำนวณเอง คือสิทธิ์ 8 วัน ใช้ไป 4 วัน</p>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>แชทบอทสลับได้ 2 โหมดที่มุมขวาบน
+โหมดธรรมดาคือแชทบอทอย่างเดียว ตอบเรื่องวันลาและวันหยุดของแต่ละคน และค้นระเบียบด้วย RAG
+โหมดเชื่อม GraphEval-TH ทุกคำตอบจะถูกส่งไปตรวจ ระบบคำนวณคำตอบที่ถูกเองจากกราฟของระเบียบกับข้อมูลพนักงาน โดยไม่ใช้โค้ดของบอท แล้วติดตราผ่านหรือไม่ผ่าน
+ตัวอย่างในภาพ พนักงานถามว่าเหลือวันลาพักร้อนกี่วัน บอทตอบ 4 วัน GraphEval-TH คำนวณได้ตรงกัน คือสิทธิ์ 8 วัน ลบที่ใช้ไป 4 วัน จึงขึ้นผ่าน
+ทั้งสองโหมดเลือกได้ว่าจะให้บอทตอบด้วยระบบกฎ หรือให้ LLM เรียบเรียงคำตอบ</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+แชทบอทสลับได้ 2 โหมดที่มุมขวาบน
+โหมดธรรมดาคือแชทบอทอย่างเดียว ตอบเรื่องวันลาและวันหยุดของแต่ละคน และค้นระเบียบด้วย RAG
+โหมดเชื่อม GraphEval-TH ทุกคำตอบจะถูกส่งไปตรวจ ระบบคำนวณคำตอบที่ถูกเองจากกราฟของระเบียบกับข้อมูลพนักงาน โดยไม่ใช้โค้ดของบอท แล้วติดตราผ่านหรือไม่ผ่าน
+ตัวอย่างในภาพ พนักงานถามว่าเหลือวันลาพักร้อนกี่วัน บอทตอบ 4 วัน GraphEval-TH คำนวณได้ตรงกัน คือสิทธิ์ 8 วัน ลบที่ใช้ไป 4 วัน จึงขึ้นผ่าน
+ทั้งสองโหมดเลือกได้ว่าจะให้บอทตอบด้วยระบบกฎ หรือให้ LLM เรียบเรียงคำตอบ</p>
+</div>
+<div class="slide-wrap" id="wrap-botrun">
+<p class="slide-head">หน้า 16 · botrun · ยิงชุดทดสอบใส่แชทบอทผ่าน HTTP</p>
+<section id="botrun">
+<p class="eyebrow">ส่วนขยาย · สาธิตระบบ</p>
+<h2 class="title">ยิงชุดทดสอบใส่แชทบอทผ่าน HTTP</h2>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<img src="assets/botrun-scores.png" alt="แผงผลการยิงชุดทดสอบ single-hop 100% multi-hop 72.7% รายบุคคล 85.7% และแถบผลรายเรื่อง วงเงิน OPD คงเหลือ อัตราเงินสมทบ PVD และเบี้ยขยันเดือนนี้ได้ 0" class="shot" style="width:560px; height:567px; object-fit:contain; flex:none">
+<div class="stack" style="width:1048px; flex:none">
+<table class="t">
+<tr class="head"><th style="width:56%">ชุดทดสอบ</th><th style="width:20%; text-align:right">จำนวนข้อ</th><th style="text-align:right">ตอบถูก</th></tr>
+<tr class="band"><td>สังเคราะห์ single-hop</td><td>102</td><td>100%</td></tr>
+<tr><td>สังเคราะห์ multi-hop</td><td>99</td><td>72.7%</td></tr>
+<tr class="band"><td>คำถามรายบุคคล (persona)</td><td>329</td><td>85.7%</td></tr>
+<tr><td>ชุดเขียนเอง (ภาษาพูด)</td><td>42</td><td>95.2%</td></tr>
+</table>
+<p class="small muted">ยิงชุดสังเคราะห์และรายบุคคลรวม 530 ข้อ ใช้เวลาราว 1.1 วินาที เมื่อบอทตอบด้วยระบบกฎ</p>
+<div class="grid2">
+<div class="panel tint"><p class="label">ชุดเขียนเองดูดีเกินจริง</p><p class="small">ตอบถูก 95.2% แต่ครอบคลุมหัวข้อของระเบียบเพียง 38.6% เทียบกับชุดสังเคราะห์ 98.6%</p></div>
+<div class="panel outline"><p class="label">จุดที่บอทยังตอบไม่ได้</p><p class="small">วงเงิน OPD คงเหลือ 0/22 อัตราเงินสมทบ PVD 0/14 เบี้ยขยันเดือนนี้ 0/11 เพราะบอทยังไม่ดึงข้อมูลรายบุคคลเรื่องนี้</p></div>
+</div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ในแท็บ GraphEval-TH กดปุ่มยิงชุดทดสอบใส่บอท ระบบจะส่งคำถามให้บอทผ่าน HTTP แล้วตัดสินด้วยข้อเท็จจริงสำคัญที่ต้องอยู่ในคำตอบ
+คำถามรายบุคคลมี 21 แบบ ใช้กับพนักงานทุกคนที่เข้าเงื่อนไข รวม 329 ข้อ และเฉลยคำนวณจากกราฟกับข้อมูลพนักงานเอง
+ถ้าดูแค่ชุดเขียนเอง บอทได้ 95.2% ดูดีมาก แต่ชุดนี้ครอบคลุมหัวข้อของระเบียบแค่ 38.6%
+ชุดจาก GraphEval-TH พบว่า multi-hop ได้ 72.7% และมีคำถามรายบุคคล 3 เรื่องที่บอทตอบไม่ได้เลย คือวงเงิน OPD คงเหลือ อัตราเงินสมทบ PVD และเบี้ยขยัน เพราะบอทยังไม่ได้ดึงข้อมูลรายบุคคลเรื่องเหล่านี้
+นี่คือสิ่งที่ทีมพัฒนาเอาไปแก้ต่อได้ทันที</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ในแท็บ GraphEval-TH กดปุ่มยิงชุดทดสอบใส่บอท ระบบจะส่งคำถามให้บอทผ่าน HTTP แล้วตัดสินด้วยข้อเท็จจริงสำคัญที่ต้องอยู่ในคำตอบ
+คำถามรายบุคคลมี 21 แบบ ใช้กับพนักงานทุกคนที่เข้าเงื่อนไข รวม 329 ข้อ และเฉลยคำนวณจากกราฟกับข้อมูลพนักงานเอง
+ถ้าดูแค่ชุดเขียนเอง บอทได้ 95.2% ดูดีมาก แต่ชุดนี้ครอบคลุมหัวข้อของระเบียบแค่ 38.6%
+ชุดจาก GraphEval-TH พบว่า multi-hop ได้ 72.7% และมีคำถามรายบุคคล 3 เรื่องที่บอทตอบไม่ได้เลย คือวงเงิน OPD คงเหลือ อัตราเงินสมทบ PVD และเบี้ยขยัน เพราะบอทยังไม่ได้ดึงข้อมูลรายบุคคลเรื่องเหล่านี้
+นี่คือสิ่งที่ทีมพัฒนาเอาไปแก้ต่อได้ทันที</p>
+</div>
+<div class="slide-wrap" id="wrap-bugs">
+<p class="slide-head">หน้า 17 · bugs · เปิดบั๊กจำลอง แล้วดูว่า GraphEval-TH จับได้ไหม</p>
+<section id="bugs">
+<p class="eyebrow">ส่วนขยาย · สาธิตระบบ</p>
+<h2 class="title">เปิดบั๊กจำลอง แล้วดูว่า GraphEval-TH จับได้ไหม</h2>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<img src="assets/bugs-tenure.png" alt="คำตอบของบอทว่าเหลือวันลาพักผ่อน 4 วันทำการ มีตราประทับไม่ผ่าน และ GraphEval-TH บอกว่าควรเหลือ 2 วันทำการ เพราะอายุงาน 2 ปี 11 เดือน ได้สิทธิ์ 6 วัน" class="shot" style="width:980px; height:533px; object-fit:contain; flex:none">
+<div class="stack" style="width:628px; flex:none">
+<p class="label">ยิงคำถามรายบุคคล 329 ข้อซ้ำ หลังเปิดบั๊ก</p>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none">85.7%</p><p>บอทปกติ</p></div>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none; color:var(--amber)">81.2%</p><p>บั๊กอายุงาน: สิทธิ์และวันลาคงเหลือผิด 7 คน</p></div>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none; color:var(--amber)">77.8%</p><p>บั๊กปฏิทิน: นับวันลาของพนักงานกะ วันเสาร์ และวันหยุดผิด</p></div>
+<div class="panel tint"><p class="small">ในภาพ: บอทนับอายุงาน 2 ปี 11 เดือนเป็น 3 ปี จึงตอบเหลือ 4 วัน GraphEval-TH ขึ้นไม่ผ่าน พร้อมคำตอบที่ถูกคือ 2 วัน และข้อระเบียบที่ใช้</p></div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>เพื่อพิสูจน์ว่าระบบตรวจจับความผิดพลาดได้จริง ผมใส่บั๊กจำลองไว้ในบอท 2 แบบ ปิดไว้เป็นค่าเริ่มต้น เปิดได้จากเครื่องมือผู้นำเสนอ
+บั๊กอายุงาน ทำให้นับอายุงานผิด ตัวอย่างในภาพ พนักงานอายุงาน 2 ปี 11 เดือน ควรได้สิทธิ์ 6 วัน แต่บอทนับเป็น 3 ปี ให้สิทธิ์ 8 วัน จึงตอบว่าเหลือ 4 วัน แทนที่จะเป็น 2 วัน
+GraphEval-TH ขึ้นไม่ผ่านทันที พร้อมบอกคำตอบที่ถูกและข้อระเบียบที่ใช้คำนวณ
+พอยิงชุดรายบุคคลทั้ง 329 ข้อซ้ำ คะแนนลดจาก 85.7% เป็น 81.2% และชี้ได้ว่าผิด 7 คน
+บั๊กปฏิทิน นับวันลาของพนักงานกะ วันเสาร์ และวันหยุดผิด คะแนนลดเหลือ 77.8%</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+เพื่อพิสูจน์ว่าระบบตรวจจับความผิดพลาดได้จริง ผมใส่บั๊กจำลองไว้ในบอท 2 แบบ ปิดไว้เป็นค่าเริ่มต้น เปิดได้จากเครื่องมือผู้นำเสนอ
+บั๊กอายุงาน ทำให้นับอายุงานผิด ตัวอย่างในภาพ พนักงานอายุงาน 2 ปี 11 เดือน ควรได้สิทธิ์ 6 วัน แต่บอทนับเป็น 3 ปี ให้สิทธิ์ 8 วัน จึงตอบว่าเหลือ 4 วัน แทนที่จะเป็น 2 วัน
+GraphEval-TH ขึ้นไม่ผ่านทันที พร้อมบอกคำตอบที่ถูกและข้อระเบียบที่ใช้คำนวณ
+พอยิงชุดรายบุคคลทั้ง 329 ข้อซ้ำ คะแนนลดจาก 85.7% เป็น 81.2% และชี้ได้ว่าผิด 7 คน
+บั๊กปฏิทิน นับวันลาของพนักงานกะ วันเสาร์ และวันหยุดผิด คะแนนลดเหลือ 77.8%</p>
+</div>
+<div class="slide-wrap" id="wrap-localllm">
+<p class="slide-head">หน้า 18 · localllm · รัน LLM ภาษาไทยบนการ์ดจอของเครื่อง</p>
+<section id="localllm">
+<p class="eyebrow">ส่วนขยาย · LLM บนเครื่อง</p>
+<h2 class="title">รัน LLM ภาษาไทยบนการ์ดจอของเครื่อง</h2>
+<table class="t">
+<tr class="head"><th style="width:31%">โมเดล Typhoon บน Ollama</th><th style="width:21%; text-align:right">ไฟล์ / ใช้ VRAM</th><th style="width:22%; text-align:right">เรียกตอนยังไม่โหลด</th><th style="text-align:right">เรียกตอนโหลดค้างไว้</th></tr>
+<tr class="band"><td>Typhoon 2.5 Qwen3 4B</td><td>2.5 / 3.9 GB</td><td>3.0 วินาที</td><td>0.2 วินาที (210 token/s)</td></tr>
+<tr><td>Typhoon 2.1 Gemma3 12B</td><td>7.8 / 8.7 GB</td><td>4.3 วินาที</td><td>0.5–0.7 วินาที (~89 token/s)</td></tr>
+</table>
+<p class="small muted" style="margin-top:16px">RTX 5070 Ti 16 GB ทำงานบน GPU 100% เมื่อโหลด 12B ใช้หน่วยความจำการ์ด 11,231 จาก 16,303 MiB วัดเมื่อ 25 พ.ย. 2569</p>
+<div class="grid3" style="margin-top:36px">
+<div class="panel tint"><h3>เกลาคำถามเป็นภาษาพูด</h3><p class="small">ใช้ 12B เกลาคำถามทั้ง 300 ข้อในราว 5 นาที ไม่มีค่าใช้จ่ายต่อครั้ง</p></div>
+<div class="panel tint"><h3>แชทบอทโหมด LLM</h3><p class="small">ระบบกฎยังคำนวณตัวเลข LLM แค่เรียบเรียงคำตอบ ถ้าเขียนตัวเลขที่ไม่มีในข้อมูล จะแสดงคำตอบจากระบบกฎแทน</p></div>
+<div class="panel tint"><h3>ข้อมูลไม่ออกนอกเครื่อง</h3><p class="small">ไม่ต้องมี API key ตอนนำเสนอไม่ต้องพึ่งอินเทอร์เน็ต และการยื่นหรืออนุมัติใบลาไม่ผ่าน LLM</p></div>
+</div>
+<p class="small muted" style="margin-top:28px">ปัญหาที่พบและแก้แล้ว: 12B ใช้ format json บน Ollama รุ่นนี้ไม่ได้ ระบบจึงลองใหม่โดยไม่ส่ง format และต้องปิดโหมดคิด (think: false)</p>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>ข้อจำกัดในข้อเสนอคือ API ของ LLM มีโควตา ผมจึงรันโมเดลภาษาไทย Typhoon บนการ์ดจอ RTX 5070 Ti ของเครื่องผ่าน Ollama
+วัดจริงเมื่อ 25 พฤศจิกายน รุ่น 4B ตอบได้ใน 0.2 วินาทีเมื่อโหลดค้างไว้ รุ่น 12B ใช้ 0.5 ถึง 0.7 วินาที ทั้งสองรุ่นรันบน GPU เต็ม 100%
+ใช้ 2 งาน งานแรกคือเกลาคำถามที่เห็นเมื่อกี้ งานที่สองคือโหมด LLM ของแชทบอท ซึ่ง LLM ไม่ได้คำนวณเอง แค่เรียบเรียงผลจากระบบกฎ และถ้าเขียนตัวเลขที่ไม่มีในข้อมูล เช่น เดาจำนวนวันลา หรือแปลง พ.ศ. เป็น ค.ศ. ระบบจะแสดงคำตอบจากระบบกฎแทน
+ข้อดีคือไม่มีค่าใช้จ่ายต่อครั้ง ข้อมูลไม่ออกนอกเครื่อง และตอนนำเสนอไม่ต้องพึ่งเน็ต
+ระหว่างทางเจอปัญหา รุ่น 12B ใช้โหมด format json ของ Ollama รุ่นนี้ไม่ได้ จึงแก้ให้ลองใหม่โดยไม่ส่ง format และต้องปิดโหมดคิดของโมเดล</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+ข้อจำกัดในข้อเสนอคือ API ของ LLM มีโควตา ผมจึงรันโมเดลภาษาไทย Typhoon บนการ์ดจอ RTX 5070 Ti ของเครื่องผ่าน Ollama
+วัดจริงเมื่อ 25 พฤศจิกายน รุ่น 4B ตอบได้ใน 0.2 วินาทีเมื่อโหลดค้างไว้ รุ่น 12B ใช้ 0.5 ถึง 0.7 วินาที ทั้งสองรุ่นรันบน GPU เต็ม 100%
+ใช้ 2 งาน งานแรกคือเกลาคำถามที่เห็นเมื่อกี้ งานที่สองคือโหมด LLM ของแชทบอท ซึ่ง LLM ไม่ได้คำนวณเอง แค่เรียบเรียงผลจากระบบกฎ และถ้าเขียนตัวเลขที่ไม่มีในข้อมูล เช่น เดาจำนวนวันลา หรือแปลง พ.ศ. เป็น ค.ศ. ระบบจะแสดงคำตอบจากระบบกฎแทน
+ข้อดีคือไม่มีค่าใช้จ่ายต่อครั้ง ข้อมูลไม่ออกนอกเครื่อง และตอนนำเสนอไม่ต้องพึ่งเน็ต
+ระหว่างทางเจอปัญหา รุ่น 12B ใช้โหมด format json ของ Ollama รุ่นนี้ไม่ได้ จึงแก้ให้ลองใหม่โดยไม่ส่ง format และต้องปิดโหมดคิดของโมเดล</p>
+</div>
+<div class="slide-wrap" id="wrap-responsible">
+<p class="slide-head">หน้า 19 · responsible · จริยธรรม ความเป็นส่วนตัว ความปลอดภัย และ Responsible AI</p>
+<section id="responsible">
+<p class="eyebrow">องค์ประกอบ 09 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">จริยธรรม ความเป็นส่วนตัว ความปลอดภัย และ Responsible AI</h2>
+<div class="grid2">
+<div class="panel"><h3>ความเป็นส่วนตัว</h3><p class="small muted">ตามแผน: ใช้เอกสารจำลอง คัดกรองตาม PDPA</p><p class="small"><b>ทำจริง:</b> สแกน PDPA ก่อนประมวลผล พบเฉพาะระดับต่ำ 2 จุด บอทปฏิเสธเมื่อถามข้อมูลส่วนตัวของคนอื่น และ LLM รันบนเครื่อง</p></div>
+<div class="panel"><h3>ความเป็นธรรมและอคติ</h3><p class="small muted">ตามแผน: โควตาต่อหมวด ตรวจการกระจายตัว</p><p class="small"><b>ทำจริง:</b> ลา 105 สวัสดิการ 97 เงินเดือน 98 ข้อ ครอบคลุมรายหมวด 100% 96.2% 100% ขณะที่ชุดเขียนเองได้หมวดเงินเดือนแค่ 41.7%</p></div>
+<div class="panel"><h3>ความปลอดภัย</h3><p class="small muted">ตามแผน: มนุษย์ตรวจคำถามสุ่ม 20% ก่อนใช้จริง</p><p class="small"><b>ทำจริง:</b> ชีต 60 ข้อพร้อมแล้ว และพบ LLM ทำความหมายเพี้ยนจริง จึงยังต้องให้คนตรวจ ส่วนโหมด LLM ของบอทมี guard ตัวเลข</p></div>
+<div class="panel"><h3>ความโปร่งใสและรับผิดชอบ</h3><p class="small muted">ตามแผน: บันทึก log การสร้างและอนุมัติ</p><p class="small"><b>ทำจริง:</b> audit log บันทึกทุกการรันและการอนุมัติ ชุดทดสอบเป็น draft จนกว่าจะมีผู้อนุมัติ ทุกข้อมีเลขข้อที่เป็นหลักฐาน</p></div>
+</div>
+<div class="panel dark" style="margin-top:24px; padding:22px 32px">
+<p class="lead">หลักการออกแบบ: มนุษย์ตัดสินใจขั้นสุดท้ายเสมอ (Human-in-the-loop) ระบบไม่สร้างคะแนนผู้เชี่ยวชาญเอง</p>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>หน้านี้ใช้ 4 หัวข้อเดิมจากข้อเสนอ แต่เปลี่ยนจากแผนเป็นสิ่งที่ทำจริง
+ความเป็นส่วนตัว ใช้เอกสารจำลองทั้งหมด สแกนข้อมูลส่วนบุคคลก่อนประมวลผลทุกครั้ง ไม่พบระดับสูงหรือปานกลาง แชทบอทปฏิเสธเมื่อถามเงินเดือนหรือข้อมูลส่วนตัวของคนอื่น และ LLM รันบนเครื่อง ข้อมูลจึงไม่ออกไปข้างนอก
+ความเป็นธรรม กำหนดโควตาต่อหมวด ได้ 105 97 และ 98 ข้อ และครอบคลุมทุกหมวดเกือบ 100% ต่างจากชุดเขียนเองที่เอียงไปเรื่องการลา
+ความปลอดภัย การทดลองให้ LLM เกลาคำถามยืนยันว่า LLM ทำความหมายเพี้ยนได้จริง ขั้นตอนให้คนตรวจจึงจำเป็น
+ความโปร่งใส ทุกการรันและการอนุมัติถูกบันทึกใน audit log ชุดทดสอบเป็นสถานะ draft จนกว่าผู้เชี่ยวชาญจะอนุมัติ
+หลักการที่ยึดคือ มนุษย์ตัดสินใจขั้นสุดท้าย ระบบไม่สร้างคะแนนผู้เชี่ยวชาญขึ้นเอง</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+หน้านี้ใช้ 4 หัวข้อเดิมจากข้อเสนอ แต่เปลี่ยนจากแผนเป็นสิ่งที่ทำจริง
+ความเป็นส่วนตัว ใช้เอกสารจำลองทั้งหมด สแกนข้อมูลส่วนบุคคลก่อนประมวลผลทุกครั้ง ไม่พบระดับสูงหรือปานกลาง แชทบอทปฏิเสธเมื่อถามเงินเดือนหรือข้อมูลส่วนตัวของคนอื่น และ LLM รันบนเครื่อง ข้อมูลจึงไม่ออกไปข้างนอก
+ความเป็นธรรม กำหนดโควตาต่อหมวด ได้ 105 97 และ 98 ข้อ และครอบคลุมทุกหมวดเกือบ 100% ต่างจากชุดเขียนเองที่เอียงไปเรื่องการลา
+ความปลอดภัย การทดลองให้ LLM เกลาคำถามยืนยันว่า LLM ทำความหมายเพี้ยนได้จริง ขั้นตอนให้คนตรวจจึงจำเป็น
+ความโปร่งใส ทุกการรันและการอนุมัติถูกบันทึกใน audit log ชุดทดสอบเป็นสถานะ draft จนกว่าผู้เชี่ยวชาญจะอนุมัติ
+หลักการที่ยึดคือ มนุษย์ตัดสินใจขั้นสุดท้าย ระบบไม่สร้างคะแนนผู้เชี่ยวชาญขึ้นเอง</p>
+</div>
+<div class="slide-wrap" id="wrap-plan">
+<p class="slide-head">หน้า 20 · plan · แผนดำเนินงาน ผลลัพธ์ และเอกสารอ้างอิง</p>
+<section id="plan">
+<p class="eyebrow">องค์ประกอบ 10 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">แผนดำเนินงาน ผลลัพธ์ และเอกสารอ้างอิง</h2>
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:16px">
+<div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W1</p><p class="pill pass">เสร็จ</p></div><p class="small strong">ศึกษางานที่เกี่ยวข้อง</p></div>
+<div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W2</p><p class="pill pass">เสร็จ</p></div><p class="small strong">สร้าง Knowledge Graph</p></div>
+<div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W3–4</p><p class="pill pass">เสร็จ</p></div><p class="small strong">พัฒนาโมดูล สร้างคำถาม</p></div>
+<div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W5–6</p><p class="pill pass">เสร็จ</p></div><p class="small strong">ทดสอบกับ chatbot</p></div>
+<div class="panel" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W7</p><p class="pill wait">รอผล</p></div><p class="small strong">ผู้เชี่ยวชาญประเมิน</p></div>
+<div class="panel dark" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W8</p><p class="pill pass">ครั้งนี้</p></div><p class="small on-dark">สรุปผลและนำเสนอ</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:40px">
+<div class="stack" style="gap:14px">
+<h3>ผลลัพธ์ที่คาดหวัง และสิ่งที่ได้</h3>
+<p class="small"><b>ระบบสร้างชุดทดสอบสังเคราะห์ต้นแบบ:</b> ได้ pipeline ชุดทดสอบ 300 ข้อ และรายงาน HTML</p>
+<p class="small"><b>รายงานเปรียบเทียบกับชุดที่เขียนเอง:</b> ได้ด้านความครอบคลุมและจุดอ่อนของ chatbot ส่วนผลจากผู้เชี่ยวชาญรอค่า κ</p>
+<p class="small"><b>ข้อเสนอแนะการต่อยอดกับ EZ Chatbot:</b> ต่อผ่าน HTTP ได้แล้วกับแชทบอทสาธิต ข้อเสนอแนะอยู่หน้าถัดไป</p>
+</div>
+<div class="stack" style="gap:8px">
+<h3>เอกสารอ้างอิง</h3>
+<p class="small muted">Es, S. et al. (2023). RAGAS: Automated Evaluation of Retrieval Augmented Generation.</p>
+<p class="small muted">Yu, D. et al. (2022). KG-based Multi-hop QA Generation.</p>
+<p class="small muted">Edge, D. et al. (2024). From Local to Global: A Graph RAG Approach to Query-Focused Summarization.</p>
+<p class="small muted">Cohen, J. (1960). A Coefficient of Agreement for Nominal Scales.</p>
+<p class="small muted">Byrt, T., Bishop, J. &amp; Carlin, J. B. (1993). Bias, Prevalence and Kappa.</p>
+<p class="small muted">Gwet, K. L. (2008). Computing Inter-Rater Reliability and Its Variance in the Presence of High Agreement.</p>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>เทียบกับแผน 8 สัปดาห์ในข้อเสนอ งานสัปดาห์ที่ 1 ถึง 6 เสร็จแล้ว ตั้งแต่ศึกษางาน สร้างกราฟ สร้างคำถาม และทดสอบกับ chatbot ซึ่งทำเกินแผนไปด้วยแชทบอทสาธิตและ LLM บนเครื่อง
+สัปดาห์ที่ 7 การประเมินโดยผู้เชี่ยวชาญยังรอผล ชีตและคู่มือพร้อมแล้ว
+สัปดาห์ที่ 8 คือการนำเสนอครั้งนี้ ซึ่งใช้สไลด์และบันทึกผู้บรรยายแทนรายงานฉบับเขียน
+ผลลัพธ์ที่คาดหวัง 3 ข้อ ได้ครบในส่วนที่ไม่ต้องรอผู้เชี่ยวชาญ
+เอกสารอ้างอิงเพิ่มจากข้อเสนอ 3 รายการ คือ Cohen สำหรับค่า kappa และ Byrt กับ Gwet สำหรับ PABAK และ AC1 ที่ใช้รายงานคู่กัน</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+เทียบกับแผน 8 สัปดาห์ในข้อเสนอ งานสัปดาห์ที่ 1 ถึง 6 เสร็จแล้ว ตั้งแต่ศึกษางาน สร้างกราฟ สร้างคำถาม และทดสอบกับ chatbot ซึ่งทำเกินแผนไปด้วยแชทบอทสาธิตและ LLM บนเครื่อง
+สัปดาห์ที่ 7 การประเมินโดยผู้เชี่ยวชาญยังรอผล ชีตและคู่มือพร้อมแล้ว
+สัปดาห์ที่ 8 คือการนำเสนอครั้งนี้ ซึ่งใช้สไลด์และบันทึกผู้บรรยายแทนรายงานฉบับเขียน
+ผลลัพธ์ที่คาดหวัง 3 ข้อ ได้ครบในส่วนที่ไม่ต้องรอผู้เชี่ยวชาญ
+เอกสารอ้างอิงเพิ่มจากข้อเสนอ 3 รายการ คือ Cohen สำหรับค่า kappa และ Byrt กับ Gwet สำหรับ PABAK และ AC1 ที่ใช้รายงานคู่กัน</p>
+</div>
+<div class="slide-wrap" id="wrap-next">
+<p class="slide-head">หน้า 21 · next · ข้อจำกัดและขั้นต่อไป</p>
+<section id="next">
+<p class="eyebrow">องค์ประกอบ 10 · ส่วน C: วัดผล ความรับผิดชอบ และแผน</p>
+<h2 class="title">ข้อจำกัดและขั้นต่อไป</h2>
+<div class="grid2">
+<div class="panel outline" style="gap:14px">
+<h3>ข้อจำกัดที่ยังมี</h3>
+<ul style="font-size:26px; line-height:1.5; margin:0; padding-left:32px; color:var(--body)">
+<li style="margin-bottom:12px">เอกสารและชุดเขียนเองเป็นข้อมูลจำลอง คลังเล็กกว่าเอกสารจริงที่ราว 200 หน้า</li>
+<li style="margin-bottom:12px">ยังไม่มีผลจากผู้เชี่ยวชาญ ค่า κ จึงว่าง และเวลาตรวจยังเป็นค่าสมมติ</li>
+<li style="margin-bottom:12px">ตัดสินคำตอบด้วยข้อเท็จจริงสำคัญ อาจนับคำตอบที่ถูกแต่ใช้คำต่างเป็นผิด</li>
+<li style="margin-bottom:12px">คำถามแม่แบบใช้คำใกล้เอกสาร ส่วนคำถามที่ LLM เกลาบางข้อความหมายเพี้ยน</li>
+</ul>
+</div>
+<div class="panel tint" style="gap:14px">
+<h3>ขั้นต่อไป</h3>
+<ol style="font-size:26px; line-height:1.5; margin:0; padding-left:36px; color:var(--ink)">
+<li style="margin-bottom:12px">ให้ผู้เชี่ยวชาญ 2 คนให้คะแนนชีต 60 ข้อ แล้วรายงาน κ PABAK AC1 และเวลาจริง</li>
+<li style="margin-bottom:12px">คัดข้อที่ความหมายเพี้ยนออก แล้วอนุมัติชุดทดสอบจาก draft เป็น approved</li>
+<li style="margin-bottom:12px">ทดลองกับ EZ Chatbot ผ่าน HTTP ด้วยเอกสารและชุดคำถามจริงของทีม</li>
+<li style="margin-bottom:12px">เพิ่มการตรวจว่าคำถามที่ LLM เกลายังถามเรื่องเดิม ก่อนส่งให้คนตรวจ</li>
+</ol>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>สรุปข้อจำกัดตรง ๆ 4 ข้อ
+หนึ่ง ข้อมูลทั้งหมดเป็นข้อมูลจำลอง รวมถึงชุดเขียนเองที่ใช้เป็นเส้นฐาน
+สอง ผลจากผู้เชี่ยวชาญยังไม่มี วัตถุประสงค์ที่ 2 จึงยังตอบไม่ได้ และวัตถุประสงค์ที่ 3 ยังใช้เวลาตรวจแบบสมมติ
+สาม การตัดสินด้วยข้อเท็จจริงสำคัญเข้มงวดกับรูปแบบตัวเลขและชื่อ อาจนับคำตอบที่ถูกแต่เขียนต่างกันเป็นผิด
+สี่ คำถามแม่แบบยังใช้คำใกล้เอกสาร ส่วนการให้ LLM เกลาก็มีความหมายเพี้ยนบางข้อ
+ขั้นต่อไปเรียงตามลำดับ เริ่มจากเก็บคะแนนผู้เชี่ยวชาญ คัดข้อที่เพี้ยนออกแล้วอนุมัติชุด จากนั้นลองกับ EZ Chatbot ผ่าน HTTP ซึ่งระบบรองรับแล้ว และสุดท้ายเพิ่มการตรวจความหมายของคำถามที่ LLM เกลา</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+สรุปข้อจำกัดตรง ๆ 4 ข้อ
+หนึ่ง ข้อมูลทั้งหมดเป็นข้อมูลจำลอง รวมถึงชุดเขียนเองที่ใช้เป็นเส้นฐาน
+สอง ผลจากผู้เชี่ยวชาญยังไม่มี วัตถุประสงค์ที่ 2 จึงยังตอบไม่ได้ และวัตถุประสงค์ที่ 3 ยังใช้เวลาตรวจแบบสมมติ
+สาม การตัดสินด้วยข้อเท็จจริงสำคัญเข้มงวดกับรูปแบบตัวเลขและชื่อ อาจนับคำตอบที่ถูกแต่เขียนต่างกันเป็นผิด
+สี่ คำถามแม่แบบยังใช้คำใกล้เอกสาร ส่วนการให้ LLM เกลาก็มีความหมายเพี้ยนบางข้อ
+ขั้นต่อไปเรียงตามลำดับ เริ่มจากเก็บคะแนนผู้เชี่ยวชาญ คัดข้อที่เพี้ยนออกแล้วอนุมัติชุด จากนั้นลองกับ EZ Chatbot ผ่าน HTTP ซึ่งระบบรองรับแล้ว และสุดท้ายเพิ่มการตรวจความหมายของคำถามที่ LLM เกลา</p>
+</div>
+<div class="slide-wrap" id="wrap-thanks">
+<p class="slide-head">หน้า 22 · thanks · ขอบคุณครับ</p>
+<section id="thanks" class="dark" style="justify-content:center">
+<svg class="cover-graph" aria-label="" width="760" height="760" viewBox="0 0 760 760">
+<g stroke="#2E3B66" stroke-width="2">
+<line x1="380" y1="380" x2="380" y2="170"/><line x1="380" y1="380" x2="562" y2="275"/><line x1="380" y1="380" x2="198" y2="275"/>
+<line x1="380" y1="170" x2="550" y2="86"/><line x1="562" y1="275" x2="550" y2="86"/><line x1="562" y1="275" x2="720" y2="380"/>
+<line x1="562" y1="485" x2="720" y2="380"/><line x1="562" y1="485" x2="550" y2="674"/><line x1="380" y1="590" x2="550" y2="674"/>
+<line x1="380" y1="590" x2="210" y2="674"/><line x1="198" y1="485" x2="210" y2="674"/><line x1="198" y1="485" x2="40" y2="380"/>
+<line x1="198" y1="275" x2="40" y2="380"/><line x1="198" y1="275" x2="210" y2="86"/><line x1="380" y1="170" x2="210" y2="86"/>
+</g>
+<g stroke="#93ADFF" stroke-width="5">
+<line x1="380" y1="380" x2="562" y2="485"/><line x1="380" y1="380" x2="380" y2="590"/><line x1="380" y1="380" x2="198" y2="485"/>
+</g>
+<g fill="#1F2B52" stroke="#3C4C7E" stroke-width="2">
+<circle cx="380" cy="170" r="16"/><circle cx="562" cy="275" r="16"/><circle cx="198" cy="275" r="16"/>
+<circle cx="550" cy="86" r="11"/><circle cx="720" cy="380" r="11"/><circle cx="550" cy="674" r="11"/>
+<circle cx="210" cy="674" r="11"/><circle cx="40" cy="380" r="11"/><circle cx="210" cy="86" r="11"/>
+</g>
+<g fill="#93ADFF">
+<circle cx="562" cy="485" r="18"/><circle cx="380" cy="590" r="18"/><circle cx="198" cy="485" r="18"/>
+</g>
+<circle cx="380" cy="380" r="30" fill="#EEF1F8"/>
+<circle cx="380" cy="380" r="14" fill="#2B59D6"/>
+</svg>
+<div class="stack tight" style="width:900px">
+<h2 class="display">ขอบคุณครับ</h2>
+<p class="lead on-dark" style="margin-top:12px">คำถามและข้อเสนอแนะ</p>
+<p class="small on-dark-muted" style="margin-top:40px">อชิระ ทาสุวรรณ</p>
+<p class="small on-dark-muted">วิชา AI and Its Application · อ.ณัฐฐา จารุศิลาวงศ์</p>
+</div>
+<aside>สรุปสั้น ๆ ก่อนรับคำถาม
+วัตถุประสงค์ที่ 1 ผ่านชัดเจน ชุดสังเคราะห์ครอบคลุม 98.6% เทียบกับ 55.6% และจุดแข็งอยู่ที่การเลือกคำถามด้วยกราฟ
+ชุดนี้เผยจุดอ่อนของ chatbot ในคำถามหลายขั้น ที่ชุดเขียนเองมองไม่เห็น
+วัตถุประสงค์ที่ 2 รอผลจากผู้เชี่ยวชาญ และวัตถุประสงค์ที่ 3 ผ่านตามค่าประมาณ
+ขอบคุณครับ ยินดีรับคำถามและข้อเสนอแนะ</aside>
+</section>
+<p class="slide-notes"><b>บันทึกผู้บรรยาย</b>
+สรุปสั้น ๆ ก่อนรับคำถาม
+วัตถุประสงค์ที่ 1 ผ่านชัดเจน ชุดสังเคราะห์ครอบคลุม 98.6% เทียบกับ 55.6% และจุดแข็งอยู่ที่การเลือกคำถามด้วยกราฟ
+ชุดนี้เผยจุดอ่อนของ chatbot ในคำถามหลายขั้น ที่ชุดเขียนเองมองไม่เห็น
+วัตถุประสงค์ที่ 2 รอผลจากผู้เชี่ยวชาญ และวัตถุประสงค์ที่ 3 ผ่านตามค่าประมาณ
+ขอบคุณครับ ยินดีรับคำถามและข้อเสนอแนะ</p>
+</div>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.slide-wrap > section'));
+
+  // The Slides viewer aligns a whole column from the header cell's text-align.
+  sections.forEach(function (s) {
+    s.querySelectorAll('table').forEach(function (t) {
+      var rows = t.rows; if (!rows.length) return;
+      var aligns = Array.prototype.map.call(rows[0].cells, function (c) { return c.style.textAlign; });
+      for (var r = 1; r < rows.length; r++) {
+        Array.prototype.forEach.call(rows[r].cells, function (c, i) {
+          if (aligns[i] && !c.style.textAlign) c.style.textAlign = aligns[i];
+        });
+      }
+    });
+  });
+
+  // Draw <x-connector> (straight lines, the only route this deck uses) as SVG in its host.
+  var drawn = 0;
+  sections.forEach(function (s) {
+    s.querySelectorAll('x-connector').forEach(function (c) {
+      var host = c.parentElement;
+      var x1 = +c.getAttribute('x1'), y1 = +c.getAttribute('y1');
+      var x2 = +c.getAttribute('x2'), y2 = +c.getAttribute('y2');
+      var color = c.style.color || '#15203D';
+      var w = parseFloat(c.style.borderWidth) || 2;
+      var head = c.getAttribute('head') || 'end';
+      var len = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      var hl = 4 * w, hw = 2 * w;
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', host.clientWidth || 1920);
+      svg.setAttribute('height', host.clientHeight || 1080);
+      svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none';
+      function tri(px, py, dx, dy) {
+        var bx = px - dx * hl, by = py - dy * hl;
+        var p = document.createElementNS(NS, 'polygon');
+        p.setAttribute('points', [px, py, bx - dy * hw, by + dx * hw, bx + dy * hw, by - dx * hw].join(' '));
+        p.setAttribute('fill', color);
+        svg.appendChild(p);
+        return [bx, by];
+      }
+      var sx = x1, sy = y1, ex = x2, ey = y2;
+      if (head === 'end' || head === 'both') { var e = tri(x2, y2, ux, uy); ex = e[0]; ey = e[1]; }
+      if (head === 'both') { var b = tri(x1, y1, -ux, -uy); sx = b[0]; sy = b[1]; }
+      var line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', sx); line.setAttribute('y1', sy);
+      line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+      line.setAttribute('stroke', color); line.setAttribute('stroke-width', w);
+      line.setAttribute('stroke-linecap', 'round');
+      svg.insertBefore(line, svg.firstChild);
+      host.appendChild(svg);
+      drawn++;
+    });
+  });
+
+  var canvas = document.createElement('canvas').getContext('2d');
+  function longestRun(el) {
+    var cs = getComputedStyle(el);
+    canvas.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var best = 0, word = '';
+    (el.textContent || '').split(/\s+/).forEach(function (t) {
+      if (!t) return;
+      var m = canvas.measureText(t).width;
+      if (m > best) { best = m; word = t; }
+    });
+    return [best, word];
+  }
+  function innerWidth(el) {
+    var cs = getComputedStyle(el);
+    return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  }
+  function snippet(el) {
+    var t = (el.textContent || el.getAttribute('alt') || el.tagName).replace(/\s+/g, ' ').trim();
+    return t.length > 60 ? t.slice(0, 60) + '…' : t;
+  }
+
+  function run() {
+    var fontsOk = { Kanit: false, Sarabun: false };
+    document.fonts.forEach(function (f) {
+      var fam = f.family.replace(/["']/g, '');
+      if (fam in fontsOk && f.status === 'loaded') fontsOk[fam] = true;
+    });
+    var report = { fonts: fontsOk, connectors: drawn, slides: [] };
+    sections.forEach(function (s, idx) {
+      var sr = s.getBoundingClientRect();
+      var bottomLimit = s.querySelector('.footer') ? 920 : 952;
+      var issues = [];
+      function flag(el, why) { el.classList.add('flagged'); issues.push({ text: snippet(el), why: why }); }
+      s.querySelectorAll('p, h1, h2, h3, li, td, th, img, table, .node, .track').forEach(function (el) {
+        if (el.closest('aside') || el.closest('.footer') || el.closest('svg')) return;
+        var r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        var bottom = r.bottom - sr.top, right = r.right - sr.left, left = r.left - sr.left, top = r.top - sr.top;
+        if (bottom > bottomLimit + 1) flag(el, 'ล้นขอบล่าง: y=' + Math.round(bottom) + ' (เกิน ' + bottomLimit + ')');
+        if (right > 1792 + 1) flag(el, 'ล้นขอบขวา: x=' + Math.round(right) + ' (เกิน 1792)');
+        if (left < 128 - 1) flag(el, 'ล้นขอบซ้าย: x=' + Math.round(left));
+        if (top < 128 - 1) flag(el, 'ล้นขอบบน: y=' + Math.round(top));
+        if (el.classList.contains('node') && el.scrollHeight > el.clientHeight + 2) {
+          flag(el, 'ข้อความล้นกล่อง: สูง ' + el.scrollHeight + ' จาก ' + el.clientHeight + 'px');
+        }
+        if (/^(P|H1|H2|H3|LI|TD|TH)$/.test(el.tagName)) {
+          var lr = longestRun(el), w = innerWidth(el);
+          if (lr[0] > w + 1) {
+            flag(el, 'วลีไม่มีช่องว่างยาว ' + Math.round(lr[0]) + 'px เกินกล่อง ' + Math.round(w) +
+              'px: "' + lr[1] + '" (Slides ตัดบรรทัดเฉพาะที่ช่องว่าง)');
+          }
+        }
+      });
+      report.slides.push({ n: idx + 1, id: s.id, issues: issues });
+    });
+    window.__slideReport = report;
+    renderReport(report);
+  }
+
+  function renderReport(rep) {
+    var box = document.getElementById('report');
+    var total = rep.slides.reduce(function (a, s) { return a + s.issues.length; }, 0);
+    var h = '<h1>รายงานจุดเสี่ยง (ตรวจในเบราว์เซอร์นี้)</h1>';
+    if (!rep.fonts.Kanit || !rep.fonts.Sarabun) {
+      h += '<p class="warn">ฟอนต์ Kanit/Sarabun ไม่ได้โหลด (ต้องต่อเน็ต) ความกว้างข้อความจึงไม่ตรงกับสไลด์จริง</p>';
+    }
+    h += '<p>เส้นเชื่อมที่วาด: ' + rep.connectors + ' เส้น · จุดที่พบ: ' + total + '</p><ul>';
+    rep.slides.forEach(function (s) {
+      if (!s.issues.length) return;
+      h += '<li><a href="#wrap-' + s.id + '">หน้า ' + s.n + ' (' + s.id + ')</a>: ' +
+        s.issues.map(function (i) { return i.why + ' — ' + i.text.replace(/</g, '&lt;'); }).join('; ') + '</li>';
+    });
+    h += '</ul>';
+    box.innerHTML = h;
+  }
+
+  window.addEventListener('load', function () { document.fonts.ready.then(function () { setTimeout(run, 150); }); });
+})();
+</script>
+</body>
+</html>

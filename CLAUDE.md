@@ -28,7 +28,6 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 2. Main result for the report. Default: the main experiment (it matches the proposal); the demo company is an
    extension (second corpus + live bot + persona questions + bug detection + LLM comparison).
 3. Freeze the main test set as it is (offline), or first try LLM rephrasing with the local model (T6).
-   The set must be frozen before experts see it.
 
 **Answers (2026-11-25)**
 1. Slides only, no written report (T15 becomes speaker notes / backing material for the deck). Deadline, date and
@@ -36,6 +35,8 @@ answers to the decisions below. **[ผู้ใช้]** = needs a person, never
 2. Main result = the main experiment; the demo company is the extension.
 3. Try LLM rephrasing with the local model first (T6), then pick the set and freeze it.
 Approved: T1 local commits (no push), T3 model download.
+2026-11-26: drop every step that waits for people to review (old T8 sending, T9 κ, T10 real timings). Objective 2
+is not measured in this project (say so; never fill in κ); objective 3 stays an estimate on assumed timings.
 
 **A. Housekeeping**
 - [x] T1 (2026-11-25: 4 local commits, not pushed) [ถามก่อน] `git status`, then commit the work in logical commits. Never commit `.env`, `hrbot.toml.bak`,
@@ -54,7 +55,7 @@ Approved: T1 local commits (no push), T3 model download.
   - `max_calls` (hrbot.toml, 1500 per process) also caps a free local model, so a long comparison would silently
     fall back to rules. Do not apply the cap to the `ollama` backend.
 
-**C. Freeze the test set, then the expert review (objective 2)**
+**C. Freeze the test set**
 - [ ] T6 Only if decision 3 = try LLM: copy `config.toml` to `config.ollama.toml` with `[paths] output_dir =
   "outputs_ollama"`, run `python -m grapheval run --config config.ollama.toml --provider ollama --stages rephrase`
   (~300 local calls, free; give the expected time from T4). Compare `lexical_overlap` and single/multi accuracy with
@@ -62,12 +63,8 @@ Approved: T1 local commits (no push), T3 model download.
   `outputs/cache/llm/`, then run the same command on `config.toml`; every call is a cache hit, so `outputs/` gets
   exactly the set that was compared. Local models are not deterministic: never regenerate it without that cache.
 - [ ] T7 `/review-questions 20` on the chosen set; fix real problems in code or data and rerun (never edit outputs).
-- [ ] T8 Write `docs/rater_guide.md` (Thai, one page: the 4 criteria with an example each, 1/0 rules, fill the time
-  tab, rate alone). **[ผู้ใช้]** sends `outputs/annotation/expert_review_sheet.xlsx` + the guide to 2 HR/QA people.
-- [ ] T9 When the sheets come back: `python -m grapheval kappa --file <sheet>`, `python -m grapheval report`,
-  `python -m grapheval approve --reviewer "<name>" --decision approved`. Report κ with CI, PABAK and AC1.
-- [ ] T10 **[ผู้ใช้]** Real timings: the raters' minutes are picked up automatically. Ask for a real time to write
-  60 questions by hand (`manual_effort_hours` in `config.toml`); without it, keep calling objective 3 an estimate.
+- T8–T10 dropped (2026-11-26, user): no expert rating round, no κ, no real timings. `docs/rater_guide.md` and the
+  60-row sheet stay as ready-made tools for later; the manifest stays `draft`.
 
 **D. Chatbot experiments for the demo (local model, no cost)**
 - [ ] T11 With `python -m hrbot` running, run the GraphEval batch (UI button, or `POST http://127.0.0.1:8100/api/run`
@@ -85,14 +82,25 @@ Approved: T1 local commits (no push), T3 model download.
   `http://127.0.0.1:8100/report/` with the network off.
 - [ ] T14 Export the report charts as PNG into `reports/figures/` (a `python -m grapheval figures` command with
   matplotlib, or Playwright screenshots of the HTML report).
-- [ ] T15 `/final-report` → `reports/final_report_draft.md`. Write it now with "รอผลผู้เชี่ยวชาญ" where κ is missing;
-  rerun after T9. Put the demo company and T11 results in their own section.
-- [ ] T16 If slides are required: a Thai outline in `docs/slides_outline.md` in the proposal's order (problem →
+- [ ] T15 `/final-report` → `reports/final_report_draft.md`. Say plainly that objective 2 (κ) was not measured
+  (no expert round) and objective 3 uses assumed timings. Put the demo company and T11 results in their own section.
+- [x] T16 (2026-11-26: made in Claude chat instead, as a claude.ai Slides deck of 22 slides in the proposal's order
+  with Thai speaker notes; no `docs/slides_outline.md`. Local copy, preview and notes in `presentation/`; check = T19)
+  If slides are required: a Thai outline in `docs/slides_outline.md` in the proposal's order (problem →
   objectives → method → results vs targets → live demo → Responsible AI → limitations → next step with the EZ
   chatbot), then the deck in the format the user wants.
 - [ ] T17 Rehearse `docs/demo_script.md` on the presentation laptop: model warm (`ollama ps`), simulated bugs OFF,
   rules mode as the fallback if the GPU or LLM fails, browser zoom for the projector.
 - [ ] T18 Update `reports/project_status.xlsx` (yellow status cells only) and any README numbers that changed.
+- [x] T19 (2026-11-26: presentation/REVIEW.md; all numbers match except an unsourced "1.1 s" on botrun; check 0 issues;
+  to fix: Yu et al. (2022) not found -> Kumar et al. (2019, ISWC), 12 vs 8 weeks on scope/plan; deck files not edited;
+  after dropping T8–T10, slides that say "รอผล" for κ must say "not measured" instead, see REVIEW.md section 5)
+  Check the slide deck copy in `presentation/` (steps and a number-to-file table in `presentation/README.md`):
+  every number on the slides and in the speaker notes against `outputs*/` and `reports/local_llm.md`;
+  `python presentation/preview.py --check` (needs internet for the fonts and Playwright), then look at every PNG in
+  `presentation/_check/`; the Yu et al. (2022) reference. Write findings to `presentation/REVIEW.md`.
+  Editing `presentation/deck/` does not change the deck on claude.ai: the user asks Claude chat to upload changed
+  files. Never invent numbers, κ or ratings for the slides.
 
 Low priority, only with spare time (from the 2026-10-28 review): bridge questions inside one document (14 of 58),
 multi-hop share 43% vs the 50% setting, uncovered section HR-WF-02#2, a hand-written set by people who have not

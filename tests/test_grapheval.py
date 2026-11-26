@@ -322,7 +322,7 @@ def test_parse_json_tolerates_fences():
 FAKE_CLAUDE = r"""
 import json, sys
 args = sys.argv[1:]
-prompt = sys.stdin.read()
+prompt = sys.stdin.buffer.read().decode("utf-8")  # the real CLI reads UTF-8 whatever the console code page
 assert "-p" in args and "--output-format" in args and "--tools" in args, args
 if "LOGGED_OUT" in prompt:
     print(json.dumps({"type": "result", "is_error": True, "result": "Not logged in · Please run /login"}))

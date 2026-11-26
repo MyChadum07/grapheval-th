@@ -1,0 +1,130 @@
+:root {
+  --navy: #121B36;
+  --paper: #F7F7F3;
+  --panel: #ECEFF5;
+  --ink: #15203D;
+  --body: #46516B;
+  --muted: #5F6982;
+  --blue: #2B59D6;
+  --blue-soft: #E2E8F8;
+  --blue-mid: #9DB3EC;
+  --grey-bar: #8C95AA;
+  --line: #D3D9E5;
+  --amber: #9A4A0A;
+  --amber-soft: #F7EADB;
+  --on-navy: #EEF1F8;
+  --on-navy-muted: #B4BED8;
+  --blue-light: #93ADFF;
+  --on-blue: #F2F5FD;
+  --head: 'Kanit', Tahoma, sans-serif;
+  --text: 'Sarabun', Tahoma, sans-serif;
+}
+
+body { font-family: var(--text); }
+
+section {
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--text);
+  font-size: 26px;
+  line-height: 1.5;
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.dark { background: var(--navy); color: var(--on-navy-muted); padding: 128px; }
+section.accent { background: var(--blue); color: var(--on-blue); padding: 128px; justify-content: center; }
+
+h1, h2, h3 { margin: 0; }
+p { font-size: 26px; line-height: 1.5; margin: 0; }
+
+/* type scale: 112 / 56 / 30 / 26 / 24 */
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--blue); line-height: 1.4; margin-bottom: 6px; }
+.title { font-family: var(--head); font-size: 56px; font-weight: 600; color: var(--ink); line-height: 1.2; margin-bottom: 36px; }
+h3 { font-family: var(--head); font-size: 30px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.lead { font-size: 30px; line-height: 1.5; color: var(--ink); }
+.small { font-size: 24px; line-height: 1.5; }
+.label { font-size: 24px; font-weight: 600; color: var(--blue); line-height: 1.4; }
+.strong { color: var(--ink); font-weight: 600; }
+.accent-text { color: var(--blue); font-weight: 600; }
+.muted { color: var(--muted); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.footer .foot { font-size: 24px; color: var(--muted); line-height: 1.3; }
+.footer .pageno { font-size: 24px; color: var(--muted); line-height: 1.3; }
+.footer .pageno::after { content: counter(page); }
+
+/* layout */
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.stack.tight { gap: 12px; }
+.row { display: flex; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.spacer { flex: 1; }
+
+.panel { box-sizing: border-box; background: var(--panel); border-radius: 12px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.panel.tint { background: var(--blue-soft); }
+.panel.outline { background: var(--paper); border: 2px solid var(--line); }
+.panel.dark { background: var(--navy); }
+.panel.dark .lead { color: var(--on-navy); }
+.panel.dark .label { color: var(--blue-light); }
+
+/* numbers */
+.num { font-family: var(--head); font-size: 56px; font-weight: 600; color: var(--blue); line-height: 1.1; }
+.big { font-family: var(--head); font-size: 112px; font-weight: 600; color: var(--blue); line-height: 1.0; }
+.big.wait { color: var(--amber); }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+
+/* status pills: the word carries the meaning, the colour only repeats it */
+.pill { font-size: 24px; font-weight: 600; line-height: 1.4; padding: 4px 18px; border-radius: 40px; align-self: flex-start; }
+.pill.pass { background: var(--blue-soft); color: var(--blue); }
+.pill.wait { background: var(--amber-soft); color: var(--amber); }
+
+/* tables */
+table.t { width: 100%; font-size: 24px; color: var(--body); line-height: 1.45; }
+table.t tr.head { background: var(--ink); }
+table.t tr.head th { color: var(--on-blue); font-weight: 600; }
+table.t tr.band { background: var(--panel); }
+table.t tr.hl { background: var(--blue-soft); }
+
+/* horizontal bars */
+.bars { display: flex; flex-direction: column; gap: 20px; }
+.bar { display: grid; grid-template-columns: 470px 900px 150px; gap: 24px; align-items: center; }
+.bar .name { font-size: 26px; color: var(--ink); line-height: 1.35; }
+.bar .sub { font-size: 24px; color: var(--muted); line-height: 1.35; }
+.bar .track { height: 44px; background: var(--line); border-radius: 8px; overflow: hidden; display: flex; }
+.bar .fill { height: 44px; background: var(--blue); }
+.bar .fill.grey { background: var(--grey-bar); }
+.bar .fill.mid { background: var(--blue-mid); }
+.bar .val { font-family: var(--head); font-size: 30px; font-weight: 600; color: var(--ink); text-align: right; }
+.bars.narrow .bar { grid-template-columns: 360px 560px 130px; }
+.bars .group { font-size: 24px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+
+/* pinned diagrams */
+.flow { position: relative; width: 1664px; height: 540px; }
+.kg { position: relative; width: 1000px; height: 600px; }
+.node { position: absolute; box-sizing: border-box; background: var(--panel); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+.node.key { background: var(--blue); }
+.node.center { background: var(--navy); justify-content: center; align-items: center; }
+.node.hit { background: var(--blue-soft); border: 2px solid var(--blue); }
+.node .ntitle { font-family: var(--head); font-size: 30px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.node .ndesc { font-size: 24px; color: var(--body); line-height: 1.4; }
+.node.key .ntitle { color: var(--on-blue); }
+.node.key .ndesc { color: #DCE4FB; }
+.node.center .ntitle { color: var(--on-navy); }
+.node.center .ndesc { color: var(--on-navy-muted); }
+
+/* screenshots */
+.shot { box-sizing: border-box; border-radius: 12px; border: 2px solid var(--line); object-fit: contain; background: var(--panel); }
+
+/* cover, statement and closing slides */
+.cover-graph { position: absolute; right: 96px; top: 150px; }
+.display { font-family: var(--head); font-size: 112px; font-weight: 700; color: var(--on-navy); line-height: 1.1; }
+.on-dark { color: var(--on-navy); }
+.on-dark-muted { color: var(--on-navy-muted); }
+.dark .eyebrow { color: var(--blue-light); }
+.accent .eyebrow { color: #DCE4FB; }
+.statement { font-family: var(--head); font-size: 56px; font-weight: 600; color: var(--on-blue); line-height: 1.3; }
+.accent .lead { color: var(--on-blue); }

@@ -1,0 +1,20 @@
+<section id="bugs">
+<p class="eyebrow">ส่วนขยาย · สาธิตระบบ</p>
+<h2 class="title">เปิดบั๊กจำลอง แล้วดูว่า GraphEval-TH จับได้ไหม</h2>
+<div style="display:flex; gap:56px; align-items:flex-start">
+<img src="/_blob/8265e1a36e3846b43eb557c64041549d" alt="คำตอบของบอทว่าเหลือวันลาพักผ่อน 4 วันทำการ มีตราประทับไม่ผ่าน และ GraphEval-TH บอกว่าควรเหลือ 2 วันทำการ เพราะอายุงาน 2 ปี 11 เดือน ได้สิทธิ์ 6 วัน" class="shot" style="width:980px; height:533px; object-fit:contain; flex:none">
+<div class="stack" style="width:628px; flex:none">
+<p class="label">ยิงคำถามรายบุคคล 329 ข้อซ้ำ หลังเปิดบั๊ก</p>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none">85.7%</p><p>บอทปกติ</p></div>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none; color:var(--amber)">81.2%</p><p>บั๊กอายุงาน: สิทธิ์และวันลาคงเหลือผิด 7 คน</p></div>
+<div class="row" style="align-items:center"><p class="num" style="width:200px; flex:none; color:var(--amber)">77.8%</p><p>บั๊กปฏิทิน: นับวันลาของพนักงานกะ วันเสาร์ และวันหยุดผิด</p></div>
+<div class="panel tint"><p class="small">ในภาพ: บอทนับอายุงาน 2 ปี 11 เดือนเป็น 3 ปี จึงตอบเหลือ 4 วัน GraphEval-TH ขึ้นไม่ผ่าน พร้อมคำตอบที่ถูกคือ 2 วัน และข้อระเบียบที่ใช้</p></div>
+</div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>เพื่อพิสูจน์ว่าระบบตรวจจับความผิดพลาดได้จริง ผมใส่บั๊กจำลองไว้ในบอท 2 แบบ ปิดไว้เป็นค่าเริ่มต้น เปิดได้จากเครื่องมือผู้นำเสนอ
+บั๊กอายุงาน ทำให้นับอายุงานผิด ตัวอย่างในภาพ พนักงานอายุงาน 2 ปี 11 เดือน ควรได้สิทธิ์ 6 วัน แต่บอทนับเป็น 3 ปี ให้สิทธิ์ 8 วัน จึงตอบว่าเหลือ 4 วัน แทนที่จะเป็น 2 วัน
+GraphEval-TH ขึ้นไม่ผ่านทันที พร้อมบอกคำตอบที่ถูกและข้อระเบียบที่ใช้คำนวณ
+พอยิงชุดรายบุคคลทั้ง 329 ข้อซ้ำ คะแนนลดจาก 85.7% เป็น 81.2% และชี้ได้ว่าผิด 7 คน
+บั๊กปฏิทิน นับวันลาของพนักงานกะ วันเสาร์ และวันหยุดผิด คะแนนลดเหลือ 77.8%</aside>
+</section>
