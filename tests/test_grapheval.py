@@ -1,6 +1,7 @@
 """Unit + smoke tests.  Run:  python -m pytest -q"""
 import json
 import random
+import re
 from pathlib import Path
 
 import pytest
@@ -179,6 +180,9 @@ def test_pipeline_end_to_end_is_deterministic(tmp_path):
     assert m["synthetic"]["lexical_overlap"]["all"]["n"] == 60
     html = (tmp_path / "b" / "report" / "index.html").read_text("utf-8")
     assert "__DATA__" not in html and "GE-0001" in html
+    # self-contained: d3 and the fonts are inlined, nothing is loaded from the internet
+    assert "__D3__" not in html and "__FONTS__" not in html and "@font-face" in html
+    assert not re.search(r'(src|href)="https?://', html)
 
 
 # ---------------------------------------------------------------- kappa

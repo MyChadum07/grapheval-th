@@ -26,3 +26,17 @@
 {"ts": "2026-11-25T03:02:16+07:00", "event": "chatbot_evaluated", "actor": "system:achir", "chatbot": "extractive", "n_synthetic": 300, "n_manual": 60, "accuracy_synthetic": 0.78}
 {"ts": "2026-11-25T03:02:16+07:00", "event": "annotation_sheet_exported", "actor": "system:achir", "n": 60, "file": "expert_review_sheet.xlsx", "kept_rated_sheet": false}
 {"ts": "2026-11-25T03:02:16+07:00", "event": "run_finished", "actor": "system:achir", "seconds": 0.92, "report": "index.html"}
+{"ts": "2026-11-26T22:26:45+07:00", "event": "run_started", "actor": "system:achir", "backend": "offline (rule + template)", "stages": [], "version": "1.0.0", "tokenizer": "pythainlp-newmm"}
+{"ts": "2026-11-26T22:26:45+07:00", "event": "pdpa_scan", "actor": "system:achir", "n_docs": 15, "by_severity": {"high": 0, "medium": 0, "low": 2}, "blocked": 0}
+{"ts": "2026-11-26T22:26:45+07:00", "event": "kg_built", "actor": "system:achir", "extractor": "offline (rule + template)", "nodes": 604, "edges": 1348}
+{"ts": "2026-11-26T22:26:46+07:00", "event": "testset_generated", "actor": "system:achir", "n": 300, "candidates": 370, "generator": "offline (rule + template)", "sha256": "482c3d0f2787ee28c8e8bb32d0a1df48c33258a5c03ace57f20bdd8a35511f82", "status": "draft"}
+{"ts": "2026-11-26T22:26:46+07:00", "event": "chatbot_evaluated", "actor": "system:achir", "chatbot": "extractive", "n_synthetic": 300, "n_manual": 60, "accuracy_synthetic": 0.7933}
+{"ts": "2026-11-26T22:26:46+07:00", "event": "annotation_sheet_exported", "actor": "system:achir", "n": 60, "file": "expert_review_sheet.xlsx", "kept_rated_sheet": false}
+{"ts": "2026-11-26T22:26:46+07:00", "event": "run_finished", "actor": "system:achir", "seconds": 1.29, "report": "index.html"}
+{"ts": "2026-11-26T22:27:16+07:00", "event": "run_started", "actor": "system:achir", "backend": "offline (rule + template)", "stages": [], "version": "1.0.0", "tokenizer": "pythainlp-newmm"}
+{"ts": "2026-11-26T22:27:16+07:00", "event": "pdpa_scan", "actor": "system:achir", "n_docs": 15, "by_severity": {"high": 0, "medium": 0, "low": 2}, "blocked": 0}
+{"ts": "2026-11-26T22:27:16+07:00", "event": "kg_built", "actor": "system:achir", "extractor": "offline (rule + template)", "nodes": 604, "edges": 1348}
+{"ts": "2026-11-26T22:27:17+07:00", "event": "testset_generated", "actor": "system:achir", "n": 300, "candidates": 375, "generator": "offline (rule + template)", "sha256": "68a970bf6d71aa64c991306ab709191f89f12064768e5c09b5be17ff647884b6", "status": "draft"}
+{"ts": "2026-11-26T22:27:17+07:00", "event": "chatbot_evaluated", "actor": "system:achir", "chatbot": "extractive", "n_synthetic": 300, "n_manual": 60, "accuracy_synthetic": 0.78}
+{"ts": "2026-11-26T22:27:17+07:00", "event": "annotation_sheet_exported", "actor": "system:achir", "n": 60, "file": "expert_review_sheet.xlsx", "kept_rated_sheet": false}
+{"ts": "2026-11-26T22:27:17+07:00", "event": "run_finished", "actor": "system:achir", "seconds": 1.32, "report": "index.html"}

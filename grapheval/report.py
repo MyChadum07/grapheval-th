@@ -1,6 +1,7 @@
 """Build the self-contained HTML results report (outputs/report/index.html)."""
 from __future__ import annotations
 
+import base64
 import json
 from datetime import datetime
 from pathlib import Path
@@ -18,6 +19,27 @@ QTYPE_TH = {
     "aggregation": "รวบรวมรายการ", "procedure": "ขั้นตอนการใช้สิทธิ์",
 }
 SEMANTIC = {O.BENEFIT, O.CONCEPT, O.GROUP, O.DOCUMENT, O.AUTHORITY, O.CHANNEL, O.CONDITION}
+
+# d3 (BSD) and the fonts (OFL) are inlined so the report works without internet; licences sit next to the files
+ASSETS = Path(__file__).parent / "assets"
+D3_FILE = "d3.v7.8.5.min.js"
+FONTS = {"Bai Jamjuree": ("bai-jamjuree", (500, 600, 700), ("thai", "latin")),
+         "IBM Plex Sans Thai": ("ibm-plex-sans-thai", (400, 500, 600), ("thai", "latin")),
+         "IBM Plex Mono": ("ibm-plex-mono", (400, 500), ("latin",))}
+UNICODE_RANGE = {"thai": "U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC",
+                 "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,"
+                          "U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"}
+
+
+def _font_faces() -> str:
+    out = []
+    for family, (slug, weights, subsets) in FONTS.items():
+        for w in weights:
+            for sub in subsets:
+                b64 = base64.b64encode((ASSETS / "fonts" / f"{slug}-{sub}-{w}-normal.woff2").read_bytes()).decode()
+                out.append(f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{w};font-display:swap;"
+                           f"src:url(data:font/woff2;base64,{b64}) format('woff2');unicode-range:{UNICODE_RANGE[sub]}}}")
+    return "\n".join(out)
 
 
 def _graph_payload(G, corpus, testset: list[dict]) -> dict:
@@ -85,7 +107,8 @@ def build_report(cfg: dict, corpus, G, metrics: dict) -> Path:
         "audit": read_log(cfg["paths"]["output_dir"])[-25:],
         "targets": {"coverage": 0.8, "kappa": 0.6, "reduction": 0.5},
     }
-    html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    html = (TEMPLATE.replace("__FONTS__", _font_faces()).replace("__D3__", (ASSETS / D3_FILE).read_text("utf-8"))
+            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     p = out_dir(cfg, "report") / "index.html"
     p.write_text(html, "utf-8")
     return p
@@ -93,9 +116,7 @@ def build_report(cfg: dict, corpus, G, metrics: dict) -> Path:
 
 TEMPLATE = r"""<title>GraphEval-TH Results</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>__FONTS__</style>
 <style>
 /* Layout: evaluation notebook — verdict strip first, then one section per research question, evidence browsers last */
 :root {
@@ -303,7 +324,7 @@ footer { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--rul
   <footer id="foot"></footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>__D3__</script>
 <script>
 const D = __DATA__;
 const M = D.metrics, $ = s => document.querySelector(s);
@@ -315,7 +336,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 // ---------- header
 (function () {
   const m = D.manifest || {}, k = M.kg || {}, c = M.corpus || {};
-  const st = m.status === "approved" ? '<span class="chip good">อนุมัติแล้ว</span>' : m.status === "rejected" ? '<span class="chip bad">ไม่อนุมัติ</span>' : '<span class="chip warn">ฉบับร่าง รอผู้เชี่ยวชาญตรวจ</span>';
+  const st = m.status === "approved" ? '<span class="chip good">อนุมัติแล้ว</span>' : m.status === "rejected" ? '<span class="chip bad">ไม่อนุมัติ</span>' : '<span class="chip warn">ฉบับร่าง (ยังไม่มีผู้เชี่ยวชาญอนุมัติ)</span>';
   $("#meta").innerHTML = `<span>สร้างเมื่อ <b>${esc(D.generated)}</b></span><span>ตัวสร้างคำถาม <b>${esc(m.generator || "")}</b></span>
     <span>เอกสาร <b>${c.documents}</b> ไฟล์ · <b>${c.sections}</b> หัวข้อ · <b>${c.clauses}</b> ข้อ</span><span>seed <b class="mono">${m.seed}</b></span>${st}`;
 })();
@@ -327,7 +348,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
   const redOk = t.reduction >= T.reduction;
   const ku = kp && kp.criteria && kp.criteria["ใช้งานได้"] ? kp.criteria["ใช้งานได้"] : null, kv = ku ? ku.kappa : null;
   const stale = !!(kp && kp.stale);
-  const chip = (ok, pend) => pend ? '<span class="chip warn">รอข้อมูลผู้เชี่ยวชาญ</span>' : ok ? '<span class="chip good">✓ ผ่านเป้า</span>' : '<span class="chip bad">✗ ไม่ผ่านเป้า</span>';
+  const chip = (ok, pend) => pend ? '<span class="chip warn">ไม่ได้วัดในรอบนี้</span>' : ok ? '<span class="chip good">✓ ผ่านเป้า</span>' : '<span class="chip bad">✗ ไม่ผ่านเป้า</span>';
   const man = cov.manual, sel = cov.synthetic_selected_at_manual_size;
   const measured = t.assumptions && t.assumptions.review_minutes_source === "measured";
   $("#verdicts").innerHTML = `
@@ -336,7 +357,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
       <div class="tgt">เป้า ≥ 80% · ชุดเขียนเอง ${man ? pct(man.section_coverage) : "–"} (${man ? man.n_questions : 0} ข้อ)${sel && man ? ` · ที่ ${man.n_questions} ข้อเท่ากัน ระบบเลือกเองได้ ${pct(sel.section_coverage)}` : ""}</div></div>
     <div class="verdict"><div class="row"><h3>2 · ความเห็นตรงกันของผู้เชี่ยวชาญ</h3>${stale ? '<span class="chip warn">ผลของชุดทดสอบรุ่นก่อน</span>' : chip(kv != null && kv >= T.kappa, kv == null)}</div>
       <div class="big">${kv == null ? "κ = ?" : "κ = " + kv.toFixed(2)}</div>
-      <div class="tgt">เป้า Cohen's κ ≥ 0.6 · ${kv == null ? "ส่งชีตให้ผู้เชี่ยวชาญ 2 คนให้คะแนน " + (t.review_sample_size) + " ข้อ" : "AC1 " + (ku.gwet_ac1 ?? "–") + " · อนุมัติโดยทั้งคู่ " + pct(kp.approval_rate_both)}</div></div>
+      <div class="tgt">เป้า Cohen's κ ≥ 0.6 · ${kv == null ? "ยังไม่มีผู้เชี่ยวชาญให้คะแนน (ชีต " + (t.review_sample_size) + " ข้อพร้อมใช้)" : "AC1 " + (ku.gwet_ac1 ?? "–") + " · อนุมัติโดยทั้งคู่ " + pct(kp.approval_rate_both)}</div></div>
     <div class="verdict"><div class="row"><h3>3 · ลดเวลาสร้างชุดทดสอบ</h3>${chip(redOk)}</div>
       <div class="big">−${pct(t.reduction, 0)}</div>
       <div class="tgt">เป้า ≥ 50% · ${t.total_hours} ชม. เทียบ ${t.manual_baseline_hours} ชม. (เขียนเอง) · เวลาตรวจ${measured ? "วัดจริง" : "ตามสมมติฐาน"}</div></div>`;
@@ -425,7 +446,7 @@ function drawAccuracy() {
   const bt = M.synthetic.by_qtype, rows = D.rows;
   const hopOf = {}; rows.forEach(r => hopOf[r.t] = r.hop);
   const data = Object.entries(bt).map(([k, v]) => ({k, label: D.qtype_th[k] || k, hop: hopOf[k], ...v})).sort((a, b) => a.accuracy - b.accuracy);
-  const W = Math.max(300, host.clientWidth), bh = 22, gap = 8, m = {l: 150, r: 74, t: 6, b: 24};
+  const W = Math.max(300, host.clientWidth), bh = 22, gap = 8, m = {l: 150, r: 96, t: 6, b: 24};
   const H = m.t + m.b + data.length * (bh + gap);
   const x = d3.scaleLinear([0, 1], [m.l, W - m.r]);
   const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", "อัตราตอบถูกตามประเภทคำถาม");
@@ -551,7 +572,7 @@ $("#qmore").addEventListener("click", () => { shown += 50; renderQ(); });
 (function () {
   const kp = M.kappa;
   let h = `<h3>Cohen's kappa ระหว่างผู้เชี่ยวชาญ 2 คน</h3>`;
-  if (!kp) h += `<p class="small">ระบบสุ่มคำถาม ${M.time.review_sample_size} ข้อ (แบบแบ่งชั้นตามหมวดและระดับ) ไว้ในไฟล์ <span class="mono">outputs/annotation/expert_review_sheet.xlsx</span> ให้ทีม HR/QA 2 คนให้คะแนนแยกกัน 4 เกณฑ์ แล้วรัน <span class="mono">python -m grapheval kappa --file …</span> ผลจะขึ้นที่นี่</p><p class="small muted">ค่าที่ยังว่างอยู่เป็นความตั้งใจ ระบบไม่สร้างคะแนนผู้เชี่ยวชาญขึ้นเอง</p>`;
+  if (!kp) h += `<p class="small">ระบบสุ่มคำถาม ${M.time.review_sample_size} ข้อ (แบบแบ่งชั้นตามหมวดและระดับ) ไว้ในไฟล์ <span class="mono">outputs/annotation/expert_review_sheet.xlsx</span> ให้ทีม HR/QA 2 คนให้คะแนนแยกกัน 4 เกณฑ์ แล้วรัน <span class="mono">python -m grapheval kappa --file …</span> ผลจะขึ้นที่นี่</p><p class="small muted">โครงงานรอบนี้ไม่ได้จัดรอบให้ผู้เชี่ยวชาญให้คะแนน ค่า κ จึงว่าง ระบบไม่สร้างคะแนนผู้เชี่ยวชาญขึ้นเอง</p>`;
   else {
     const ci = e => e.kappa_ci95 ? ` <span class="muted small">(${e.kappa_ci95[0].toFixed(2)}–${e.kappa_ci95[1].toFixed(2)})</span>` : "";
     h += (kp.stale ? `<p class="note">ผลนี้มาจากชีตของชุดทดสอบรุ่นก่อน คำถามที่ผู้เชี่ยวชาญตรวจเปลี่ยนไปแล้ว ให้ส่งชีตใหม่ให้ตรวจก่อนสรุปผล</p>` : "") +
