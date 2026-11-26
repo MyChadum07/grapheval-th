@@ -56,18 +56,26 @@ is not measured in this project (say so; never fill in κ); objective 3 stays an
     fall back to rules. Do not apply the cap to the `ollama` backend.
 
 **C. Freeze the test set**
-- [ ] T6 Only if decision 3 = try LLM: copy `config.toml` to `config.ollama.toml` with `[paths] output_dir =
+- [x] T6 (2026-11-26: tried with Typhoon 12B in `outputs_ollama/`; chosen set = the offline template set in
+  `outputs/` (sha256 `68a970bf…`), because some LLM rewrites changed the meaning (GE-0028, GE-0017) and nobody will
+  review them; the LLM set stays a side experiment) Only if decision 3 = try LLM: copy `config.toml` to `config.ollama.toml` with `[paths] output_dir =
   "outputs_ollama"`, run `python -m grapheval run --config config.ollama.toml --provider ollama --stages rephrase`
   (~300 local calls, free; give the expected time from T4). Compare `lexical_overlap` and single/multi accuracy with
   `outputs/eval/metrics.json`. If the user picks the LLM set: copy `outputs_ollama/cache/llm/*` into
   `outputs/cache/llm/`, then run the same command on `config.toml`; every call is a cache hit, so `outputs/` gets
   exactly the set that was compared. Local models are not deterministic: never regenerate it without that cache.
-- [ ] T7 `/review-questions 20` on the chosen set; fix real problems in code or data and rerun (never edit outputs).
+- [x] T7 (2026-11-26: LLM pre-check of 20 questions, `outputs/review/llm_review.jsonl`: 17/20 correct, 15/20 natural.
+  Real bug: `Generator.comparison` used HR-LV-01#4.1 (5-day carry-over cap) as the annual leave entitlement ->
+  GE-0073/0074/0075 have wrong answers (3/300). Fix tried (skip an unqualified value when its subject has several
+  values in that unit) but it reshuffles 147/300 questions and every slide number, so it was reverted to keep the
+  frozen set; apply it after the presentation, then rerun both configs and redo T6/T11 comparisons) `/review-questions 20` on the chosen set; fix real problems in code or data and rerun (never edit outputs).
 - T8–T10 dropped (2026-11-26, user): no expert rating round, no κ, no real timings. `docs/rater_guide.md` and the
   60-row sheet stay as ready-made tools for later; the manifest stays `draft`.
 
 **D. Chatbot experiments for the demo (local model, no cost)**
-- [ ] T11 With `python -m hrbot` running, run the GraphEval batch (UI button, or `POST http://127.0.0.1:8100/api/run`
+- [x] T11 (2026-11-26: all 530, runs da54e301 rules 86.0% in 1.1 s, 93181200 4B 75.8% in 332 s, d2242c2e 12B 80.9%
+  in 647 s; `python scripts/compare_live_runs.py` -> `reports/chatbot_llm_comparison.md`; hrbot.toml now provider
+  ollama, model 12B, default_mode rules for the demo) With `python -m hrbot` running, run the GraphEval batch (UI button, or `POST http://127.0.0.1:8100/api/run`
   with `{"sample": 0}` = all 530; a fixed `sample` gives the same seeded items every time) for: rules mode, LLM with
   Typhoon 4B, LLM with Typhoon 12B (switch via `python -m hrbot setup` or `model =` in `hrbot.toml`, then restart).
   Runs are saved in `outputs/company/eval/live_runs/`. Summarize them in `reports/chatbot_llm_comparison.md`:
@@ -76,22 +84,26 @@ is not measured in this project (say so; never fill in κ); objective 3 stays an
   if rules-mode results stay the same and the tests pass.
 
 **E. Report and presentation**
-- [ ] T13 Make the HTML reports work without internet (hrbot and Ollama already do). `grapheval/report.py` loads d3
+- [x] T13 (2026-11-26: d3 + fonts in `grapheval/assets/` with licences, inlined by `report.py`; checked with every
+  non-local request blocked: file://, :8100/report/ and :8000 load with no request out; test added) Make the HTML reports work without internet (hrbot and Ollama already do). `grapheval/report.py` loads d3
   7.8.5 from cdnjs and three Google Fonts (Bai Jamjuree, IBM Plex Sans Thai, IBM Plex Mono): bundle them (d3 is BSD,
   the fonts OFL, keep the licence files) and reference the local copies. Check `outputs/report/index.html` and
   `http://127.0.0.1:8100/report/` with the network off.
-- [ ] T14 Export the report charts as PNG into `reports/figures/` (a `python -m grapheval figures` command with
+- [x] T14 (2026-11-26: `python scripts/export_figures.py [--config config.company.toml]` -> `reports/figures/`
+  and `reports/figures/company/`, Playwright screenshots of the report) Export the report charts as PNG into `reports/figures/` (a `python -m grapheval figures` command with
   matplotlib, or Playwright screenshots of the HTML report).
-- [ ] T15 `/final-report` → `reports/final_report_draft.md`. Say plainly that objective 2 (κ) was not measured
+- [x] T15 (2026-11-26: `reports/final_report_draft.md`, backing material for the slides, T11 section filled) `/final-report` → `reports/final_report_draft.md`. Say plainly that objective 2 (κ) was not measured
   (no expert round) and objective 3 uses assumed timings. Put the demo company and T11 results in their own section.
 - [x] T16 (2026-11-26: made in Claude chat instead, as a claude.ai Slides deck of 22 slides in the proposal's order
   with Thai speaker notes; no `docs/slides_outline.md`. Local copy, preview and notes in `presentation/`; check = T19)
   If slides are required: a Thai outline in `docs/slides_outline.md` in the proposal's order (problem →
   objectives → method → results vs targets → live demo → Responsible AI → limitations → next step with the EZ
   chatbot), then the deck in the format the user wants.
-- [ ] T17 Rehearse `docs/demo_script.md` on the presentation laptop: model warm (`ollama ps`), simulated bugs OFF,
+- [ ] T17 (2026-11-26 partly: every demo question checked over the API in rules mode, both bugs included; E19 does
+  not show the calendar bug, script now uses E26; `presentation/presenter_script.xlsx` = talk script, demo steps,
+  Q&A. Left for the user: rehearse on the presentation laptop/projector) Rehearse `docs/demo_script.md` on the presentation laptop: model warm (`ollama ps`), simulated bugs OFF,
   rules mode as the fallback if the GPU or LLM fails, browser zoom for the projector.
-- [ ] T18 Update `reports/project_status.xlsx` (yellow status cells only) and any README numbers that changed.
+- [x] T18 (2026-11-26: status/notes cells and README: tests 65, offline report, κ not measured, T11 file) Update `reports/project_status.xlsx` (yellow status cells only) and any README numbers that changed.
 - [x] T19 (2026-11-26: presentation/REVIEW.md; all numbers match except an unsourced "1.1 s" on botrun; check 0 issues;
   to fix: Yu et al. (2022) not found -> Kumar et al. (2019, ISWC), 12 vs 8 weeks on scope/plan; deck files not edited;
   after dropping T8–T10, slides that say "รอผล" for κ must say "not measured" instead, see REVIEW.md section 5)
