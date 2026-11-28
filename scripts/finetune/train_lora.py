@@ -51,6 +51,10 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
 
+    free, total = torch.cuda.mem_get_info()
+    if free < total - 3 * 2**30:   # Windows spills into shared memory instead of failing: ~8x slower steps
+        print(f"WARNING: only {free / 2**30:.1f} of {total / 2**30:.1f} GB VRAM free; unload Ollama models first "
+              "(ollama ps / ollama stop <model>)", flush=True)
     random.seed(a.seed)
     torch.manual_seed(a.seed)
     out = Path(a.out)

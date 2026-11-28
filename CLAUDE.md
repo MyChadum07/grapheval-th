@@ -84,10 +84,12 @@ is not measured in this project (say so; never fill in κ); objective 3 stays an
   if rules-mode results stay the same and the tests pass.
 - [x] T20 (2026-11-28, user request: make the model smarter / try a bigger one) Typhoon 2.5 30B-A3B runs (26% CPU
   offload, 76 tok/s) but scores 77.5% < 12B 80.9% on all 530, so hrbot.toml stays 12B. LoRA fine-tune of the 4B on 260
-  examples (12B answers accepted by GraphEval; held-out = even-numbered employees + half the policy questions):
-  held-out 80.4% vs 76.0% for the untrained 4B in the same bf16 format (McNemar p = 0.05; worse on annual_entitlement
-  and approver). Code `scripts/finetune/`, results `reports/finetune.md`; weights in `outputs/company/sft/`
-  (gitignored) and Ollama models `typhoon4b-hr` / `typhoon4b-base`; training venv `.venv` (CUDA torch).
+  examples (12B answers accepted by GraphEval; held-out = even-numbered employees + half the policy questions).
+  Round 2 (2026-11-28, user allowed llama.cpp): `flaw()` filter on teacher answers, Q4_K_M via llama-quantize b12818
+  -> `typhoon4b-hr2-q4` held-out 86.0% (rules 86.3%, 12B 79.7%, untrained 4B Q4 76.8%, McNemar p = 1e-5) at 5.4 s per
+  answer; now `model` in hrbot.toml (default_mode still rules). Code `scripts/finetune/`, results
+  `reports/finetune.md`; weights in `outputs/company/sft/` (gitignored); training venv `.venv` (CUDA torch); unload
+  Ollama models before training (VRAM spill = ~8x slower). The model exists only in this machine's Ollama.
 
 **E. Report and presentation**
 - [x] T13 (2026-11-26: d3 + fonts in `grapheval/assets/` with licences, inlined by `report.py`; checked with every

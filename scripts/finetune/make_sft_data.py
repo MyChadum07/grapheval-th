@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import json
 import sys
 import time
@@ -139,12 +140,52 @@ def prompt_of(w: dict) -> str:
             f"<ระเบียบ>\n{ctx}\n</ระเบียบ>\n\n" + TASK.get(w["kind"], TASK["policy"]))
 
 
+_ODD_CHAR = re.compile(r"[^฀-๿\x09\x0A\x20-\x7E•–—“”‘’…×]")   # Bengali look-alikes, stray accents ...
+_ASKS_LEFT = re.compile(r"เหลือ|อีกกี่|อีกเท่า|คงเหลือ")
+
+
+def _near_miss(a: str, b: str) -> bool:
+    """One edit apart (a misspelt name such as สมศักธิ์ for สมศักดิ์)."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    s, l = sorted((a, b), key=len)
+    return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
+
+
+def flaw(text: str, question: str, names: list[str]) -> str | None:
+    """Why a judged-correct teacher answer is still a bad training target (GraphEval checks facts, not style)."""
+    if _ODD_CHAR.search(text):
+        return "odd character"
+    if "ครับ" in text:
+        return "male particle (the bot speaks with ค่ะ)"
+    first = re.split(r"ค่ะ|นะคะ|\n", text, maxsplit=1)[0]
+    if "เหลือ" in first and not _ASKS_LEFT.search(question):
+        return "opens with a remaining balance that was not asked"
+    for tok in re.findall(r"[฀-๿]+", text):
+        for n in names:
+            if len(n) >= 4 and _near_miss(tok[:len(n)], n) and not tok.startswith(n):
+                return f"misspelt name {tok[:len(n)]} ({n})"
+    return None
+
+
 def cmd_export(_a) -> None:
     rows = {r["qid"]: r for r in load("prompts.jsonl")}
+    emps = json.loads((ROOT / "data/company/employees.json").read_text("utf-8"))
+    names = sorted({e[k] for e in emps for k in ("first_name", "last_name")}, key=len, reverse=True)
     best: dict[str, str] = {}
+    flaws: dict[str, int] = {}
     for s in load("samples.jsonl"):
-        if s["correct"] and s["qid"] not in best:
-            best[s["qid"]] = s["text"]
+        if not s["correct"] or s["qid"] in best or s["qid"] not in rows:
+            continue
+        why = flaw(s["text"], rows[s["qid"]]["writer"]["question"], names)
+        if why:
+            kind = why.split(" (")[0] if not why.startswith("misspelt") else "misspelt name"
+            flaws[kind] = flaws.get(kind, 0) + 1
+            continue
+        best[s["qid"]] = s["text"]
+    print("rejected teacher samples:", flaws)
     out, src = [], {"teacher": 0, "rules": 0, "skipped": 0}
     for qid, r in rows.items():
         if r["split"] != "train" or not r["writer"]:

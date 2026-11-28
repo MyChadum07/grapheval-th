@@ -5,7 +5,7 @@
 [llm]
 enabled = "auto"        # "auto" = เปิดเองเมื่อพบ key ใน .env หรือ Ollama บนเครื่อง · true = เปิด · false = ปิด
 provider = "ollama"     # "auto" (key ที่พบก่อน ถ้าไม่มีใช้ Ollama) | anthropic | openai | typhoon | gemini | ollama | claude_code | openai_compat
-model = "scb10x/typhoon2.1-gemma3-12b"         # เว้นว่าง = รุ่นแนะนำ (Ollama: โมเดล Typhoon ที่ติดตั้งไว้)  ดูรุ่นที่ใช้ได้: python -m hrbot models
+model = "typhoon4b-hr2-q4"         # fine-tuned 4B (reports/finetune.md); เดิม scb10x/typhoon2.1-gemma3-12b · เว้นว่าง = รุ่นแนะนำ (Ollama: โมเดล Typhoon ที่ติดตั้งไว้)  ดูรุ่นที่ใช้ได้: python -m hrbot models
 base_url = ""      # ใช้กับ openai_compat / ollama / gateway ขององค์กร (เว้นว่าง = ค่าของ provider)
 api_key_env = ""  # ชื่อตัวแปรใน .env ที่เก็บ key (เว้นว่าง = ค่ามาตรฐานของ provider)
 default_mode = "rules" # หน้าเว็บเริ่มที่ "llm" หรือ "rules" (ระบบกฎ)
