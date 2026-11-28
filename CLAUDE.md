@@ -109,7 +109,8 @@ is not measured in this project (say so; never fill in κ); objective 3 stays an
   chatbot), then the deck in the format the user wants.
 - [ ] T17 (2026-11-26 partly: every demo question checked over the API in rules mode, both bugs included; E19 does
   not show the calendar bug, script now uses E26; `presentation/presenter_script.xlsx` = talk script, demo steps,
-  Q&A. Left for the user: rehearse on the presentation laptop/projector) Rehearse `docs/demo_script.md` on the presentation laptop: model warm (`ollama ps`), simulated bugs OFF,
+  Q&A. 2026-11-28: deck Version 13 published from Claude Code (23 slides, new `finetune` slide 19), presenter sheet,
+  demo script and explainer updated for the fine-tuned model. Left for the user: rehearse on the presentation laptop/projector) Rehearse `docs/demo_script.md` on the presentation laptop: model warm (`ollama ps`), simulated bugs OFF,
   rules mode as the fallback if the GPU or LLM fails, browser zoom for the projector.
 - [x] T18 (2026-11-26: status/notes cells and README: tests 65, offline report, κ not measured, T11 file) Update `reports/project_status.xlsx` (yellow status cells only) and any README numbers that changed.
 - [x] T19 (2026-11-26: presentation/REVIEW.md; all numbers match except an unsourced "1.1 s" on botrun; check 0 issues;

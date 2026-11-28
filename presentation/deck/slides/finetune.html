@@ -1,0 +1,25 @@
+<section id="finetune">
+<p class="eyebrow">ส่วนขยาย · เทรนโมเดลเฉพาะงาน</p>
+<h2 class="title">โมเดลใหญ่กว่าไม่ได้ตอบดีกว่า: เทรน 4B ให้ตรงงาน</h2>
+<div class="bars" style="gap:12px">
+<div class="bar"><div><p class="name">4B ก่อนเทรน</p><p class="sub">2.5 GB · 5.9 วินาทีต่อคำตอบ</p></div><div class="track"><div class="fill grey" style="width:691px"></div></div><p class="val">76.8%</p></div>
+<div class="bar"><div><p class="name">30B-A3B ไม่เทรน</p><p class="sub">19 GB · 12.8 วินาที</p></div><div class="track"><div class="fill grey" style="width:698px"></div></div><p class="val">77.5%</p></div>
+<div class="bar"><div><p class="name">12B ไม่เทรน</p><p class="sub">7.8 GB · 9.8 วินาที</p></div><div class="track"><div class="fill mid" style="width:717px"></div></div><p class="val">79.7%</p></div>
+<div class="bar"><div><p class="name">4B เทรนแล้ว</p><p class="sub">2.5 GB · 5.4 วินาที</p></div><div class="track"><div class="fill" style="width:774px"></div></div><p class="val">86.0%</p></div>
+<div class="bar"><div><p class="name">ระบบกฎ (ไม่มี LLM)</p><p class="sub">เส้นอ้างอิง</p></div><div class="track"><div class="fill grey" style="width:777px"></div></div><p class="val">86.3%</p></div>
+</div>
+<p class="small muted" style="margin-top:16px">ตอบถูกบน held-out 271 ข้อที่ไม่เคยใช้เทรน (พนักงานเลขคู่ทั้งหมด และคำถามระเบียบครึ่งหนึ่ง) ทุกตัว Q4 บน RTX 5070 Ti</p>
+<div class="grid3" style="margin-top:20px">
+<div class="panel tint"><h3>เทรนอย่างไร</h3><p class="small">12B เขียนคำตอบ GraphEval-TH คัดเฉพาะข้อที่ถูก ได้ 260 ตัวอย่าง เทรน LoRA ราว 20 นาที</p></div>
+<div class="panel tint"><h3>ข้อมูลสำคัญกว่าจำนวน</h3><p class="small">รอบแรก 79.7% ตัดคำตอบที่ถูก แต่ติดนิสัยไม่ดีออก 60 ข้อ รอบสองได้ 86.0%</p></div>
+<div class="panel outline"><h3>วัดอย่างยุติธรรม</h3><p class="small">ตัวเทียบคือ 4B ตัวเดิมผ่านขั้นตอนเดียวกัน ถูกเพิ่ม 29 ข้อ ผิดเพิ่ม 4 ข้อ (McNemar p &lt; 0.001)</p></div>
+</div>
+<div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
+<aside>คำถามที่ตามมาคือ ถ้าอยากให้โหมด LLM แม่นขึ้น ควรใช้โมเดลใหญ่ขึ้นไหม ผมลองทั้งสองทาง
+ทางแรก เปลี่ยนเป็น Typhoon 2.5 30B-A3B ขนาด 19 GB รันบนเครื่องนี้ได้แต่ล้นการ์ดจอ ต้องให้ CPU ช่วย ผลคือได้ 77.5% ต่ำกว่า 12B และช้าที่สุด โมเดลใหญ่ชอบเล่าเกินที่ถาม เช่น ถามสิทธิ์ลาแต่ตอบยอดคงเหลือ
+ทางที่สอง เทรนโมเดล 4B ตัวเล็กให้ตรงงาน ให้ 12B เขียนคำตอบข้อละ 3 แบบ ให้ GraphEval-TH คัดเฉพาะคำตอบที่ถูก ได้ 260 ตัวอย่าง แล้วเทรนแบบ LoRA บนการ์ดจอเครื่องนี้ราว 20 นาที ไม่เสียเงิน
+บทเรียนสำคัญคือคุณภาพข้อมูล รอบแรกได้ 79.7% เพราะคำตอบที่ตัวตัดสินบอกว่าถูก บางข้อมีนิสัยไม่ดี เช่น ถามผู้อนุมัติแต่ขึ้นต้นด้วยยอดวันลาคงเหลือ มีอักษรแปลกปน หรือสะกดชื่อผิด รอบสองตัด 60 ข้อนี้ออก ได้ 86.0% เท่าระบบกฎ
+วัดบนชุด held-out 271 ข้อที่ไม่เคยใช้เทรน คือคำถามของพนักงานเลขคู่ทั้งหมดและคำถามระเบียบครึ่งหนึ่ง ตัวเทียบคือ 4B ตัวเดิมที่ผ่านขั้นตอนแปลงไฟล์เดียวกัน ถูกเพิ่ม 29 ข้อ ผิดเพิ่ม 4 ข้อ ทดสอบ McNemar p น้อยกว่า 0.001
+ข้อสรุป ถ้าแบ่งงานดี ให้ระบบกฎคิดตัวเลข LLM แค่เรียบเรียง โมเดลเล็กที่เทรนเฉพาะงานชนะโมเดลใหญ่ทั่วไป เร็วกว่าเกือบเท่าตัว และใช้การ์ดจอน้อยกว่า
+ข้อจำกัด ข้อมูลเทรนมาจากบริษัทจำลองบริษัทเดียว และผมออกแบบตัวกรองหลังเห็นผลรอบแรก ตัวเลขจริงกับคำถามใหม่อาจต่ำกว่านี้เล็กน้อย</aside>
+</section>

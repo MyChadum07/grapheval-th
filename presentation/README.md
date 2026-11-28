@@ -1,7 +1,7 @@
 # สไลด์นำเสนอผลโครงงาน GraphEval-TH (สำเนาในเครื่อง)
 
 ตัวจริงคือสไลด์บน claude.ai: https://claude.ai/artifact/5BHwCAvJGMrBo9k9nnVo53
-สำเนานี้ตรงกับเวอร์ชัน `1795680182-a4d6` (26 พ.ย. 2569): 22 หน้า เรียงตาม 10 องค์ประกอบของข้อเสนอ
+สำเนานี้ตรงกับเวอร์ชัน `1795877205-ba4d` (Version 13, 28 พ.ย. 2569, อัปโหลดจาก Claude Code): 23 หน้า เรียงตาม 10 องค์ประกอบของข้อเสนอ
 แทรกผลจริงตามตัวชี้วัด และช่วงสาธิตแชทบอท บันทึกผู้บรรยายอยู่ใน `<aside>` ของแต่ละหน้า (ใช้แทนรายงานฉบับเขียน)
 
 **แก้ไฟล์ในโฟลเดอร์นี้ สไลด์บน claude.ai ไม่เปลี่ยนตาม** ดูหัวข้อ "ส่งการแก้ไขกลับ" ด้านล่าง
@@ -61,7 +61,8 @@ python presentation/preview.py --check    # + presentation/_check/NN-<id>.png �
 | 13 | obj23 | 32 ชม., 2 ชม., 0.78 วินาที, 2.09 ชม. ลด 93.5% | `time` ในไฟล์ metrics ทั้งสอง, `config.toml` |
 | 15–17 | modes, botrun, bugs | 102 ข้อ 100%, 99 ข้อ 72.7%, 329 ข้อ 85.7%, 42 ข้อ 95.2%, 530 ข้อราว 1.1 วินาที, ครอบคลุม 38.6 เทียบ 98.6, OPD 0/22 PVD 0/14 เบี้ยขยัน 0/11, บั๊ก 81.2% (ผิด 7 คน) และ 77.8% | `outputs/company/eval/metrics.json` (`synthetic` `manual` `persona.by_template` `coverage`), README ตารางผลบอท, ภาพใน `assets/` |
 | 18 | localllm | ขนาดไฟล์/VRAM, เวลา, token/s, 11,231 จาก 16,303 MiB | `reports/local_llm.md` |
-| 19 | responsible | PDPA 0/0/2, โควตา 105/97/98, ครอบคลุมรายหมวด 100/96.2/100, ชุดเขียนเองหมวดเงินเดือน 41.7 | `metrics` `pdpa` `synthetic.composition` `coverage.by_category_*` |
+| 19 | finetune | held-out 271: 76.8 / 77.5 / 79.7 / 86.0 / 86.3%, วินาทีต่อคำตอบ 5.9 / 12.8 / 9.8 / 5.4, 260 ตัวอย่าง, ตัด 60, 29/4 p < 0.001 | `reports/finetune.md`, `reports/finetune_heldout.md` |
+| 20 | responsible | PDPA 0/0/2, โควตา 105/97/98, ครอบคลุมรายหมวด 100/96.2/100, ชุดเขียนเองหมวดเงินเดือน 41.7 | `metrics` `pdpa` `synthetic.composition` `coverage.by_category_*` |
 
 ## ส่งการแก้ไขกลับ
 
