@@ -82,6 +82,12 @@ is not measured in this project (say so; never fill in κ); objective 3 stays an
   accuracy per group and template, share of answers written by the LLM vs fallbacks, seconds per answer.
 - [ ] T12 (2026-11-25, user request: new SYSTEM/TASK prompts, `off_topic` intent (BM25 < 3, or < 5 and no HR word), document-code guard, chat-style opener strip; all 572 rule answers unchanged; LLM runs of T11 not yet compared) (optional) `/analyze-failures` on the LLM runs. Change the prompt (`SYSTEM` in `hrbot/llm_writer.py`) only
   if rules-mode results stay the same and the tests pass.
+- [x] T20 (2026-11-28, user request: make the model smarter / try a bigger one) Typhoon 2.5 30B-A3B runs (26% CPU
+  offload, 76 tok/s) but scores 77.5% < 12B 80.9% on all 530, so hrbot.toml stays 12B. LoRA fine-tune of the 4B on 260
+  examples (12B answers accepted by GraphEval; held-out = even-numbered employees + half the policy questions):
+  held-out 80.4% vs 76.0% for the untrained 4B in the same bf16 format (McNemar p = 0.05; worse on annual_entitlement
+  and approver). Code `scripts/finetune/`, results `reports/finetune.md`; weights in `outputs/company/sft/`
+  (gitignored) and Ollama models `typhoon4b-hr` / `typhoon4b-base`; training venv `.venv` (CUDA torch).
 
 **E. Report and presentation**
 - [x] T13 (2026-11-26: d3 + fonts in `grapheval/assets/` with licences, inlined by `report.py`; checked with every

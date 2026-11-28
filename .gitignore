@@ -11,3 +11,4 @@ data/company/runtime/
 outputs/company/eval/live_runs/
 !.env.example
 hrbot.toml.bak
+outputs/company/sft/
