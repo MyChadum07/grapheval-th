@@ -7,7 +7,7 @@
 
 **เว็บไซต์:** https://mychadum07.github.io/grapheval-th/ — รายงานผลการทดลองหลัก รายงานบริษัทสาธิต สไลด์ และคู่มืออธิบายโครงงาน
 (หน้านิ่งที่ `.github/workflows/pages.yml` สร้างจาก `site/index.html`, `outputs/report/`, `outputs/company/report/` และ `presentation/`
-ทุกครั้งที่ push ขึ้น `main` แชทบอทตัวจริงยังต้องรันในเครื่องด้วย `python -m hrbot`)
+ทุกครั้งที่ push ขึ้น `master` แชทบอทตัวจริงยังต้องรันในเครื่องด้วย `python -m hrbot`)
 
 ---
 
