@@ -25,7 +25,7 @@ ASSETS = HERE / "assets"
 OUT_HTML = HERE / "preview.html"
 OUT_NOTES = HERE / "speaker_notes.md"
 CHECK_DIR = HERE / "_check"
-SOURCE_VERSION = "1795680182-a4d6"  # artifact version this copy was taken from (2026-11-26)
+SOURCE_VERSION = "1795894957-b4b0"  # artifact version this copy was taken from (2026-11-29)
 
 ASIDE_RE = re.compile(r"<aside>(.*?)</aside>", re.S)
 TITLE_RE = re.compile(r'<(h1|h2)[^>]*class="[^"]*\b(?:title|display)\b[^"]*"[^>]*>(.*?)</\1>', re.S)

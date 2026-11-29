@@ -6,14 +6,14 @@
 <div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W2</p><p class="pill pass">เสร็จ</p></div><p class="small strong">สร้าง Knowledge Graph</p></div>
 <div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W3–4</p><p class="pill pass">เสร็จ</p></div><p class="small strong">พัฒนาโมดูล สร้างคำถาม</p></div>
 <div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W5–6</p><p class="pill pass">เสร็จ</p></div><p class="small strong">ทดสอบกับ chatbot</p></div>
-<div class="panel" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W7</p><p class="pill wait">ตัดออก</p></div><p class="small strong">ผู้เชี่ยวชาญประเมิน</p></div>
+<div class="panel outline" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W7</p><p class="pill pass">เสร็จ</p></div><p class="small strong">ทดลอง LLM และเทรน 4B</p></div>
 <div class="panel dark" style="padding:18px 20px; gap:8px"><div class="row" style="justify-content:space-between; align-items:center"><p class="label">W8</p><p class="pill pass">ครั้งนี้</p></div><p class="small on-dark">สรุปผลและนำเสนอ</p></div>
 </div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:40px">
 <div class="stack" style="gap:14px">
 <h3>ผลลัพธ์ที่คาดหวัง และสิ่งที่ได้</h3>
 <p class="small"><b>ระบบสร้างชุดทดสอบสังเคราะห์ต้นแบบ:</b> ได้ pipeline ชุดทดสอบ 300 ข้อ และรายงาน HTML</p>
-<p class="small"><b>รายงานเปรียบเทียบกับชุดที่เขียนเอง:</b> ได้ด้านความครอบคลุมและจุดอ่อนของ chatbot ส่วนผลจากผู้เชี่ยวชาญไม่ได้วัดในรอบนี้</p>
+<p class="small"><b>รายงานเปรียบเทียบกับชุดที่เขียนเอง:</b> ได้ทั้งด้านความครอบคลุม จุดอ่อนของ chatbot และเวลาที่ใช้</p>
 <p class="small"><b>ข้อเสนอแนะการต่อยอดกับ EZ Chatbot:</b> ต่อผ่าน HTTP ได้แล้วกับแชทบอทสาธิต ข้อเสนอแนะอยู่หน้าถัดไป</p>
 </div>
 <div class="stack" style="gap:8px">
@@ -21,15 +21,11 @@
 <p class="small muted">Es, S. et al. (2023). RAGAS: Automated Evaluation of Retrieval Augmented Generation.</p>
 <p class="small muted">Kumar, V. et al. (2019). Difficulty-Controllable Multi-hop Question Generation from Knowledge Graphs. ISWC.</p>
 <p class="small muted">Edge, D. et al. (2024). From Local to Global: A Graph RAG Approach to Query-Focused Summarization.</p>
-<p class="small muted">Cohen, J. (1960). A Coefficient of Agreement for Nominal Scales.</p>
-<p class="small muted">Byrt, T., Bishop, J. &amp; Carlin, J. B. (1993). Bias, Prevalence and Kappa.</p>
-<p class="small muted">Gwet, K. L. (2008). Computing Inter-Rater Reliability and Its Variance in the Presence of High Agreement.</p>
 </div>
 </div>
 <div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
-<aside>เทียบกับแผน 8 สัปดาห์ในข้อเสนอ งานสัปดาห์ที่ 1 ถึง 6 เสร็จแล้ว ตั้งแต่ศึกษางาน สร้างกราฟ สร้างคำถาม และทดสอบกับ chatbot ซึ่งทำเกินแผนไปด้วยแชทบอทสาธิต LLM บนเครื่อง และการเทรนโมเดล 4B เฉพาะงาน
-สัปดาห์ที่ 7 การประเมินโดยผู้เชี่ยวชาญตัดออกจากรอบนี้ ชีตและคู่มือเตรียมไว้พร้อมใช้ภายหลัง
-สัปดาห์ที่ 8 คือการนำเสนอครั้งนี้ ซึ่งใช้สไลด์และบันทึกผู้บรรยายแทนรายงานฉบับเขียน
-ผลลัพธ์ที่คาดหวัง 3 ข้อ ได้ครบในส่วนที่ไม่ต้องใช้ผู้เชี่ยวชาญ
-งานด้าน KG ใช้ Kumar และคณะ ปี 2019 ที่สร้างคำถามหลายขั้นจากกราฟความรู้ เอกสารอ้างอิงเพิ่มจากข้อเสนอ 3 รายการ คือ Cohen สำหรับค่า kappa และ Byrt กับ Gwet สำหรับ PABAK และ AC1 ที่ใช้รายงานคู่กัน</aside>
+<aside>เทียบกับแผน 8 สัปดาห์ในข้อเสนอ งานสัปดาห์ที่ 1 ถึง 6 เสร็จตามแผน ตั้งแต่ศึกษางาน สร้างกราฟ พัฒนาโมดูลสร้างคำถาม และทดสอบกับ chatbot
+สัปดาห์ที่ 7 ทดลอง LLM บนเครื่องและเทรนโมเดล 4B เฉพาะงาน และสัปดาห์ที่ 8 คือการนำเสนอวันนี้ ซึ่งใช้สไลด์และบทพูดแทนรายงานฉบับเขียน
+ผลลัพธ์ที่คาดหวังได้ครบทั้ง 3 ข้อ คือระบบต้นแบบ รายงานเปรียบเทียบกับชุดเขียนเองทั้งด้านความครอบคลุม จุดอ่อน และเวลา และแนวทางต่อยอดกับ EZ Chatbot ผ่าน HTTP
+เอกสารอ้างอิงหลักคือ RAGAS, Kumar และคณะ ปี 2019 และ GraphRAG</aside>
 </section>

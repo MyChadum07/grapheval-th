@@ -3,14 +3,20 @@
 <h2 class="title">จุดอ่อนของ chatbot ที่ชุดสังเคราะห์เผยให้เห็น</h2>
 <div style="display:flex; gap:56px">
 <div class="bars narrow" style="width:1110px; flex:none">
+<div style="display:flex; justify-content:space-between; align-items:center">
 <p class="group">chatbot ต้นแบบตอบถูก แยกตามระดับคำถาม</p>
+<div class="keys" style="gap:28px">
+<div class="key"><div class="sw"></div><p class="kt">single-hop</p></div>
+<div class="key"><div class="sw orange"></div><p class="kt">multi-hop</p></div>
+</div>
+</div>
 <div class="bar"><p class="name">single-hop (171 ข้อ)</p><div class="track"><div class="fill" style="width:537px"></div></div><p class="val">95.9%</p></div>
-<div class="bar"><p class="name">multi-hop (129 ข้อ)</p><div class="track"><div class="fill" style="width:304px"></div></div><p class="val">54.3%</p></div>
+<div class="bar"><p class="name">multi-hop (129 ข้อ)</p><div class="track"><div class="fill orange" style="width:304px"></div></div><p class="val">54.3%</p></div>
 <p class="group" style="margin-top:20px">แยกชนิดของ multi-hop</p>
-<div class="bar"><p class="name">เปรียบเทียบ (48 ข้อ)</p><div class="track"><div class="fill" style="width:234px"></div></div><p class="val">41.7%</p></div>
-<div class="bar"><p class="name">รวบรวมรายการ (12 ข้อ)</p><div class="track"><div class="fill" style="width:234px"></div></div><p class="val">41.7%</p></div>
-<div class="bar"><p class="name">เชื่อมข้ามเอกสาร (58 ข้อ)</p><div class="track"><div class="fill" style="width:348px"></div></div><p class="val">62.1%</p></div>
-<div class="bar"><p class="name">ขั้นตอนการใช้สิทธิ์ (11 ข้อ)</p><div class="track"><div class="fill" style="width:458px"></div></div><p class="val">81.8%</p></div>
+<div class="bar"><p class="name">เปรียบเทียบ (48 ข้อ)</p><div class="track"><div class="fill orange" style="width:234px"></div></div><p class="val">41.7%</p></div>
+<div class="bar"><p class="name">รวบรวมรายการ (12 ข้อ)</p><div class="track"><div class="fill orange" style="width:234px"></div></div><p class="val">41.7%</p></div>
+<div class="bar"><p class="name">เชื่อมข้ามเอกสาร (58 ข้อ)</p><div class="track"><div class="fill orange" style="width:348px"></div></div><p class="val">62.1%</p></div>
+<div class="bar"><p class="name">ขั้นตอนการใช้สิทธิ์ (11 ข้อ)</p><div class="track"><div class="fill orange" style="width:458px"></div></div><p class="val">81.8%</p></div>
 </div>
 <div class="panel" style="width:498px; flex:none; gap:18px">
 <p class="label">ทำไมชุดเขียนเองมองไม่เห็นจุดนี้</p>
@@ -20,11 +26,10 @@
 </div>
 </div>
 <div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
-<aside>หน้านี้ตอบว่าชุดทดสอบที่ครอบคลุมกว่ามีประโยชน์อย่างไร
-chatbot ต้นแบบ ค้นด้วย BM25 แล้วดึงข้อความมาตอบ ตอบคำถามขั้นเดียวถูก 95.9% แต่คำถามหลายขั้นถูกแค่ 54.3%
-ที่แย่สุดคือคำถามเปรียบเทียบและรวบรวมรายการ ถูกแค่ 41.7%
-จุดนี้ชุดเขียนเองมองไม่เห็น เพราะมีคำถามหลายขั้นแค่ 3 ข้อ ซึ่ง chatbot ตอบผิดทั้งหมด
-แต่ต้องระวังอีกด้าน คำถามแม่แบบใช้คำเดียวกับเอกสารถึง 85.6% ทำให้ BM25 ค้นเจอง่าย คะแนนขั้นเดียวจึงอาจสูงเกินจริง
-ส่วนชุดเขียนเองใช้ภาษาพูด chatbot จึงตอบถูกแค่ 46.7%
+<aside>ชุดทดสอบที่ครอบคลุมกว่ามีประโยชน์อย่างไร หน้านี้ตอบครับ
+chatbot ต้นแบบค้นข้อระเบียบด้วย BM25 แล้วดึงข้อความมาตอบ ตอบคำถามขั้นเดียวถูก 95.9% แต่คำถามหลายขั้น คือแท่งสีส้ม ถูกแค่ 54.3%
+ที่แย่ที่สุดคือคำถามเปรียบเทียบและคำถามรวบรวมรายการ ถูกแค่ 41.7% ส่วนเชื่อมข้ามเอกสาร 62.1% และขั้นตอนการใช้สิทธิ์ 81.8%
+จุดอ่อนนี้ชุดเขียนเองมองไม่เห็น เพราะมีคำถามหลายขั้นแค่ 3 ข้อ และ chatbot ตอบผิดทั้ง 3 ข้อ
+แต่ผมต้องยอมรับอีกด้านด้วยครับ คำถามแม่แบบใช้คำซ้ำกับเอกสารถึง 85.6% ทำให้ BM25 ค้นเจอง่าย คะแนนขั้นเดียวจึงอาจสูงเกินจริง ส่วนชุดเขียนเองใช้ภาษาพูด เช่น ลาพักร้อน โอที chatbot จึงตอบถูกแค่ 46.7%
 นี่คือเหตุผลที่หน้าถัดไปผมลองให้ LLM เกลาคำถามให้เป็นภาษาพูด</aside>
 </section>

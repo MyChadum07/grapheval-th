@@ -1,43 +1,38 @@
 <section id="kg">
 <p class="eyebrow">องค์ประกอบ 06 · ส่วน B: ความรู้และการออกแบบ</p>
-<h2 class="title">ตัวอย่าง Knowledge Graph จากระเบียบการลาอุปสมบท</h2>
-<div style="display:flex; gap:48px">
-<!-- C 460,240,240,120  N1 0,0,340,120  N2 820,0,340,120  N3 0,240,340,120  N4 820,240,340,120  N5 0,480,340,120  N6 410,480,340,120  N7 820,480,340,120 -->
-<div class="kg" style="width:1160px; height:600px; flex:none">
-<div class="node center" style="left:460px; top:240px; width:240px; height:120px"><p class="ntitle">ลาอุปสมบท</p><p class="ndesc">HR-LV-03 ข้อ 3</p></div>
-<div class="node" style="left:0px; top:0px; width:340px; height:120px"><p class="ntitle">พนักงานชาย</p><p class="ndesc">ผู้มีสิทธิ์ ข้อ 3.1</p></div>
-<div class="node" style="left:820px; top:0px; width:340px; height:120px"><p class="ntitle">อายุงาน 2 ปีขึ้นไป</p><p class="ndesc">เงื่อนไข ข้อ 3.1</p></div>
-<div class="node" style="left:0px; top:240px; width:340px; height:120px"><p class="ntitle">15 วัน ได้รับค่าจ้าง</p><p class="ndesc">จำนวนวันลา ข้อ 3.1</p></div>
-<div class="node" style="left:820px; top:240px; width:340px; height:120px"><p class="ntitle">1 ครั้งตลอดอายุงาน</p><p class="ndesc">จำนวนครั้ง ข้อ 3.2</p></div>
-<div class="node hit" style="left:0px; top:480px; width:340px; height:120px"><p class="ntitle">หนังสือรับรองจากวัด</p><p class="ndesc">เอกสารที่ต้องแนบ ข้อ 3.3</p></div>
-<div class="node hit" style="left:410px; top:480px; width:340px; height:120px"><p class="ntitle">ยื่นล่วงหน้า 30 วัน</p><p class="ndesc">กำหนดยื่น ข้อ 3.3</p></div>
-<div class="node hit" style="left:820px; top:480px; width:340px; height:120px"><p class="ntitle">ผู้จัดการฝ่าย</p><p class="ndesc">ผู้อนุมัติ ข้อ 3.4</p></div>
-<x-connector x1="460" y1="260" x2="170" y2="120" style="color:#8C95AA; border-width:3px"></x-connector>
-<x-connector x1="700" y1="260" x2="990" y2="120" style="color:#8C95AA; border-width:3px"></x-connector>
-<x-connector x1="460" y1="300" x2="340" y2="300" style="color:#8C95AA; border-width:3px"></x-connector>
-<x-connector x1="700" y1="300" x2="820" y2="300" style="color:#8C95AA; border-width:3px"></x-connector>
-<x-connector x1="460" y1="340" x2="170" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
-<x-connector x1="580" y1="360" x2="580" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
-<x-connector x1="700" y1="340" x2="990" y2="480" style="color:#2B59D6; border-width:3px"></x-connector>
-</div>
-<div class="stack" style="width:456px; flex:none">
-<div class="grid2">
-<div class="stat"><p class="num">604</p><p class="small">โหนดทั้งกราฟ</p></div>
-<div class="stat"><p class="num">1,348</p><p class="small">เส้นเชื่อม 22 ชนิด</p></div>
-</div>
-<p class="small">47 เอนทิตีปรากฏข้ามเอกสาร ใช้สร้างคำถามแบบเชื่อมข้ามเอกสาร</p>
-<div class="panel tint">
-<p class="label">คำถามหลายขั้นจาก 3 เส้นทางสีน้ำเงิน</p>
-<p class="small strong">“หากต้องการลาบวช ต้องแนบเอกสารใด และต้องได้รับอนุมัติจากใคร และต้องยื่นล่วงหน้ากี่วัน คะ”</p>
-<p class="small">เฉลย: แนบหนังสือรับรองจากวัด ผู้จัดการฝ่ายอนุมัติ และยื่นล่วงหน้า 30 วัน</p>
-<p class="small muted">GE-0083 หลักฐาน HR-LV-03 ข้อ 3.3 และ 3.4</p>
-</div>
-</div>
+<h2 class="title">Knowledge Graph ทั้งระบบ: 604 โหนด 1,348 เส้นเชื่อม</h2>
+<!-- P 0,0,300,150  S 0,215,300,150  C 400,215,300,150  B 920,215,300,150  G 400,0,300,150  K 920,0,300,150  Q 1364,0,300,150  D 1364,215,300,150  A 1364,430,300,150  H 920,430,300,150  F 400,430,300,150  note 0,430,300,150 -->
+<div class="flow" style="height:580px">
+<div class="node" style="left:0px; top:0px; width:300px; height:150px"><p class="ntitle">ระเบียบ 15 ฉบับ</p><p class="ndesc">ลา สวัสดิการ เงินเดือน หมวดละ 5</p></div>
+<div class="node" style="left:0px; top:215px; width:300px; height:150px"><p class="ntitle">หัวข้อ 87</p><p class="ndesc">เช่น การลาอุปสมบท</p></div>
+<div class="node" style="left:400px; top:215px; width:300px; height:150px"><p class="ntitle">ข้อย่อย 220</p><p class="ndesc">เก็บข้อความเต็ม ใช้เป็นหลักฐาน</p></div>
+<div class="node center" style="left:920px; top:215px; width:300px; height:150px"><p class="ntitle" style="text-align:center">สิทธิ์ 62 รายการ</p><p class="ndesc" style="text-align:center">เช่น ลาพักผ่อน ค่ารักษาพยาบาล โบนัส</p></div>
+<div class="node hit" style="left:400px; top:0px; width:300px; height:150px"><p class="ntitle">กลุ่มพนักงาน 16</p><p class="ndesc">ใครมีสิทธิ์ เช่น พนักงานประจำ</p></div>
+<div class="node hit" style="left:920px; top:0px; width:300px; height:150px"><p class="ntitle">เงื่อนไข 31</p><p class="ndesc">ต้องผ่านก่อน เช่น ผ่านการทดลองงาน</p></div>
+<div class="node hit" style="left:1364px; top:0px; width:300px; height:150px"><p class="ntitle">ค่าและตัวเลข 144</p><p class="ndesc">จำนวนวัน วันที่ และกำหนดยื่น</p></div>
+<div class="node hit" style="left:1364px; top:215px; width:300px; height:150px"><p class="ntitle">เอกสารแนบ 13</p><p class="ndesc">ต้องแนบ เช่น ใบรับรองแพทย์</p></div>
+<div class="node hit" style="left:1364px; top:430px; width:300px; height:150px"><p class="ntitle">ผู้อนุมัติ 9</p><p class="ndesc">ใครอนุมัติ เช่น ผู้จัดการฝ่าย</p></div>
+<div class="node hit" style="left:920px; top:430px; width:300px; height:150px"><p class="ntitle">ช่องทาง 2</p><p class="ndesc">ยื่นทางไหน เช่น ระบบ HR Self-Service</p></div>
+<div class="node hit" style="left:400px; top:430px; width:300px; height:150px"><p class="ntitle">ฐานคำนวณ 5</p><p class="ndesc">เช่น เงินเดือนฐาน ผลการประเมิน</p></div>
+<div style="position:absolute; left:0px; top:430px; width:300px; height:150px; display:flex; flex-direction:column; gap:6px"><p class="label">ใช้ร่วมข้ามฉบับ</p><p class="small">47 เอนทิตีอยู่ในหลายระเบียบ เช่น พนักงานประจำ 9 ฉบับ จึงถามข้ามเอกสารได้</p></div>
+<x-connector x1="150" y1="150" x2="150" y2="215" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="300" y1="290" x2="400" y2="290" style="color:#8C95AA; border-width:3px"></x-connector>
+<x-connector x1="700" y1="290" x2="920" y2="290" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="935" y1="215" x2="700" y2="140" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="1070" y1="215" x2="1070" y2="150" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="1205" y1="215" x2="1364" y2="140" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="1220" y1="290" x2="1364" y2="290" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="1205" y1="365" x2="1364" y2="440" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="1070" y1="365" x2="1070" y2="430" style="color:#2B59D6; border-width:3px"></x-connector>
+<x-connector x1="935" y1="365" x2="700" y2="440" style="color:#2B59D6; border-width:3px"></x-connector>
+<p class="small" style="position:absolute; left:712px; top:246px; width:196px; text-align:center; color:var(--blue); font-weight:600">กล่าวถึง 614 ครั้ง</p>
 </div>
 <div class="footer"><p class="foot">GraphEval-TH · นำเสนอผลโครงงาน AI and Its Application</p><p class="pageno"></p></div>
-<aside>นี่คือส่วนหนึ่งของกราฟจริงในไฟล์ outputs/kg/graph.json
-โหนดกลางคือสิทธิ์ลาอุปสมบท เส้นเชื่อมแต่ละเส้นมีชนิด เช่น ผู้มีสิทธิ์ เงื่อนไข เอกสารที่ต้องแนบ กำหนดยื่น และผู้อนุมัติ และทุกโหนดจำได้ว่ามาจากข้อไหนของระเบียบ
-พอเดิน 3 เส้นทางสีน้ำเงินพร้อมกัน ก็ได้คำถามหลายขั้นแบบขั้นตอนการใช้สิทธิ์ ข้อ GE-0083 ซึ่งต้องตอบให้ครบทั้ง 3 ส่วนถึงจะนับว่าถูก
-ทั้งกราฟมี 604 โหนด 1,348 เส้นเชื่อม 22 ชนิด สกัดความสัมพันธ์เชิงความหมายได้ 398 รายการจาก 138 เอนทิตี
-และมี 47 เอนทิตีที่ปรากฏในหลายเอกสาร ซึ่งเป็นที่มาของคำถามแบบเชื่อมข้ามเอกสาร (bridge)</aside>
+<aside>หน้านี้คือภาพรวมของ Knowledge Graph ทั้งระบบครับ ทั้งกราฟมี 604 โหนด 1,348 เส้นเชื่อม กล่อง 11 กล่องบนจอคือโหนดทั้ง 11 ชนิด และตัวเลขในกล่องคือจำนวนโหนดของชนิดนั้น
+เริ่มจากมุมซ้ายบน เป็นชั้นเอกสาร ระเบียบ 15 ฉบับ หมวดละ 5 ฉบับ แตกเป็นหัวข้อ 87 หัวข้อ และข้อย่อย 220 ข้อ ข้อย่อยเก็บข้อความเต็มไว้ จึงใช้เป็นหลักฐานของทุกคำถามได้
+แต่ละข้อย่อยชี้ไปยังสิ่งที่มันพูดถึง รวม 614 ครั้ง ศูนย์กลางคือสิทธิ์ 62 รายการ ครอบคลุมทั้งการลา สวัสดิการ และค่าตอบแทน เช่น ลาพักผ่อน ค่ารักษาพยาบาล โบนัส
+จากสิทธิ์แต่ละรายการ กราฟโยงต่อไปอีก 7 ชนิด ไล่ตามเข็มนาฬิกาจากซ้ายบน คือ ใครมีสิทธิ์ เงื่อนไขที่ต้องผ่าน จำนวนวันและกำหนดยื่น เอกสารที่ต้องแนบ ใครอนุมัติ ยื่นทางไหน และฐานที่ใช้คำนวณ ทั้งกราฟมีความสัมพันธ์ 22 ชนิด
+การเดินหลายเส้นจากสิทธิ์เดียวคือคำถามหลายขั้นครับ เช่น ข้อ GE-0083 เดินจากลาอุปสมบทไป 3 เส้น คือเอกสารแนบ ผู้อนุมัติ และกำหนดยื่น ได้คำถามว่า ถ้าจะลาบวช ต้องแนบเอกสารอะไร ใครอนุมัติ และต้องยื่นล่วงหน้ากี่วัน คำตอบต้องครบทั้ง 3 ส่วน คือหนังสือรับรองจากวัด ผู้จัดการฝ่าย และ 30 วัน
+มุมซ้ายล่าง มี 47 เอนทิตีที่อยู่ในหลายระเบียบ เช่น พนักงานประจำอยู่ใน 9 ฉบับ กราฟจึงเดินข้ามเอกสารได้ และเป็นที่มาของคำถามแบบข้ามเอกสาร
+ตอนทดสอบแชทบอทสาธิต ระบบก็สร้างกราฟโครงเดียวกันนี้จากระเบียบ 17 ฉบับของบริษัทจำลองครับ</aside>
 </section>

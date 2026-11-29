@@ -12,6 +12,7 @@
   --line: #D3D9E5;
   --amber: #9A4A0A;
   --amber-soft: #F7EADB;
+  --orange: #E76624;
   --on-navy: #EEF1F8;
   --on-navy-muted: #B4BED8;
   --blue-light: #93ADFF;
@@ -101,6 +102,20 @@ table.t tr.hl { background: var(--blue-soft); }
 .bar .val { font-family: var(--head); font-size: 30px; font-weight: 600; color: var(--ink); text-align: right; }
 .bars.narrow .bar { grid-template-columns: 360px 560px 130px; }
 .bars .group { font-size: 24px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.bar .fill.orange { background: var(--orange); }
+
+/* chart keys and pinned chart labels (text stays in text colours; the swatch carries the series colour) */
+.keys { display: flex; align-items: center; gap: 32px; }
+.key { display: flex; align-items: center; gap: 10px; }
+.key .kt { font-size: 24px; color: var(--body); line-height: 1.4; }
+.sw { width: 22px; height: 22px; border-radius: 4px; background: var(--blue); flex: none; }
+.sw.orange { background: var(--orange); }
+.sw.line { width: 40px; height: 5px; border-radius: 3px; }
+.sw.diamond { width: 18px; height: 18px; border-radius: 2px; transform: rotate(45deg); }
+.sw.dot { width: 18px; height: 18px; border-radius: 9px; background: var(--muted); }
+.chart { position: relative; }
+.tick { position: absolute; font-size: 24px; line-height: 36px; color: var(--muted); }
+.clabel { position: absolute; font-size: 24px; line-height: 36px; color: var(--ink); font-weight: 600; }
 
 /* pinned diagrams */
 .flow { position: relative; width: 1664px; height: 540px; }
